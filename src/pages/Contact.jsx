@@ -151,7 +151,7 @@ export default function Contact() {
     >
       <SEO
         title="Contact & Project Bespreken"
-        description="Neem vrijblijvend contact op met Webvastgoed.nl voor de € 300,- portfolio actie, een maatwerk bedrijfswebsite (vanaf € 950,-) of een webshop (vanaf € 1.950,-)."
+        description="Vraag vrijblijvend een voorstel aan bij Webvastgoed.nl voor de € 300,- starter actie, een bedrijfswebsite (vanaf € 950,-) of maatwerk webshop."
         keywords="contact webvastgoed, website aanvragen, offerte maatwerk website, webdesign contact"
         schema={contactSchema}
       />

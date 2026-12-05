@@ -72,14 +72,14 @@ export default function Portfolio() {
       }}
     >
       <SEO
-        title="Gerealiseerd Portfolio & Recente Websites"
-        description="Bekijk recente maatwerk websites en webshops van Webvastgoed.nl: OnPoint Koeriers, Smart Stops Europe, Pastry Company en Brökling Afbouw & Montage."
-        keywords="portfolio webdesign, maatwerk websites voorbeelden, OnPoint Koeriers, Smart Stops Europe, Pastry Company, Brökling Afbouw"
+        title="Portfolio & Live Cases Maatwerk Websites"
+        description="Bekijk onze live Next.js cases OnPoint Koeriers en Smart Stops Europe, plus recente maatwerk webdesign projecten. 100% zonder WordPress of templates."
+        keywords="portfolio webdesign, maatwerk websites voorbeelden, OnPoint Koeriers, Smart Stops Europe, nextjs portfolio"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          'name': 'Portfolio & Case Studies - Webvastgoed.nl',
-          'description': 'Overzicht van maatwerk websites en webshops gerealiseerd door Webvastgoed.nl in React en Next.js.',
+          'name': 'Portfolio & Live Case Studies - Webvastgoed.nl',
+          'description': 'Overzicht van live maatwerk websites en webapplicaties gerealiseerd door Webvastgoed.nl in React en Next.js, waaronder OnPoint Koeriers en Smart Stops Europe.',
           'url': 'https://www.webvastgoed.nl/portfolio',
           'mainEntity': {
             '@type': 'ItemList',
@@ -207,6 +207,218 @@ export default function Portfolio() {
             </article>
           ))}
         </div>
+
+        {/* Live Uitgewerkte Case Studies (Volledig zichtbaar in HTML voor bezoekers & Google — OnPoint Koeriers & Smart Stops Europe) */}
+        <section
+          aria-labelledby="live-cases-heading"
+          style={{
+            marginTop: '4.5rem',
+            paddingTop: '3.5rem',
+            borderTop: '1px solid rgba(197, 160, 89, 0.28)',
+          }}
+        >
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem auto' }}>
+            <div className="badge-tag" style={{ marginBottom: '1rem' }}>
+              <span>Diepgaande Live Cases</span>
+            </div>
+            <h2 id="live-cases-heading" style={{ color: '#F5EFE4', marginBottom: '0.85rem' }}>
+              Uitgewerkte live projecten: van vraagstuk naar resultaat
+            </h2>
+            <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.7 }}>
+              Hieronder lichten wij onze twee volledig live gelanceerde maatwerkprojecten in detail toe: <strong style={{ color: '#F5EFE4' }}>OnPoint Koeriers</strong> en <strong style={{ color: '#F5EFE4' }}>Smart Stops Europe</strong>. Zo ziet u precies hoe onze React en Next.js webarchitectuur in de praktijk werkt voor zowel zakelijke B2B dienstverlening als interactieve webapplicaties.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+            {PORTFOLIO_PROJECTS.filter((p) => p.id === 'onpoint' || p.id === 'smartstops').map((project) => {
+              const extraContext =
+                project.id === 'onpoint'
+                  ? {
+                      architectureNote:
+                        'In de spoedlogistiek beslissen planners en zakelijke opdrachtgevers vaak binnen 10 seconden via hun mobiele telefoon. Daarom is de hele pagina-opbouw zonder zware PHP databases gecompileerd: directe statische HTML met geoptimaliseerde afbeeldingen, heldere sectorkaarten voor medisch, juridisch en automotive transport, en directe telefoon- en spoedaanvraagknoppen boven de vouw.',
+                      seoFocus:
+                        'Elke kerndienst (spoedkoerier Nederland, internationaal spoedtransport, medische zendingen en vertrouwelijke documenten) heeft een duidelijke semantische structuur met lokale en landelijke Schema.org markup, zodat zakelijke aanvragen rechtstreeks binnenkomen zonder tussenkomst van dure vrachtbeurzen.',
+                    }
+                  : {
+                      architectureNote:
+                        'Een interactieve Europese route- en tussenstopplanner vraagt om directe reactiesnelheid zonder haperende paginaverversingen. Dankzij Next.js en schone client-side state berekenen reizigers direct hun ideale stopafstand, voertuigtype (auto, camper, caravan of EV) en verplichte buitenlandse vignetten of milieustickers met minimale Interaction to Next Paint (INP).',
+                      seoFocus:
+                        'Het platform combineert interactieve functionaliteit met inhoudelijke routegidsen voor populaire vakantieroutes zoals de Route du Soleil, Brennerpas, Toscane en Costa Brava. Door alle routecontent schoon in SSR HTML aan te bieden, kan Google elke bestemmingspagina direct indexeren.',
+                    };
+
+              return (
+                <article
+                  key={`live-case-${project.id}`}
+                  id={`case-${project.id}`}
+                  style={{
+                    backgroundColor: 'rgba(17, 26, 46, 0.94)',
+                    backdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(197, 160, 89, 0.35)',
+                    borderTop: '3px solid #C5A059',
+                    borderRadius: '10px',
+                    padding: 'clamp(1.75rem, 4vw, 2.75rem)',
+                    boxShadow: '0 18px 44px rgba(0, 0, 0, 0.45)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '1rem',
+                      marginBottom: '1.5rem',
+                      paddingBottom: '1.25rem',
+                      borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
+                    }}
+                  >
+                    <div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem', marginBottom: '0.45rem' }}>
+                        <span
+                          style={{
+                            backgroundColor: 'rgba(197, 160, 89, 0.16)',
+                            border: '1px solid rgba(197, 160, 89, 0.5)',
+                            color: '#C5A059',
+                            padding: '0.2rem 0.65rem',
+                            borderRadius: '4px',
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.07em',
+                          }}
+                        >
+                          Live Case Study
+                        </span>
+                        <span style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 500 }}>
+                          {project.category} · {project.location}
+                        </span>
+                      </div>
+                      <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: '#F5EFE4' }}>
+                        {project.title}: maatwerk architectuur en resultaat
+                      </h3>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openModal(project)}
+                      className="btn-secondary"
+                      style={{ padding: '0.65rem 1.2rem', fontSize: '0.85rem' }}
+                    >
+                      <span>Grote preview openen</span>
+                    </button>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                      gap: '1.75rem',
+                      marginBottom: '1.75rem',
+                    }}
+                  >
+                    <div>
+                      <h4 style={{ fontSize: '1.1rem', color: '#C5A059', marginBottom: '0.55rem' }}>
+                        De vraag van de opdrachtgever
+                      </h4>
+                      <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.72, marginBottom: '1rem' }}>
+                        {project.challenge}
+                      </p>
+                      <h4 style={{ fontSize: '1.1rem', color: '#C5A059', marginBottom: '0.55rem' }}>
+                        Technische uitvoering &amp; snelheid
+                      </h4>
+                      <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.72 }}>
+                        {extraContext.architectureNote}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 style={{ fontSize: '1.1rem', color: '#C5A059', marginBottom: '0.55rem' }}>
+                        Onze maatwerk oplossing
+                      </h4>
+                      <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.72, marginBottom: '1rem' }}>
+                        {project.solution}
+                      </p>
+                      <h4 style={{ fontSize: '1.1rem', color: '#C5A059', marginBottom: '0.55rem' }}>
+                        Google vindbaarheid &amp; conversie
+                      </h4>
+                      <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.72 }}>
+                        {extraContext.seoFocus}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      backgroundColor: 'rgba(9, 14, 23, 0.72)',
+                      border: '1px solid rgba(197, 160, 89, 0.24)',
+                      borderRadius: '8px',
+                      padding: '1.35rem 1.6rem',
+                      marginBottom: '1.5rem',
+                    }}
+                  >
+                    <h4 style={{ fontSize: '1rem', color: '#F5EFE4', marginBottom: '0.75rem' }}>
+                      Belangrijkste opgeleverde onderdelen voor {project.title}
+                    </h4>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                      {project.results.map((res, idx) => (
+                        <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.94rem', color: '#E2E8F0', lineHeight: 1.55 }}>
+                          <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#C5A059', flexShrink: 0, marginTop: '8px' }} />
+                          <span>{res}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '1rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      {project.techSpecs.map((spec, idx) => (
+                        <span
+                          key={idx}
+                          style={{
+                            backgroundColor: '#090E17',
+                            border: '1px solid rgba(197, 160, 89, 0.3)',
+                            padding: '0.3rem 0.75rem',
+                            borderRadius: '4px',
+                            fontSize: '0.8rem',
+                            color: '#F5EFE4',
+                          }}
+                        >
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
+
+                    {project.guideSlug && (
+                      <Link
+                        to={project.guideSlug}
+                        style={{
+                          color: '#C5A059',
+                          fontWeight: 600,
+                          fontSize: '0.92rem',
+                          textDecoration: 'underline',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                        }}
+                      >
+                        <span>{project.guideLabel}</span>
+                        <ArrowRight size={15} />
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Bottom CTA */}
         <div

@@ -6,81 +6,69 @@ import SEO from '../components/SEO';
 export default function Investeringsplannen() {
   const plansSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'item': {
-          '@type': 'Product',
+    '@type': 'Service',
+    'serviceType': 'Maatwerk Webdesign & Webdevelopment',
+    'name': 'Website & Webshop Pakketten - Webvastgoed.nl',
+    'description': 'Transparante eenmalige tarieven voor maatwerk websites en webshops op React & Next.js architectuur, met optionele onderhoudspakketten.',
+    'provider': {
+      '@type': 'Organization',
+      'name': 'Webvastgoed.nl',
+      'url': 'https://www.webvastgoed.nl',
+    },
+    'areaServed': ['NL', 'BE'],
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': 'Webvastgoed Pakketten & Onderhoud',
+      'itemListElement': [
+        {
+          '@type': 'Offer',
           'name': 'Starter Website (Portfolio Actie)',
           'description': 'Maatwerk website tot maximaal 3 pagina’s, volledig responsive, inclusief contactformulier en basis SEO.',
-          'offers': {
-            '@type': 'Offer',
-            'price': '300.00',
-            'priceCurrency': 'EUR'
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'item': {
-          '@type': 'Product',
+          'price': '300.00',
+          'priceCurrency': 'EUR',
+        },
+        {
+          '@type': 'Offer',
           'name': 'Bedrijfswebsite op Maat',
           'description': 'Uitgebreide maatwerk website tot 8 pagina’s in React en Next.js, volledig afgestemd op uw bedrijf en Google SEO.',
-          'offers': {
-            '@type': 'Offer',
-            'price': '950.00',
-            'priceCurrency': 'EUR'
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'item': {
-          '@type': 'Product',
+          'price': '950.00',
+          'priceCurrency': 'EUR',
+        },
+        {
+          '@type': 'Offer',
           'name': 'Maatwerk Webshop',
           'description': 'Compleet ontworpen webshop tot 50 producten, iDEAL & betaalmethoden, voorraadbeheer en mobiele checkout.',
-          'offers': {
-            '@type': 'Offer',
-            'price': '1950.00',
-            'priceCurrency': 'EUR'
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 4,
-        'item': {
-          '@type': 'Product',
+          'price': '1950.00',
+          'priceCurrency': 'EUR',
+        },
+        {
+          '@type': 'Offer',
           'name': 'Onderhoud Basis',
           'description': 'Snelle Europese cloud hosting, SSL-certificaat, dagelijkse back-ups, beveiligingsmonitoring en technische updates.',
-          'offers': {
-            '@type': 'Offer',
+          'price': '49.00',
+          'priceCurrency': 'EUR',
+          'priceSpecification': {
+            '@type': 'UnitPriceSpecification',
             'price': '49.00',
             'priceCurrency': 'EUR',
-            'eligibleQuantity': { '@type': 'QuantitativeValue', 'unitCode': 'MON' }
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 5,
-        'item': {
-          '@type': 'Product',
+            'unitCode': 'MON',
+          },
+        },
+        {
+          '@type': 'Offer',
           'name': 'Onderhoud & Content',
           'description': 'Alles uit Onderhoud Basis plus doorlopende tekst- en fotowijzigingen, nieuwe projecten of producten plaatsen en directe support.',
-          'offers': {
-            '@type': 'Offer',
+          'price': '89.00',
+          'priceCurrency': 'EUR',
+          'priceSpecification': {
+            '@type': 'UnitPriceSpecification',
             'price': '89.00',
             'priceCurrency': 'EUR',
-            'eligibleQuantity': { '@type': 'QuantitativeValue', 'unitCode': 'MON' }
-          }
-        }
-      }
-    ]
+            'unitCode': 'MON',
+          },
+        },
+      ],
+    },
   };
 
   return (
@@ -95,8 +83,8 @@ export default function Investeringsplannen() {
       }}
     >
       <SEO
-        title="Tarieven & Pakketten - Maatwerk Websites & Webshops"
-        description="Transparante eenmalige tarieven voor maatwerk websites en webshops. Tijdelijke Portfolio Actie: starter website voor € 300,-, Bedrijfswebsite vanaf € 950,- en Maatwerk Webshop vanaf € 1.950,-."
+        title="Website Laten Maken Tarieven (Vanaf € 300)"
+        description="Heldere eenmalige tarieven: Starter Website € 300,-, Bedrijfswebsite vanaf € 950,- en Maatwerk Webshop vanaf € 1.950,-. Optioneel onderhoud vanaf € 49,- p/m."
         keywords="website laten maken kosten, website 300 euro, bedrijfswebsite 950 euro, maatwerk website tarieven, webshop laten bouwen prijs"
         schema={plansSchema}
       />

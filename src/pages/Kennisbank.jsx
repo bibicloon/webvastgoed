@@ -7,6 +7,20 @@ import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
 
 export { KENNISBANK_ARTICLES };
 
+function formatDutchDate(isoDate) {
+  if (!isoDate) return 'december 2026';
+  const months = [
+    'januari', 'februari', 'maart', 'april', 'mei', 'juni',
+    'juli', 'augustus', 'september', 'oktober', 'november', 'december',
+  ];
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const year = parts[0];
+  const monthIdx = parseInt(parts[1], 10) - 1;
+  const day = parseInt(parts[2], 10);
+  return `${day} ${months[monthIdx] || parts[1]} ${year}`;
+}
+
 export default function Kennisbank() {
   const { slug } = useParams();
 
@@ -15,7 +29,8 @@ export default function Kennisbank() {
     if (slug === 'website-laten-maken-250-euro') {
       return <Navigate to="/kennisbank/website-laten-maken-300-euro" replace />;
     }
-    const article = KENNISBANK_ARTICLES.find((a) => a.slug === slug);
+    const currentIndex = KENNISBANK_ARTICLES.findIndex((a) => a.slug === slug);
+    const article = currentIndex >= 0 ? KENNISBANK_ARTICLES[currentIndex] : null;
     if (!article) {
       return <Navigate to="/kennisbank" replace />;
     }
@@ -29,9 +44,15 @@ export default function Kennisbank() {
       datePublished: article.datePublished,
       dateModified: article.dateModified,
       author: {
-        '@type': 'Organization',
-        name: 'Webvastgoed.nl',
-        url: 'https://www.webvastgoed.nl',
+        '@type': 'Person',
+        name: 'Stefan',
+        jobTitle: 'Oprichter & Lead Developer',
+        url: 'https://www.webvastgoed.nl/over-ons',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Webvastgoed.nl',
+          url: 'https://www.webvastgoed.nl',
+        },
       },
       publisher: {
         '@type': 'Organization',
@@ -54,7 +75,15 @@ export default function Kennisbank() {
       inLanguage: 'nl-NL',
     };
 
-    const otherArticles = KENNISBANK_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+    // Rotate 4 related articles deterministically so every Kennisbank guide receives balanced internal links
+    const totalArticles = KENNISBANK_ARTICLES.length;
+    const otherArticles = [1, 2, 3, 4]
+      .map((offset) => KENNISBANK_ARTICLES[(currentIndex + offset) % totalArticles])
+      .filter((a) => a && a.slug !== article.slug);
+
+    const localImgSrc = article.image
+      ? article.image.replace('https://www.webvastgoed.nl', '')
+      : '/assets/marktplaats_1_onpoint_koeriers.jpg';
 
     return (
       <div
@@ -122,13 +151,35 @@ export default function Kennisbank() {
                 {article.category}
               </span>
               <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>
-                {article.readTime} · Bijgewerkt oktober 2026
+                {article.readTime} · Bijgewerkt op{' '}
+                <time dateTime={article.dateModified}>{formatDutchDate(article.dateModified)}</time>
               </span>
             </div>
 
-            <h1 style={{ fontSize: 'clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem)', color: '#F5EFE4', marginBottom: '1.35rem', lineHeight: 1.25 }}>
+            <h1 style={{ fontSize: 'clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem)', color: '#F5EFE4', marginBottom: '1rem', lineHeight: 1.25 }}>
               {article.title}
             </h1>
+
+            {/* Author Byline for E-E-A-T */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '0.5rem 1rem',
+                fontSize: '0.88rem',
+                color: '#94A3B8',
+                marginBottom: '1.5rem',
+              }}
+            >
+              <span>
+                Geschreven door{' '}
+                <Link to="/over-ons" style={{ color: '#C5A059', fontWeight: 600, textDecoration: 'underline' }}>
+                  Stefan
+                </Link>{' '}
+                (Oprichter &amp; Lead Developer, Webvastgoed.nl)
+              </span>
+            </div>
 
             <p
               className="article-intro"
@@ -136,14 +187,35 @@ export default function Kennisbank() {
                 fontSize: '1.1rem',
                 color: '#E2E8F0',
                 lineHeight: 1.75,
-                marginBottom: '2.25rem',
-                paddingBottom: '1.75rem',
+                marginBottom: '1.85rem',
+                paddingBottom: '1.65rem',
                 borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
                 maxWidth: '75ch',
               }}
             >
               {article.intro}
             </p>
+
+            {/* Visual Showcase matching Article JSON-LD Image */}
+            <figure
+              style={{
+                margin: '0 0 2.25rem 0',
+                maxWidth: '760px',
+                borderRadius: '8px',
+                overflow: 'hidden',
+                border: '1px solid rgba(197, 160, 89, 0.32)',
+                backgroundColor: '#090E17',
+              }}
+            >
+              <img
+                src={localImgSrc}
+                alt={article.imageAlt || `${article.title} - Maatwerk website voorbeeld Webvastgoed.nl`}
+                loading="eager"
+                width="1280"
+                height="853"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </figure>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem', maxWidth: '75ch' }}>
               {article.sections.map((sec, idx) => (
@@ -179,8 +251,114 @@ export default function Kennisbank() {
                       ))}
                     </ul>
                   )}
+                  {sec.table && (
+                    <div
+                      style={{
+                        marginTop: '1.1rem',
+                        overflowX: 'auto',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(197, 160, 89, 0.3)',
+                        backgroundColor: 'rgba(9, 14, 23, 0.8)',
+                      }}
+                    >
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '520px' }}>
+                        {sec.table.caption && (
+                          <caption
+                            style={{
+                              textAlign: 'left',
+                              padding: '0.8rem 1rem',
+                              fontSize: '0.82rem',
+                              color: '#94A3B8',
+                              borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
+                            }}
+                          >
+                            {sec.table.caption}
+                          </caption>
+                        )}
+                        <thead>
+                          <tr style={{ backgroundColor: 'rgba(22, 34, 59, 0.95)' }}>
+                            {sec.table.headers.map((head, hIdx) => (
+                              <th
+                                key={hIdx}
+                                scope="col"
+                                style={{
+                                  textAlign: 'left',
+                                  padding: '0.85rem 1rem',
+                                  color: '#C5A059',
+                                  fontWeight: 700,
+                                  borderBottom: '1px solid rgba(197, 160, 89, 0.3)',
+                                }}
+                              >
+                                {head}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sec.table.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              style={{
+                                borderBottom: rIdx < sec.table.rows.length - 1 ? '1px solid rgba(148, 163, 184, 0.14)' : 'none',
+                              }}
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  style={{
+                                    padding: '0.85rem 1rem',
+                                    color: cIdx === 0 ? '#F5EFE4' : '#CBD5E1',
+                                    fontWeight: cIdx === 0 ? 600 : 400,
+                                    lineHeight: 1.5,
+                                    verticalAlign: 'top',
+                                  }}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </section>
               ))}
+
+              {/* Article-Specific Q&A Section (Scannable & AI-Citable) */}
+              {article.faqs && article.faqs.length > 0 && (
+                <section
+                  style={{
+                    marginTop: '0.5rem',
+                    padding: '1.5rem 1.65rem',
+                    backgroundColor: 'rgba(9, 14, 23, 0.72)',
+                    border: '1px solid rgba(197, 160, 89, 0.28)',
+                    borderRadius: '8px',
+                  }}
+                >
+                  <h2 style={{ fontSize: 'clamp(1.2rem, 1rem + 0.8vw, 1.5rem)', color: '#C5A059', marginBottom: '1.15rem' }}>
+                    Veelgestelde vragen over dit onderwerp
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                    {article.faqs.map((item, fIdx) => (
+                      <div
+                        key={fIdx}
+                        style={{
+                          paddingBottom: fIdx < article.faqs.length - 1 ? '1.1rem' : 0,
+                          borderBottom: fIdx < article.faqs.length - 1 ? '1px solid rgba(148, 163, 184, 0.16)' : 'none',
+                        }}
+                      >
+                        <h3 style={{ fontSize: '1.05rem', color: '#F5EFE4', marginBottom: '0.4rem', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>
+                          {item.q}
+                        </h3>
+                        <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.68 }}>
+                          {item.a}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Contextual Pillar Links (SEO Internal Linking) */}
@@ -340,8 +518,8 @@ export default function Kennisbank() {
       }}
     >
       <SEO
-        title="Kennisbank & Advies - Alles over Maatwerk Websites, Kosten & SEO"
-        description="Lees onze praktische gidsen over het laten maken van een bedrijfswebsite of webshop, de € 300,- starter actie, waarom React sneller is dan WordPress en tips per branche."
+        title="Kennisbank Websites, Kosten & SEO"
+        description="Praktische gidsen over een website laten maken of vernieuwen, React vs. WordPress, tarieven vanaf € 300,- en online vindbaarheid per branche."
         keywords="kennisbank webdesign, website laten maken advies, wat kost een website, maatwerk website voordelen, webvastgoed kennisbank"
         schema={collectionSchema}
       />

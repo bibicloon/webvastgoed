@@ -1,7 +1,27 @@
+# Webvastgoed.nl - Robots & AI Search Crawler Policy
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Citation Crawlers (explicitly allowed for search visibility)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: https://www.webvastgoed.nl/sitemap.xml
-# AI & LLM Discovery (llms.txt standard)
+# AI & LLM Discovery (llms.txt)
 # https://www.webvastgoed.nl/llms.txt
 # https://www.webvastgoed.nl/llms-full.txt

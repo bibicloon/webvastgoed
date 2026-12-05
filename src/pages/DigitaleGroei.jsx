@@ -6,54 +6,61 @@ import SEO from '../components/SEO';
 export default function DigitaleGroei() {
   const seoPlansSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'item': {
-          '@type': 'Product',
+    '@type': 'Service',
+    'serviceType': 'Zoekmachine Optimalisatie (SEO)',
+    'name': 'SEO & Organische Groei Pakketten - Webvastgoed.nl',
+    'description': 'Structurele zoekmachine optimalisatie (SEO) voor bedrijven in Nederland en België: technische SEO, contentstrategie, lokale vindbaarheid en AI-zoekzichtbaarheid.',
+    'provider': {
+      '@type': 'Organization',
+      'name': 'Webvastgoed.nl',
+      'url': 'https://www.webvastgoed.nl',
+    },
+    'areaServed': ['NL', 'BE'],
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': 'SEO Pakketten',
+      'itemListElement': [
+        {
+          '@type': 'Offer',
           'name': 'SEO Start',
-          'description': 'Voor kleine bedrijven die hun basis goed willen hebben. Technische SEO check, zoekwoordenonderzoek, metadata, H1/H2 structuur, Analytics.',
-          'offers': {
-            '@type': 'Offer',
+          'description': 'Technische SEO check, zoekwoordenonderzoek, metadata, H1/H2 structuur, interne linkstructuur en Google Search Console inrichting.',
+          'price': '149.00',
+          'priceCurrency': 'EUR',
+          'priceSpecification': {
+            '@type': 'UnitPriceSpecification',
             'price': '149.00',
             'priceCurrency': 'EUR',
-            'eligibleQuantity': { '@type': 'QuantitativeValue', 'unitCode': 'MON' }
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'item': {
-          '@type': 'Product',
+            'unitCode': 'MON',
+          },
+        },
+        {
+          '@type': 'Offer',
           'name': 'SEO Grow',
-          'description': 'Voor bedrijven die actief willen groeien in Google. Zoekwoordanalyse, contentoptimalisatie, nieuwe landingspagina’s, linkbuilding, strategie.',
-          'offers': {
-            '@type': 'Offer',
+          'description': 'Doorlopende zoekwoordanalyse, contentoptimalisatie, nieuwe gerichte SEO landingspagina’s, interne linkbuilding en concurrentieanalyse.',
+          'price': '299.00',
+          'priceCurrency': 'EUR',
+          'priceSpecification': {
+            '@type': 'UnitPriceSpecification',
             'price': '299.00',
             'priceCurrency': 'EUR',
-            'eligibleQuantity': { '@type': 'QuantitativeValue', 'unitCode': 'MON' }
-          }
-        }
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'item': {
-          '@type': 'Product',
+            'unitCode': 'MON',
+          },
+        },
+        {
+          '@type': 'Offer',
           'name': 'SEO Dominate',
-          'description': 'Voor bedrijven die serieus organisch marktaandeel willen opbouwen. Uitgebreide contentstrategie, conversie optimalisatie, strategiesessies.',
-          'offers': {
-            '@type': 'Offer',
+          'description': 'Uitgebreide content- en autoriteitsstrategie, meerdere nieuwe landingspagina’s per maand, actieve linkbuilding, CRO en maandelijkse strategiesessie.',
+          'price': '549.00',
+          'priceCurrency': 'EUR',
+          'priceSpecification': {
+            '@type': 'UnitPriceSpecification',
             'price': '549.00',
             'priceCurrency': 'EUR',
-            'eligibleQuantity': { '@type': 'QuantitativeValue', 'unitCode': 'MON' }
-          }
-        }
-      }
-    ]
+            'unitCode': 'MON',
+          },
+        },
+      ],
+    },
   };
 
   return (
@@ -68,8 +75,8 @@ export default function DigitaleGroei() {
       }}
     >
       <SEO
-        title="SEO & Vindbaarheid in Google - Pakketten"
-        description="Structurele zoekmachine optimalisatie (SEO) voor hogere posities in Google. Bekijk onze heldere SEO Start, Grow en Dominate pakketten."
+        title="SEO Pakketten & Hoger in Google"
+        description="Structurele SEO pakketten (vanaf € 149,- p/m) voor hogere posities in Google en AI zoekmachines. Techniek, landingspagina’s, lokale SEO en autoriteit."
         keywords="SEO pakketten, hoger in google komen, zoekmachine optimalisatie mkb, lokale seo uitbesteden"
         schema={seoPlansSchema}
       />
@@ -338,6 +345,120 @@ export default function DigitaleGroei() {
             </Link>
           </div>
         </div>
+
+        {/* 4 Pijlers van Structurele SEO & AI-Vindbaarheid */}
+        <section style={{ marginTop: '4.25rem' }}>
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
+            <div className="badge-tag" style={{ marginBottom: '0.85rem' }}>
+              <span>Onze Aanpak</span>
+            </div>
+            <h2 style={{ color: '#F5EFE4', marginBottom: '0.65rem' }}>
+              Hoe wij uw bedrijf blijvend hoger in Google en AI zoekmachines brengen
+            </h2>
+            <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: 1.7 }}>
+              Hoger ranken in Google is geen trucje, maar het structureel goed inrichten van vier pijlers die samen zorgen voor duurzame aanvragen zonder doorlopende advertentiekosten per klik.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '1.5rem',
+            }}
+          >
+            {[
+              {
+                label: 'Pijler 1 · Techniek',
+                title: 'Core Web Vitals & Schone SSR HTML',
+                text: 'Google beoordeelt uw website op mobiele laadsnelheid (LCP onder 2,5s), directe reactietijd (INP onder 200ms) en stabiele opmaak (CLS). Wij zorgen voor schone, vooraf gerenderde HTML zonder vertragende plugins.',
+              },
+              {
+                label: 'Pijler 2 · Zoekintentie',
+                title: 'Gerichte Diensten- & Regiopagina’s',
+                text: 'In plaats van algemene teksten bouwen wij diepgaande pagina’s rondom exacte commerciële zoekopdrachten waar uw ideale klant op zoekt, compleet met duidelijke tabellen, antwoorden en directe offerteknoppen.',
+              },
+              {
+                label: 'Pijler 3 · Autoriteit',
+                title: 'Interne Structuur, Schema & Backlinks',
+                text: 'Met valide Schema.org JSON-LD (Service, Organization, BreadcrumbList), slimme interne linkstructuren en kwalitatieve externe verwijzingen bewijzen wij aan Google dat uw bedrijf een autoriteit is in uw vakgebied.',
+              },
+              {
+                label: 'Pijler 4 · AI Search (GEO)',
+                title: 'Zichtbaar in Google AI Overviews & ChatGPT',
+                text: 'Steeds meer ondernemers en consumenten stellen hun vraag direct aan Google AI Mode, ChatGPT Search of Perplexity. Door heldere antwoordblokken, feitelijke tabellen en sterke entiteitssignalen wordt uw merk vaker aanbevolen.',
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  backgroundColor: 'rgba(17, 26, 46, 0.94)',
+                  border: '1px solid rgba(197, 160, 89, 0.28)',
+                  borderTop: '3px solid #C5A059',
+                  borderRadius: '10px',
+                  padding: '1.75rem',
+                }}
+              >
+                <div style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059', marginBottom: '0.55rem' }}>
+                  {item.label}
+                </div>
+                <h3 style={{ fontSize: '1.25rem', color: '#F5EFE4', marginBottom: '0.6rem' }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '0.93rem', color: '#CBD5E1', lineHeight: 1.65 }}>
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Realistische Tijdlijn: Maand 1, 3 en 6 */}
+        <section
+          style={{
+            marginTop: '3.5rem',
+            backgroundColor: 'rgba(22, 34, 59, 0.94)',
+            border: '1px solid rgba(197, 160, 89, 0.32)',
+            borderRadius: '10px',
+            padding: 'clamp(1.75rem, 4vw, 2.5rem)',
+          }}
+        >
+          <h2 style={{ fontSize: '1.65rem', color: '#F5EFE4', marginBottom: '0.6rem' }}>
+            Wat kunt u realistisch verwachten? (Maand 1 tot en met 6)
+          </h2>
+          <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.68, marginBottom: '1.5rem', maxWidth: '75ch' }}>
+            Eerlijke SEO werkt opbouwend. Wij beloven geen magische nummer-1 posities binnen 48 uur, maar werken transparant en meetbaar via uw eigen Google Search Console:
+          </p>
+
+          <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(197, 160, 89, 0.25)', backgroundColor: 'rgba(9, 14, 23, 0.78)' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem', minWidth: '540px' }}>
+              <thead>
+                <tr style={{ backgroundColor: 'rgba(17, 26, 46, 0.96)' }}>
+                  <th scope="col" style={{ textAlign: 'left', padding: '0.85rem 1rem', color: '#C5A059', borderBottom: '1px solid rgba(197, 160, 89, 0.3)' }}>Fase</th>
+                  <th scope="col" style={{ textAlign: 'left', padding: '0.85rem 1rem', color: '#C5A059', borderBottom: '1px solid rgba(197, 160, 89, 0.3)' }}>Werkzaamheden</th>
+                  <th scope="col" style={{ textAlign: 'left', padding: '0.85rem 1rem', color: '#C5A059', borderBottom: '1px solid rgba(197, 160, 89, 0.3)' }}>Meetbaar resultaat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 1</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Volledige technische audit, zoekwoordenonderzoek, opschonen indexatie/redirects, herschrijven titels &amp; meta descriptions.</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Schone indexatie in Google, hogere klikratio (CTR) en eerste stijging in vertoningen.</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 2 – 3</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Publiceren nieuwe commerciële landingspagina’s, interne linkstructuur versterken, optimaliseren Google Bedrijfsprofiel &amp; Schema.org.</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Eerste top-10 posities op specifieke branche- en regionale zoektermen; toename gerichte bezoekers.</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 4 – 6</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Doorlopende uitbreiding contentclusters, kwalitatieve autoriteitsopbouw (backlinks &amp; vermeldingen) en conversie-optimalisatie.</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Stabiele topposities op winstgevende kernzoekwoorden en structurele instroom van eigen offerteaanvragen.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Contextual Link Bar to Website Packages & Kennisbank */}
         <div

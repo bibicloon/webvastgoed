@@ -19,9 +19,9 @@ const ROUTES = [
     path: '/',
     isHome: true,
     breadcrumb: 'Home',
-    title: 'Maatwerk Websites & Webshops zonder Standaard Templates | Webvastgoed.nl',
+    title: 'Maatwerk Websites & Webshops (Vanaf € 300) | Webvastgoed.nl',
     description:
-      'Razendsnelle maatwerk websites en webshops op React & Next.js architectuur. Geen kwetsbare PHP plugins of standaard templates. Tijdelijke portfolio actie vanaf € 300,- eenmalig.',
+      'Razendsnelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Tijdelijke starter actie € 300,- eenmalig, binnen 7 dagen live.',
     keywords:
       'maatwerk website laten maken, website zonder wordpress, website zonder php, react webdesign, zakelijke website laten bouwen, webshop laten maken, webvastgoed',
     schema: {
@@ -46,105 +46,140 @@ const ROUTES = [
   {
     path: '/investeringsplannen',
     breadcrumb: 'Tarieven & Pakketten',
-    title: 'Tarieven & Pakketten - Maatwerk Websites & Webshops | Webvastgoed.nl',
+    title: 'Website Laten Maken Tarieven (Vanaf € 300) | Webvastgoed.nl',
     description:
-      'Transparante eenmalige tarieven voor maatwerk websites en webshops. Tijdelijke Portfolio Actie: starter website voor € 300,-, Bedrijfswebsite vanaf € 950,- en Maatwerk Webshop vanaf € 1.950,-.',
+      'Heldere eenmalige tarieven: Starter Website € 300,-, Bedrijfswebsite vanaf € 950,- en Maatwerk Webshop vanaf € 1.950,-. Optioneel onderhoud vanaf € 49,- p/m.',
     keywords: 'website laten maken kosten, website 300 euro, bedrijfswebsite 950 euro, maatwerk website tarieven, webshop laten bouwen prijs',
     schema: {
       '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          item: {
-            '@type': 'Product',
+      '@type': 'Service',
+      serviceType: 'Maatwerk Webdesign & Webdevelopment',
+      name: 'Website & Webshop Pakketten - Webvastgoed.nl',
+      description: 'Transparante eenmalige tarieven voor maatwerk websites en webshops op React & Next.js architectuur, met optionele onderhoudspakketten.',
+      provider: {
+        '@type': 'Organization',
+        name: 'Webvastgoed.nl',
+        url: 'https://www.webvastgoed.nl',
+      },
+      areaServed: ['NL', 'BE'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Webvastgoed Pakketten & Onderhoud',
+        itemListElement: [
+          {
+            '@type': 'Offer',
             name: 'Starter Website (Portfolio Actie)',
             description: 'Maatwerk website tot maximaal 3 pagina’s, volledig responsive, inclusief contactformulier en basis SEO.',
-            offers: { '@type': 'Offer', price: '300.00', priceCurrency: 'EUR' },
+            price: '300.00',
+            priceCurrency: 'EUR',
           },
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          item: {
-            '@type': 'Product',
+          {
+            '@type': 'Offer',
             name: 'Bedrijfswebsite op Maat',
             description: 'Uitgebreide maatwerk website tot 8 pagina’s in React en Next.js, volledig afgestemd op uw bedrijf en Google SEO.',
-            offers: {
-              '@type': 'Offer',
-              price: '950.00',
-              priceCurrency: 'EUR',
-            },
+            price: '950.00',
+            priceCurrency: 'EUR',
           },
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          item: {
-            '@type': 'Product',
+          {
+            '@type': 'Offer',
             name: 'Maatwerk Webshop',
             description: 'Compleet ontworpen webshop tot 50 producten, iDEAL & betaalmethoden, voorraadbeheer en mobiele checkout.',
-            offers: {
-              '@type': 'Offer',
-              price: '1950.00',
-              priceCurrency: 'EUR',
-            },
+            price: '1950.00',
+            priceCurrency: 'EUR',
           },
-        },
-        {
-          '@type': 'ListItem',
-          position: 4,
-          item: {
-            '@type': 'Product',
+          {
+            '@type': 'Offer',
             name: 'Onderhoud Basis',
             description: 'Snelle Europese cloud hosting, SSL-certificaat, dagelijkse back-ups, beveiligingsmonitoring en technische updates.',
-            offers: {
-              '@type': 'Offer',
+            price: '49.00',
+            priceCurrency: 'EUR',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
               price: '49.00',
               priceCurrency: 'EUR',
-              eligibleQuantity: { '@type': 'QuantitativeValue', unitCode: 'MON' },
+              unitCode: 'MON',
             },
           },
-        },
-        {
-          '@type': 'ListItem',
-          position: 5,
-          item: {
-            '@type': 'Product',
+          {
+            '@type': 'Offer',
             name: 'Onderhoud & Content',
             description: 'Alles uit Onderhoud Basis plus doorlopende tekst- en fotowijzigingen, nieuwe projecten of producten plaatsen en directe support.',
-            offers: {
-              '@type': 'Offer',
+            price: '89.00',
+            priceCurrency: 'EUR',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
               price: '89.00',
               priceCurrency: 'EUR',
-              eligibleQuantity: { '@type': 'QuantitativeValue', unitCode: 'MON' },
+              unitCode: 'MON',
             },
           },
-        },
-      ],
+        ],
+      },
     },
   },
   {
     path: '/digitale-groei',
     breadcrumb: 'SEO & Organische Groei',
-    title: 'SEO & Vindbaarheid in Google - Pakketten | Webvastgoed.nl',
+    title: 'SEO Pakketten & Hoger in Google | Webvastgoed.nl',
     description:
-      'Structurele zoekmachine optimalisatie (SEO) voor hogere posities in Google. Bekijk onze heldere SEO Start, Grow en Dominate pakketten.',
+      'Structurele SEO pakketten (vanaf € 149,- p/m) voor hogere posities in Google en AI zoekmachines. Techniek, landingspagina’s, lokale SEO en autoriteit.',
     keywords: 'SEO pakketten, hoger in google komen, zoekmachine optimalisatie mkb, lokale seo uitbesteden',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: 'Zoekmachine Optimalisatie (SEO)',
+      name: 'SEO & Organische Groei Pakketten - Webvastgoed.nl',
+      description: 'Structurele zoekmachine optimalisatie (SEO) voor bedrijven in Nederland en België: technische SEO, contentstrategie, lokale vindbaarheid en AI-zoekzichtbaarheid.',
+      provider: {
+        '@type': 'Organization',
+        name: 'Webvastgoed.nl',
+        url: 'https://www.webvastgoed.nl',
+      },
+      areaServed: ['NL', 'BE'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'SEO Pakketten',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            name: 'SEO Start',
+            description: 'Technische SEO check, zoekwoordenonderzoek, metadata, H1/H2 structuur, interne linkstructuur en Google Search Console inrichting.',
+            price: '149.00',
+            priceCurrency: 'EUR',
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: '149.00', priceCurrency: 'EUR', unitCode: 'MON' },
+          },
+          {
+            '@type': 'Offer',
+            name: 'SEO Grow',
+            description: 'Doorlopende zoekwoordanalyse, contentoptimalisatie, nieuwe gerichte SEO landingspagina’s, interne linkbuilding en concurrentieanalyse.',
+            price: '299.00',
+            priceCurrency: 'EUR',
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: '299.00', priceCurrency: 'EUR', unitCode: 'MON' },
+          },
+          {
+            '@type': 'Offer',
+            name: 'SEO Dominate',
+            description: 'Uitgebreide content- en autoriteitsstrategie, meerdere nieuwe landingspagina’s per maand, actieve linkbuilding, CRO en maandelijkse strategiesessie.',
+            price: '549.00',
+            priceCurrency: 'EUR',
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: '549.00', priceCurrency: 'EUR', unitCode: 'MON' },
+          },
+        ],
+      },
+    },
   },
   {
     path: '/portfolio',
     breadcrumb: 'Portfolio & Cases',
-    title: 'Gerealiseerd Portfolio & Recente Websites | Webvastgoed.nl',
+    title: 'Portfolio & Live Cases Maatwerk Websites | Webvastgoed.nl',
     description:
-      'Bekijk recente maatwerk websites en webshops van Webvastgoed.nl: OnPoint Koeriers, Smart Stops Europe, Pastry Company en Brökling Afbouw & Montage.',
-    keywords: 'portfolio webdesign, maatwerk websites voorbeelden, OnPoint Koeriers, Smart Stops Europe, Pastry Company, Brökling Afbouw',
+      'Bekijk onze live Next.js cases OnPoint Koeriers en Smart Stops Europe, plus recente maatwerk webdesign projecten. 100% zonder WordPress of templates.',
+    keywords: 'portfolio webdesign, maatwerk websites voorbeelden, OnPoint Koeriers, Smart Stops Europe, nextjs portfolio',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Portfolio & Case Studies - Webvastgoed.nl',
-      description: 'Overzicht van maatwerk websites en webshops gerealiseerd door Webvastgoed.nl in React en Next.js.',
+      name: 'Portfolio & Live Case Studies - Webvastgoed.nl',
+      description: 'Overzicht van live maatwerk websites en webapplicaties gerealiseerd door Webvastgoed.nl in React en Next.js, waaronder OnPoint Koeriers en Smart Stops Europe.',
       url: 'https://www.webvastgoed.nl/portfolio',
       mainEntity: {
         '@type': 'ItemList',
@@ -160,9 +195,9 @@ const ROUTES = [
   {
     path: '/over-ons',
     breadcrumb: 'Over Ons & Werkwijze',
-    title: 'Over Ons & Onze Werkwijze | Webvastgoed.nl',
+    title: 'Over Ons & Werkwijze Maatwerk Websites | Webvastgoed.nl',
     description:
-      'Ontdek waarom Webvastgoed bewust kiest voor 100% maatwerk in React en Next.js zonder verouderde PHP systemen of standaard templates.',
+      'Maak kennis met Stefan en Webvastgoed.nl: 100% maatwerk websites en webshops in React & Next.js zonder WordPress, PHP plugins of wurgcontracten.',
     keywords: 'over webvastgoed, maatwerk webdesign zonder wordpress, react nextjs webbureau, veilige website laten bouwen',
     schema: {
       '@context': 'https://schema.org',
@@ -170,22 +205,34 @@ const ROUTES = [
       name: 'Over Webvastgoed.nl & Onze Werkwijze',
       description: 'Waarom Webvastgoed.nl kiest voor 100% maatwerk in React en Next.js zonder verouderde PHP plugins of standaard templates.',
       url: 'https://www.webvastgoed.nl/over-ons',
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Stefan',
+        jobTitle: 'Oprichter & Lead Developer',
+        image: 'https://www.webvastgoed.nl/assets/architect_stefan.jpg',
+        url: 'https://www.webvastgoed.nl/over-ons',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Webvastgoed.nl',
+          url: 'https://www.webvastgoed.nl',
+        },
+      },
     },
   },
   {
     path: '/faq',
     breadcrumb: 'Veelgestelde Vragen',
-    title: 'Veelgestelde Vragen (FAQ) - Maatwerk Websites, Webshops & Tarieven | Webvastgoed.nl',
+    title: 'Veelgestelde Vragen Websites & Tarieven | Webvastgoed.nl',
     description:
-      'Antwoorden op veelgestelde vragen over onze maatwerk websites zonder PHP, de € 300,- portfolio actie, bedrijfswebsites vanaf € 950,-, webshops vanaf € 1.950,- en onderhoud.',
+      'Antwoorden op vragen over onze maatwerk websites zonder PHP, de € 300,- starter actie, bedrijfswebsites (€ 950,-), webshops (€ 1.950,-) en onderhoud.',
     keywords: 'veelgestelde vragen website laten maken, website zonder php, kosten website laten bouwen, webvastgoed faq, website 300 euro',
   },
   {
     path: '/kennisbank',
     breadcrumb: 'Kennisbank & Advies',
-    title: 'Kennisbank & Advies - Alles over Maatwerk Websites, Kosten & SEO | Webvastgoed.nl',
+    title: 'Kennisbank Websites, Kosten & SEO | Webvastgoed.nl',
     description:
-      'Lees onze praktische gidsen over het laten maken van een bedrijfswebsite of webshop, de € 300,- starter actie, waarom React sneller is dan WordPress en tips per branche.',
+      'Praktische gidsen over een website laten maken of vernieuwen, React vs. WordPress, tarieven vanaf € 300,- en online vindbaarheid per branche.',
     keywords: 'kennisbank webdesign, website laten maken advies, wat kost een website, maatwerk website voordelen, webvastgoed kennisbank',
     schema: {
       '@context': 'https://schema.org',
@@ -210,7 +257,7 @@ const ROUTES = [
     breadcrumb: 'Contact & Project Bespreken',
     title: 'Contact & Project Bespreken | Webvastgoed.nl',
     description:
-      'Neem vrijblijvend contact op met Webvastgoed.nl voor de € 300,- portfolio actie, een maatwerk bedrijfswebsite (vanaf € 950,-) of een webshop (vanaf € 1.950,-).',
+      'Vraag vrijblijvend een voorstel aan bij Webvastgoed.nl voor de € 300,- starter actie, een bedrijfswebsite (vanaf € 950,-) of maatwerk webshop.',
     keywords: 'contact webvastgoed, website aanvragen, offerte maatwerk website, webdesign contact',
     schema: {
       '@context': 'https://schema.org',
@@ -258,9 +305,15 @@ const ROUTES = [
       datePublished: art.datePublished,
       dateModified: art.dateModified,
       author: {
-        '@type': 'Organization',
-        name: 'Webvastgoed.nl',
-        url: 'https://www.webvastgoed.nl',
+        '@type': 'Person',
+        name: 'Stefan',
+        jobTitle: 'Oprichter & Lead Developer',
+        url: 'https://www.webvastgoed.nl/over-ons',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Webvastgoed.nl',
+          url: 'https://www.webvastgoed.nl',
+        },
       },
       publisher: {
         '@type': 'Organization',

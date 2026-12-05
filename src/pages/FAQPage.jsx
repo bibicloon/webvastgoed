@@ -82,8 +82,8 @@ export default function FAQPage() {
       }}
     >
       <SEO
-        title="Veelgestelde Vragen (FAQ) - Maatwerk Websites, Webshops & Tarieven"
-        description="Antwoorden op veelgestelde vragen over onze maatwerk websites zonder PHP, de € 300,- portfolio actie, bedrijfswebsites vanaf € 950,-, webshops vanaf € 1.950,- en onderhoud."
+        title="Veelgestelde Vragen Websites & Tarieven"
+        description="Antwoorden op vragen over onze maatwerk websites zonder PHP, de € 300,- starter actie, bedrijfswebsites (€ 950,-), webshops (€ 1.950,-) en onderhoud."
         keywords="veelgestelde vragen website laten maken, website zonder php, kosten website laten bouwen, webvastgoed faq, website 300 euro"
         schema={faqSchema}
       />

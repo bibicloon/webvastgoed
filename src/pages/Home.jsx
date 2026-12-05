@@ -27,8 +27,8 @@ export default function Home() {
   return (
     <div>
       <SEO
-        title="Maatwerk Websites & Webshops zonder Standaard Templates"
-        description="Razendsnelle maatwerk websites en webshops op React & Next.js architectuur. Geen kwetsbare PHP plugins of standaard templates. Tijdelijke portfolio actie vanaf € 300,- eenmalig."
+        title="Maatwerk Websites & Webshops (Vanaf € 300)"
+        description="Razendsnelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Tijdelijke starter actie € 300,- eenmalig, binnen 7 dagen live."
         keywords="maatwerk website laten maken, website zonder wordpress, react webdesign, zakelijke website laten bouwen, webvastgoed"
         schema={homeSchema}
       />
