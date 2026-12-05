@@ -26,8 +26,9 @@
   --shadow-lg: 0 24px 48px rgba(9, 14, 23, 0.28);
   --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Standard Scrollbar Tokens (customize-scrollbar-color-and-thickness) */
-  --scrollbar-thumb: var(--color-slate);
+  /* Standard Scrollbar Tokens & Dark Native UI */
+  color-scheme: dark;
+  --scrollbar-thumb: rgba(197, 160, 89, 0.45);
   --scrollbar-track: var(--color-header-footer);
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -220,6 +221,9 @@ button {
 
 /* Native Modal Dialog (dialog & prevent-page-scroll-under-modal-dialog) */
 dialog.case-study-dialog {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 89, 0.5) #090E17;
   margin: auto;
   background-color: var(--color-dark-card);
   color: var(--color-light);
@@ -367,7 +371,7 @@ details.faq-disclosure[open] .faq-chevron {
 }
 
 /* Responsive Tablet & Mobile Optimizations */
-@media (max-width: 960px) {
+@media (max-width: 1160px) {
   .desktop-nav,
   .desktop-cta {
     display: none !important;
@@ -378,6 +382,22 @@ details.faq-disclosure[open] .faq-chevron {
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-floating-btn {
+    width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    bottom: 1rem !important;
+    right: 1rem !important;
+    gap: 0 !important;
+  }
+  .whatsapp-floating-label,
+  .whatsapp-status-dot {
+    display: none !important;
   }
 }
 

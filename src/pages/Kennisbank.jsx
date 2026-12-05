@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -23,6 +23,7 @@ function formatDutchDate(isoDate) {
 
 export default function Kennisbank() {
   const { slug } = useParams();
+  const [activeFilter, setActiveFilter] = useState('alles');
 
   // If a specific article slug is requested, render the full article view
   if (slug) {
@@ -255,71 +256,75 @@ export default function Kennisbank() {
                     <div
                       style={{
                         marginTop: '1.1rem',
-                        overflowX: 'auto',
                         borderRadius: '8px',
                         border: '1px solid rgba(197, 160, 89, 0.3)',
                         backgroundColor: 'rgba(9, 14, 23, 0.8)',
+                        overflow: 'hidden',
                       }}
                     >
-                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '520px' }}>
-                        {sec.table.caption && (
-                          <caption
-                            style={{
-                              textAlign: 'left',
-                              padding: '0.8rem 1rem',
-                              fontSize: '0.82rem',
-                              color: '#94A3B8',
-                              borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
-                            }}
-                          >
-                            {sec.table.caption}
-                          </caption>
-                        )}
-                        <thead>
-                          <tr style={{ backgroundColor: 'rgba(22, 34, 59, 0.95)' }}>
-                            {sec.table.headers.map((head, hIdx) => (
-                              <th
-                                key={hIdx}
-                                scope="col"
-                                style={{
-                                  textAlign: 'left',
-                                  padding: '0.85rem 1rem',
-                                  color: '#C5A059',
-                                  fontWeight: 700,
-                                  borderBottom: '1px solid rgba(197, 160, 89, 0.3)',
-                                }}
-                              >
-                                {head}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {sec.table.rows.map((row, rIdx) => (
-                            <tr
-                              key={rIdx}
-                              style={{
-                                borderBottom: rIdx < sec.table.rows.length - 1 ? '1px solid rgba(148, 163, 184, 0.14)' : 'none',
-                              }}
-                            >
-                              {row.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
+                      {sec.table.caption && (
+                        <div
+                          style={{
+                            padding: '0.85rem 1.05rem',
+                            fontSize: '0.84rem',
+                            fontWeight: 500,
+                            color: '#CBD5E1',
+                            backgroundColor: 'rgba(17, 26, 46, 0.92)',
+                            borderBottom: '1px solid rgba(197, 160, 89, 0.24)',
+                            lineHeight: 1.45,
+                          }}
+                        >
+                          {sec.table.caption}
+                        </div>
+                      )}
+                      <div style={{ overflowX: 'auto' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '520px' }}>
+                          <thead>
+                            <tr style={{ backgroundColor: 'rgba(22, 34, 59, 0.95)' }}>
+                              {sec.table.headers.map((head, hIdx) => (
+                                <th
+                                  key={hIdx}
+                                  scope="col"
                                   style={{
+                                    textAlign: 'left',
                                     padding: '0.85rem 1rem',
-                                    color: cIdx === 0 ? '#F5EFE4' : '#CBD5E1',
-                                    fontWeight: cIdx === 0 ? 600 : 400,
-                                    lineHeight: 1.5,
-                                    verticalAlign: 'top',
+                                    color: '#C5A059',
+                                    fontWeight: 700,
+                                    borderBottom: '1px solid rgba(197, 160, 89, 0.3)',
                                   }}
                                 >
-                                  {cell}
-                                </td>
+                                  {head}
+                                </th>
                               ))}
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody>
+                            {sec.table.rows.map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
+                                style={{
+                                  borderBottom: rIdx < sec.table.rows.length - 1 ? '1px solid rgba(148, 163, 184, 0.14)' : 'none',
+                                }}
+                              >
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    style={{
+                                      padding: '0.85rem 1rem',
+                                      color: cIdx === 0 ? '#F5EFE4' : '#CBD5E1',
+                                      fontWeight: cIdx === 0 ? 600 : 400,
+                                      lineHeight: 1.5,
+                                      verticalAlign: 'top',
+                                    }}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   )}
                 </section>
@@ -447,7 +452,7 @@ export default function Kennisbank() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
                 gap: '1.5rem',
               }}
             >
@@ -526,7 +531,7 @@ export default function Kennisbank() {
 
       <div className="container">
         {/* Centered Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
+        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.25rem auto' }}>
           <div className="badge-tag" style={{ marginBottom: '1rem' }}>
             <span>Kennisbank &amp; Inzichten</span>
           </div>
@@ -539,6 +544,49 @@ export default function Kennisbank() {
           </p>
         </div>
 
+        {/* Category Filter Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter kennisbank op categorie"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '0.65rem',
+            marginBottom: '2.75rem',
+          }}
+        >
+          {[
+            { id: 'alles', label: 'Alle Gidsen (12)' },
+            { id: 'vernieuwen', label: 'Website Vernieuwen' },
+            { id: 'branches', label: 'Per Branche' },
+            { id: 'tarieven', label: 'Tarieven & Techniek' },
+          ].map((tab) => {
+            const isActive = activeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(tab.id)}
+                style={{
+                  padding: '0.55rem 1.1rem',
+                  borderRadius: '6px',
+                  fontSize: '0.86rem',
+                  fontWeight: 600,
+                  border: isActive ? '1px solid #C5A059' : '1px solid rgba(197, 160, 89, 0.28)',
+                  backgroundColor: isActive ? '#C5A059' : 'rgba(22, 34, 59, 0.9)',
+                  color: isActive ? '#090E17' : '#E2E8F0',
+                  cursor: 'pointer',
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Articles Grid */}
         <div
           style={{
@@ -547,7 +595,13 @@ export default function Kennisbank() {
             gap: '2rem',
           }}
         >
-          {KENNISBANK_ARTICLES.map((article) => (
+          {KENNISBANK_ARTICLES.filter((art) => {
+            if (activeFilter === 'alles') return true;
+            if (activeFilter === 'vernieuwen') return art.category.includes('Overstappen');
+            if (activeFilter === 'branches') return art.category.startsWith('Branche:');
+            if (activeFilter === 'tarieven') return !art.category.includes('Overstappen') && !art.category.startsWith('Branche:');
+            return true;
+          }).map((article) => (
             <Link
               key={article.slug}
               to={`/kennisbank/${article.slug}`}
@@ -576,12 +630,13 @@ export default function Kennisbank() {
                     marginBottom: '0.9rem',
                     paddingBottom: '0.75rem',
                     borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
+                    minHeight: '38px',
                   }}
                 >
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                  <span style={{ fontSize: '0.73rem', fontWeight: 700, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     {article.category}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: '#94A3B8', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '0.8rem', color: '#94A3B8', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {article.readTime}
                   </span>
                 </div>
@@ -604,8 +659,8 @@ export default function Kennisbank() {
                   borderTop: '1px solid rgba(148, 163, 184, 0.16)',
                 }}
               >
-                <span style={{ fontSize: '0.84rem', color: '#94A3B8' }}>
-                  Praktisch advies
+                <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>
+                  Bijgewerkt {formatDutchDate(article.dateModified)}
                 </span>
                 <span
                   style={{

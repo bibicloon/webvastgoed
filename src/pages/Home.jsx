@@ -39,8 +39,8 @@ export default function Home() {
         style={{
           backgroundImage: `linear-gradient(95deg, rgba(9, 14, 23, 0.94) 0%, rgba(13, 21, 38, 0.88) 52%, rgba(17, 26, 46, 0.82) 100%), url('/assets/hero_architecture.jpg?v=2')`,
           color: '#F5EFE4',
-          paddingTop: 'clamp(3rem, 6vw, 5.25rem)',
-          paddingBottom: 'clamp(3.5rem, 7vw, 6rem)',
+          paddingTop: 'clamp(2rem, 4.5vw, 3.75rem)',
+          paddingBottom: 'clamp(2.5rem, 5vw, 4.5rem)',
           borderBottom: '1px solid rgba(197, 160, 89, 0.28)',
         }}
       >
@@ -55,15 +55,16 @@ export default function Home() {
           >
             {/* Left Column: Clear, High-Contrast Proposition */}
             <div style={{ textShadow: '0 2px 14px rgba(0, 0, 0, 0.65)' }}>
-              <div className="badge-tag" style={{ marginBottom: '1.35rem', textShadow: 'none' }}>
+              <div className="badge-tag" style={{ marginBottom: '1rem', textShadow: 'none' }}>
                 <span>100% Maatwerk · Geen PHP of Standaard Templates</span>
               </div>
 
               <h1
                 style={{
                   color: '#F5EFE4',
-                  marginBottom: '1.25rem',
-                  lineHeight: 1.2,
+                  fontSize: 'clamp(1.65rem, 1.15rem + 1.9vw, 2.75rem)',
+                  marginBottom: '1rem',
+                  lineHeight: 1.18,
                 }}
               >
                 Maatwerk website of webshop laten maken,{' '}
@@ -74,23 +75,23 @@ export default function Home() {
 
               <p
                 style={{
-                  fontSize: 'clamp(1rem, 0.95rem + 0.3vw, 1.1rem)',
+                  fontSize: 'clamp(0.96rem, 0.92rem + 0.25vw, 1.06rem)',
                   color: '#F1F5F9',
-                  lineHeight: 1.72,
-                  marginBottom: '1.6rem',
+                  lineHeight: 1.68,
+                  marginBottom: '1.35rem',
                 }}
               >
-                Uw website is meer dan een online visitekaartje: het is uw <strong style={{ color: '#C5A059', fontWeight: 600 }}>digitaal vastgoed</strong> en het fundament van uw bedrijf. Waar veel webbureaus werken met trage WordPress templates en kwetsbare PHP plugins, bouwen wij een oersterke fundering op maat met moderne React &amp; Next.js software. Haarscherp op laptop, telefoon en tablet.
+                Uw website is uw <strong style={{ color: '#C5A059', fontWeight: 600 }}>digitaal vastgoed</strong> en het fundament van uw onderneming. Waar veel bureaus werken met trage WordPress templates en kwetsbare PHP plugins, bouwen wij op maat met moderne React &amp; Next.js software. Haarscherp op laptop, telefoon en tablet.
               </p>
 
               {/* Key USPs */}
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2.25rem' }}>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.75rem' }}>
                 {[
-                  'Tijdelijke Portfolio Actie: complete starter website (tot 3 pagina’s) voor € 300,- eenmalig',
-                  'Heldere eenmalige tarieven: Bedrijfswebsite vanaf € 950,- & Maatwerk Webshop vanaf € 1.950,-',
+                  'Tijdelijke Portfolio Actie: complete starter website (tot 3 pagina’s) voor €\u00A0300,- eenmalig',
+                  'Heldere eenmalige tarieven: Bedrijfswebsite vanaf €\u00A0950,- & Maatwerk Webshop vanaf €\u00A01.950,-',
                   'Maximale veiligheid: geen verouderde PHP systemen die gehackt kunnen worden',
                 ].map((item, idx) => (
-                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.96rem', color: '#F8FAFC', fontWeight: 500 }}>
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.94rem', color: '#F8FAFC', fontWeight: 500 }}>
                     <CheckCircle2 size={18} color="#C5A059" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{item}</span>
                   </li>

@@ -69,11 +69,12 @@ export default function Navbar() {
             </span>
             <span
               style={{
-                fontSize: '0.68rem',
+                fontSize: '0.7rem',
                 letterSpacing: '0.08em',
-                color: '#94A3B8',
+                color: '#CBD5E1',
                 fontWeight: 500,
                 marginTop: '3px',
+                whiteSpace: 'nowrap',
               }}
             >
               Maatwerk Websites & Webshops
@@ -82,7 +83,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Multi-Page Navigation */}
-        <nav className="desktop-nav" aria-label="Hoofdnavigatie" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+        <nav className="desktop-nav" aria-label="Hoofdnavigatie" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -95,6 +96,7 @@ export default function Navbar() {
                 paddingBottom: '0.25rem',
                 textDecoration: 'none',
                 transition: 'all 0.2s ease',
+                whiteSpace: 'nowrap',
               })}
             >
               {link.name}

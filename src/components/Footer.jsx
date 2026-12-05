@@ -11,7 +11,7 @@ export default function Footer() {
         color: '#F5EFE4',
         borderTop: '1px solid rgba(197, 160, 89, 0.22)',
         paddingTop: '4.5rem',
-        paddingBottom: '2.5rem',
+        paddingBottom: '5.5rem',
       }}
     >
       <div className="container">

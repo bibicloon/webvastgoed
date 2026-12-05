@@ -266,13 +266,13 @@ export default function Portfolio() {
                       flexWrap: 'wrap',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '1rem',
+                      gap: '1.25rem',
                       marginBottom: '1.5rem',
                       paddingBottom: '1.25rem',
                       borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
                     }}
                   >
-                    <div>
+                    <div style={{ flex: '1 1 360px', minWidth: 0 }}>
                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem', marginBottom: '0.45rem' }}>
                         <span
                           style={{
@@ -293,7 +293,7 @@ export default function Portfolio() {
                           {project.category} · {project.location}
                         </span>
                       </div>
-                      <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: '#F5EFE4' }}>
+                      <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.38rem, 2vw, 1.8rem)', color: '#F5EFE4' }}>
                         {project.title}: maatwerk architectuur en resultaat
                       </h3>
                     </div>
@@ -302,7 +302,7 @@ export default function Portfolio() {
                       type="button"
                       onClick={() => openModal(project)}
                       className="btn-secondary"
-                      style={{ padding: '0.65rem 1.2rem', fontSize: '0.85rem' }}
+                      style={{ padding: '0.65rem 1.2rem', fontSize: '0.85rem', flexShrink: 0 }}
                     >
                       <span>Grote preview openen</span>
                     </button>

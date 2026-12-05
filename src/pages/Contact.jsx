@@ -264,9 +264,9 @@ export default function Contact() {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.15rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.15rem', alignItems: 'end' }}>
                   <div>
-                    <label htmlFor="contact-email" style={{ fontSize: '0.82rem', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', marginBottom: '0.45rem' }}>
+                    <label htmlFor="contact-email" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', marginBottom: '0.45rem', whiteSpace: 'nowrap' }}>
                       E-mailadres *
                     </label>
                     <input
@@ -290,8 +290,8 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" style={{ fontSize: '0.82rem', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', marginBottom: '0.45rem' }}>
-                      Telefoon / WhatsApp (optioneel)
+                    <label htmlFor="contact-phone" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', marginBottom: '0.45rem', whiteSpace: 'nowrap' }}>
+                      Telefoon / WhatsApp <span style={{ color: '#94A3B8', fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>(optioneel)</span>
                     </label>
                     <input
                       id="contact-phone"

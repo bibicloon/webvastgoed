@@ -29,7 +29,6 @@ export default function OverOns() {
             '@type': 'Person',
             'name': 'Stefan',
             'jobTitle': 'Oprichter & Lead Developer',
-            'image': 'https://www.webvastgoed.nl/assets/architect_stefan.jpg',
             'url': 'https://www.webvastgoed.nl/over-ons',
             'worksFor': {
               '@type': 'Organization',
@@ -107,34 +106,34 @@ export default function OverOns() {
             </blockquote>
 
             <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.2)', paddingTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem' }}>
                 <img
                   src="/assets/architect_stefan.jpg"
-                  alt="Stefan - Oprichter en Lead Developer van Webvastgoed.nl"
+                  alt="Webvastgoed.nl digitale webarchitectuur en ontwerpstudio"
                   loading="lazy"
                   decoding="async"
                   width="64"
                   height="64"
                   style={{
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '50%',
+                    width: '60px',
+                    height: '60px',
+                    borderRadius: '6px',
                     objectFit: 'cover',
-                    border: '2px solid rgba(197, 160, 89, 0.7)',
+                    border: '1px solid rgba(197, 160, 89, 0.65)',
                     flexShrink: 0,
                   }}
                 />
                 <div>
-                  <div className="font-serif" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#C5A059' }}>
+                  <div className="font-serif" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#C5A059', lineHeight: 1.2 }}>
                     Stefan
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600 }}>
-                    Oprichter &amp; Lead Developer · Webvastgoed.nl
+                  <div style={{ fontSize: '0.8rem', color: '#CBD5E1', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 600, marginTop: '0.2rem' }}>
+                    Oprichter · Webvastgoed.nl
                   </div>
                 </div>
               </div>
 
-              <Link to="/portfolio" style={{ color: '#C5A059', fontSize: '0.9rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              <Link to="/portfolio" style={{ color: '#C5A059', fontSize: '0.9rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
                 <span>Bekijk ons werk</span>
                 <ArrowRight size={15} />
               </Link>

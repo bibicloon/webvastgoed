@@ -441,17 +441,17 @@ export default function DigitaleGroei() {
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
-                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 1</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600, whiteSpace: 'nowrap' }}>Maand 1</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Volledige technische audit, zoekwoordenonderzoek, opschonen indexatie/redirects, herschrijven titels &amp; meta descriptions.</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Schone indexatie in Google, hogere klikratio (CTR) en eerste stijging in vertoningen.</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
-                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 2 – 3</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600, whiteSpace: 'nowrap' }}>Maand 2 – 3</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Publiceren nieuwe commerciële landingspagina’s, interne linkstructuur versterken, optimaliseren Google Bedrijfsprofiel &amp; Schema.org.</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Eerste top-10 posities op specifieke branche- en regionale zoektermen; toename gerichte bezoekers.</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Maand 4 – 6</td>
+                  <td style={{ padding: '0.9rem 1rem', color: '#F5EFE4', fontWeight: 600, whiteSpace: 'nowrap' }}>Maand 4 – 6</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Doorlopende uitbreiding contentclusters, kwalitatieve autoriteitsopbouw (backlinks &amp; vermeldingen) en conversie-optimalisatie.</td>
                   <td style={{ padding: '0.9rem 1rem', color: '#CBD5E1', lineHeight: 1.55 }}>Stabiele topposities op winstgevende kernzoekwoorden en structurele instroom van eigen offerteaanvragen.</td>
                 </tr>

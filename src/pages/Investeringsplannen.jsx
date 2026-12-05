@@ -433,17 +433,19 @@ export default function Investeringsplannen() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059', marginBottom: '0.4rem' }}>
-                  Technisch Ontzorgd
+                <div style={{ minHeight: '28px', display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059' }}>
+                    Technisch Ontzorgd
+                  </span>
                 </div>
-                <h3 style={{ fontSize: '1.55rem', color: '#F5EFE4', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.42rem', color: '#F5EFE4', marginBottom: '0.6rem', whiteSpace: 'nowrap' }}>
                   Onderhoud Basis
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem' }}>
-                  <span className="font-serif" style={{ fontSize: '2.4rem', fontWeight: 700, color: '#C5A059', lineHeight: 1 }}>
-                    € 49,-
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem', minHeight: '42px' }}>
+                  <span className="font-serif" style={{ fontSize: '2.35rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                    €&nbsp;49,-
                   </span>
-                  <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>p/m (excl. btw)</span>
+                  <span style={{ fontSize: '0.9rem', color: '#94A3B8', whiteSpace: 'nowrap' }}>p/m (excl. btw)</span>
                 </div>
                 <p style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   Voor ondernemers die willen dat hun website of webshop altijd razendsnel, veilig en up-to-date in de lucht blijft zonder er zelf naar om te kijken.
@@ -487,7 +489,7 @@ export default function Investeringsplannen() {
               }}
             >
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                <div style={{ minHeight: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059' }}>
                     Volledig Ontzorgd
                   </span>
@@ -501,19 +503,20 @@ export default function Investeringsplannen() {
                       fontWeight: 700,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
+                      whiteSpace: 'nowrap',
                     }}
                   >
                     Meest Gekozen
                   </span>
                 </div>
-                <h3 style={{ fontSize: '1.55rem', color: '#F5EFE4', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.42rem', color: '#F5EFE4', marginBottom: '0.6rem', whiteSpace: 'nowrap' }}>
                   Onderhoud &amp; Content
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem' }}>
-                  <span className="font-serif" style={{ fontSize: '2.4rem', fontWeight: 700, color: '#C5A059', lineHeight: 1 }}>
-                    € 89,-
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem', minHeight: '42px' }}>
+                  <span className="font-serif" style={{ fontSize: '2.35rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                    €&nbsp;89,-
                   </span>
-                  <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>p/m (excl. btw)</span>
+                  <span style={{ fontSize: '0.9rem', color: '#94A3B8', whiteSpace: 'nowrap' }}>p/m (excl. btw)</span>
                 </div>
                 <p style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   Voor bedrijven die naast snelle hosting ook regelmatig teksten, foto&apos;s, projecten of producten willen laten aanpassen zonder losse uurtarieven.
@@ -556,13 +559,15 @@ export default function Investeringsplannen() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#94A3B8', marginBottom: '0.4rem' }}>
-                  Zelf Beheerd
+                <div style={{ minHeight: '28px', display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#94A3B8' }}>
+                    Zelf Beheerd
+                  </span>
                 </div>
-                <h3 style={{ fontSize: '1.55rem', color: '#F5EFE4', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.42rem', color: '#F5EFE4', marginBottom: '0.6rem', whiteSpace: 'nowrap' }}>
                   Geen onderhoud?
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginBottom: '1.1rem', minHeight: '42px' }}>
                   <span className="font-serif" style={{ fontSize: '1.65rem', fontWeight: 700, color: '#F5EFE4', lineHeight: 1.2 }}>
                     Eigen hosting
                   </span>
@@ -629,8 +634,8 @@ export default function Investeringsplannen() {
               <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#94A3B8', marginBottom: '0.4rem' }}>
                 Traditioneel Webbureau
               </div>
-              <div className="font-serif" style={{ fontSize: '1.65rem', color: '#F5EFE4', fontWeight: 700, marginBottom: '1rem' }}>
-                € 3.500,- tot € 7.500,-
+              <div className="font-serif" style={{ fontSize: '1.42rem', color: '#F5EFE4', fontWeight: 700, marginBottom: '1rem', whiteSpace: 'nowrap' }}>
+                €&nbsp;3.500,- tot €&nbsp;7.500,-
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.55 }}>
                 <li>• Hoge aanloopkosten door kantoorpanden, accountmanagers en vergaderingen</li>
@@ -652,8 +657,8 @@ export default function Investeringsplannen() {
               <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#94A3B8', marginBottom: '0.4rem' }}>
                 Standaard Template Bouwer
               </div>
-              <div className="font-serif" style={{ fontSize: '1.65rem', color: '#F5EFE4', fontWeight: 700, marginBottom: '1rem' }}>
-                € 500,- tot € 1.500,-
+              <div className="font-serif" style={{ fontSize: '1.42rem', color: '#F5EFE4', fontWeight: 700, marginBottom: '1rem', whiteSpace: 'nowrap' }}>
+                €&nbsp;500,- tot €&nbsp;1.500,-
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.55 }}>
                 <li>• Standaard thema dat al door duizenden andere bedrijven wordt gebruikt</li>
@@ -675,8 +680,8 @@ export default function Investeringsplannen() {
               <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059', marginBottom: '0.4rem' }}>
                 Webvastgoed.nl Maatwerk
               </div>
-              <div className="font-serif" style={{ fontSize: '1.65rem', color: '#C5A059', fontWeight: 700, marginBottom: '1rem' }}>
-                € 300,- actie of v.a. € 950,-
+              <div className="font-serif" style={{ fontSize: '1.42rem', color: '#C5A059', fontWeight: 700, marginBottom: '1rem', whiteSpace: 'nowrap' }}>
+                €&nbsp;300,- actie · v.a. €&nbsp;950,-
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#F1F5F9', lineHeight: 1.55 }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>

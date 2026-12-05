@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 export const WHATSAPP_URL = 'https://wa.me/31630037257?text=Hallo%20Webvastgoed%2C%20ik%20heb%20een%20vraag%20over%20een%20maatwerk%20website.';
 export const WHATSAPP_DISPLAY = '+31 6 3003 7257';
@@ -24,6 +25,13 @@ export function WhatsAppIcon({ size = 18, color = 'currentColor' }) {
 }
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation();
+
+  // Op de contactpagina staat al een prominente WhatsApp-kaart; voorkom dubbele knoppen en overlap
+  if (pathname === '/contact') {
+    return null;
+  }
+
   return (
     <a
       href={WHATSAPP_URL}
@@ -33,36 +41,38 @@ export default function WhatsAppButton() {
       className="whatsapp-floating-btn"
       style={{
         position: 'fixed',
-        bottom: '1.5rem',
-        right: '1.5rem',
+        bottom: '1.35rem',
+        right: '1.35rem',
         zIndex: 95,
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '0.65rem',
+        justifyContent: 'center',
+        gap: '0.6rem',
         backgroundColor: 'rgba(17, 26, 46, 0.96)',
         backdropFilter: 'blur(10px)',
         color: '#F5EFE4',
         border: '1px solid #C5A059',
         borderRadius: '50px',
-        padding: '0.8rem 1.35rem',
+        padding: '0.72rem 1.2rem',
         boxShadow: '0 12px 32px rgba(0, 0, 0, 0.65)',
         fontWeight: 600,
-        fontSize: '0.88rem',
+        fontSize: '0.86rem',
         letterSpacing: '0.02em',
         textDecoration: 'none',
       }}
     >
       <span
+        className="whatsapp-status-dot"
         style={{
-          width: '10px',
-          height: '10px',
+          width: '9px',
+          height: '9px',
           borderRadius: '50%',
           backgroundColor: '#22C55E',
           boxShadow: '0 0 8px rgba(34, 197, 94, 0.8)',
           flexShrink: 0,
         }}
       />
-      <WhatsAppIcon size={18} color="#C5A059" />
+      <WhatsAppIcon size={19} color="#C5A059" />
       <span className="whatsapp-floating-label">Direct WhatsApp</span>
     </a>
   );

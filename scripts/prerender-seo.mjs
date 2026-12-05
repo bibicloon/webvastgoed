@@ -209,7 +209,6 @@ const ROUTES = [
         '@type': 'Person',
         name: 'Stefan',
         jobTitle: 'Oprichter & Lead Developer',
-        image: 'https://www.webvastgoed.nl/assets/architect_stefan.jpg',
         url: 'https://www.webvastgoed.nl/over-ons',
         worksFor: {
           '@type': 'Organization',
