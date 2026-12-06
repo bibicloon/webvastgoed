@@ -21,6 +21,8 @@ const BREADCRUMB_NAMES = {
   '/kennisbank/website-voor-zakelijke-dienstverlening-en-advies': 'Website voor Zakelijke Dienstverlening',
   '/kennisbank/wordpress-website-vervangen-door-maatwerk': 'WordPress Website Vernieuwen',
   '/kennisbank/bestaande-website-laten-vernieuwen': 'Bestaande Website Laten Vernieuwen',
+  '/kennisbank/website-voor-kapsalon-en-barbershop': 'Website voor Kapsalon & Barbershop',
+  '/kennisbank/website-laten-maken-zzp': 'Website Laten Maken ZZP',
   '/contact': 'Contact & Project Bespreken',
   '/privacybeleid': 'Privacybeleid & Cookieverklaring',
   '/algemene-voorwaarden': 'Algemene Voorwaarden',

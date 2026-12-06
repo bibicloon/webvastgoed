@@ -557,7 +557,7 @@ export default function Kennisbank() {
           }}
         >
           {[
-            { id: 'alles', label: 'Alle Gidsen (12)' },
+            { id: 'alles', label: `Alle Gidsen (${KENNISBANK_ARTICLES.length})` },
             { id: 'vernieuwen', label: 'Website Vernieuwen' },
             { id: 'branches', label: 'Per Branche' },
             { id: 'tarieven', label: 'Tarieven & Techniek' },
