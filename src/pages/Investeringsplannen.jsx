@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import PackageConfigurator from '../components/PackageConfigurator';
 
 export default function Investeringsplannen() {
   const plansSchema = {
@@ -73,12 +74,11 @@ export default function Investeringsplannen() {
 
   return (
     <div
-      className="bg-luxury-cover"
+      className="blueprint-surface"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.82) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_investeringsplannen.jpg?v=2')`,
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
+        paddingTop: 'clamp(3rem, 6vw, 4.75rem)',
         paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
@@ -90,19 +90,18 @@ export default function Investeringsplannen() {
       />
 
       <div className="container">
-        {/* Centered Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Heldere Tarieven · Geen Verborgen Kosten</span>
-          </div>
-
+        {/* Centered Header (Clean, no eyebrow pill) */}
+        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Website of webshop laten maken: tarieven &amp; pakketten
           </h1>
-          <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Bij Webvastgoed betaalt u een heldere eenmalige investering voor het ontwerp en de bouw van uw website of webshop. Zo zit u nergens onnodig aan vast en krijgt u 100% maatwerk zonder standaard templates of verouderde PHP systemen.
+          <p style={{ fontSize: '1.08rem', color: '#CBD5E1', lineHeight: 1.68 }}>
+            Heldere eenmalige bouwtarieven zonder verplichte onderhoudscontracten. Gebruik onze keuzehulp voor een directe indicatie of vergelijk alle pakketten hieronder.
           </p>
         </div>
+
+        {/* Interactieve 2-stappen Prijs- & Pakket-Keuzehulp */}
+        <PackageConfigurator />
 
         {/* Highlight Banner: Portfolio Actie € 300,- */}
         <div
@@ -604,9 +603,6 @@ export default function Investeringsplannen() {
           }}
         >
           <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '0.85rem' }}>
-              <span>Eerlijke Vergelijking</span>
-            </div>
             <h2 style={{ fontSize: 'clamp(1.55rem, 2.2vw, 2.2rem)', color: '#F5EFE4', marginBottom: '0.75rem' }}>
               Waarom kunnen wij maatwerk aanbieden voor dit tarief?
             </h2>

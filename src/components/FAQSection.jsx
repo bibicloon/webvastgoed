@@ -50,12 +50,9 @@ export default function FAQSection() {
   return (
     <section
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.82) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_faq.jpg?v=2')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundColor: '#0C1322',
         color: '#F5EFE4',
-        padding: '6rem 0',
-        borderTop: '1px solid rgba(197, 160, 89, 0.25)',
+        padding: 'clamp(4rem, 7vw, 6rem) 0',
       }}
     >
       <script
@@ -64,16 +61,12 @@ export default function FAQSection() {
       />
 
       <div className="container">
-        <div style={{ textAlign: 'center', maxWidth: '740px', margin: '0 auto 3.25rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Veelgestelde Vragen</span>
-          </div>
-
+        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem auto' }}>
           <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
-            Duidelijke antwoorden vooraf
+            Veelgestelde vragen vooraf
           </h2>
-          <p style={{ fontSize: '1.08rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Alles over onze maatwerk aanpak, het verschil met standaard templates en onze tarieven.
+          <p style={{ fontSize: '1.05rem', color: '#CBD5E1', lineHeight: 1.65 }}>
+            Heldere antwoorden over onze maatwerk aanpak, het verschil met standaard templates en onze tarieven.
           </p>
         </div>
 

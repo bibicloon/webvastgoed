@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
+import ArchitectureCompare from '../components/ArchitectureCompare';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
+
+const LIVE_PROJECT_IDS = new Set(['onpoint', 'smartstops']);
 
 export default function Home() {
   const homeSchema = {
@@ -20,8 +23,8 @@ export default function Home() {
       'Maatwerk website laten maken',
       'Webshop laten bouwen',
       'React & Next.js webarchitectuur',
-      'Zoekmachine optimalisatie (SEO)'
-    ]
+      'Zoekmachine optimalisatie (SEO)',
+    ],
   };
 
   return (
@@ -33,15 +36,13 @@ export default function Home() {
         schema={homeSchema}
       />
 
-      {/* 1. HERO SECTIE MET DONKERE LUXE OVERLAY VOOR MAXIMAAL CONTRAST */}
+      {/* 1. ARCHITECTURALE HERO (Pure Dark Luxury + Blueprint Canvas) */}
       <section
-        className="bg-luxury-cover"
+        className="blueprint-surface"
         style={{
-          backgroundImage: `linear-gradient(95deg, rgba(9, 14, 23, 0.94) 0%, rgba(13, 21, 38, 0.88) 52%, rgba(17, 26, 46, 0.82) 100%), url('/assets/hero_architecture.jpg?v=2')`,
           color: '#F5EFE4',
-          paddingTop: 'clamp(2rem, 4.5vw, 3.75rem)',
-          paddingBottom: 'clamp(2.5rem, 5vw, 4.5rem)',
-          borderBottom: '1px solid rgba(197, 160, 89, 0.28)',
+          paddingTop: 'clamp(2.5rem, 5vw, 4.5rem)',
+          paddingBottom: 'clamp(3rem, 6vw, 5rem)',
         }}
       >
         <div className="container">
@@ -49,49 +50,53 @@ export default function Home() {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-              gap: 'clamp(2rem, 4vw, 3.5rem)',
+              gap: 'clamp(2.25rem, 4.5vw, 4rem)',
               alignItems: 'center',
             }}
           >
-            {/* Left Column: Clear, High-Contrast Proposition */}
-            <div style={{ textShadow: '0 2px 14px rgba(0, 0, 0, 0.65)' }}>
-              <div className="badge-tag" style={{ marginBottom: '1rem', textShadow: 'none' }}>
-                <span>100% Maatwerk · Geen PHP of Standaard Templates</span>
-              </div>
-
+            {/* Left Column: Monumental Statement (No eyebrow pill, no single-word accent tell) */}
+            <div className="hero-reveal">
               <h1
                 style={{
                   color: '#F5EFE4',
-                  fontSize: 'clamp(1.65rem, 1.15rem + 1.9vw, 2.75rem)',
-                  marginBottom: '1rem',
-                  lineHeight: 1.18,
+                  fontSize: 'clamp(1.8rem, 1.25rem + 2.15vw, 3.05rem)',
+                  marginBottom: '1.25rem',
+                  lineHeight: 1.14,
+                  letterSpacing: '0.015em',
                 }}
               >
-                Maatwerk website of webshop laten maken,{' '}
-                <span style={{ color: '#C5A059', fontWeight: 700 }}>
-                  gebouwd voor resultaat.
-                </span>
+                Maatwerk websites en webshops, gebouwd als digitaal vastgoed.
               </h1>
+
+              <div
+                style={{
+                  width: '72px',
+                  height: '2px',
+                  backgroundColor: '#C5A059',
+                  marginBottom: '1.35rem',
+                }}
+              />
 
               <p
                 style={{
-                  fontSize: 'clamp(0.96rem, 0.92rem + 0.25vw, 1.06rem)',
-                  color: '#F1F5F9',
-                  lineHeight: 1.68,
-                  marginBottom: '1.35rem',
+                  fontSize: 'clamp(1rem, 0.94rem + 0.25vw, 1.08rem)',
+                  color: '#CBD5E1',
+                  lineHeight: 1.72,
+                  marginBottom: '1.5rem',
+                  maxWidth: '58ch',
                 }}
               >
-                Uw website is uw <strong style={{ color: '#C5A059', fontWeight: 600 }}>digitaal vastgoed</strong> en het fundament van uw onderneming. Waar veel bureaus werken met trage WordPress templates en kwetsbare PHP plugins, bouwen wij op maat met moderne React &amp; Next.js software. Haarscherp op laptop, telefoon en tablet.
+                Geen trage WordPress templates of kwetsbare PHP plugins, maar een oersterke fundering in moderne React &amp; Next.js software. Haarscherp op laptop, telefoon en tablet — opgeleverd binnen 5 tot 10 werkdagen.
               </p>
 
-              {/* Key USPs */}
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.75rem' }}>
+              {/* Concise Key Facts */}
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '2rem' }}>
                 {[
-                  'Tijdelijke Portfolio Actie: complete starter website (tot 3 pagina’s) voor €\u00A0300,- eenmalig',
-                  'Heldere eenmalige tarieven: Bedrijfswebsite vanaf €\u00A0950,- & Maatwerk Webshop vanaf €\u00A01.950,-',
-                  'Maximale veiligheid: geen verouderde PHP systemen die gehackt kunnen worden',
+                  'Tijdelijke Portfolio Actie: starter website (tot 3 pagina’s) voor €\u00A0300,- eenmalig',
+                  'Bedrijfswebsite vanaf €\u00A0950,- eenmalig · Maatwerk Webshop vanaf €\u00A01.950,-',
+                  '100% uw eigendom, zonder verplichte onderhoudscontracten',
                 ].map((item, idx) => (
-                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.94rem', color: '#F8FAFC', fontWeight: 500 }}>
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.95rem', color: '#F1F5F9', fontWeight: 500 }}>
                     <CheckCircle2 size={18} color="#C5A059" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{item}</span>
                   </li>
@@ -99,45 +104,46 @@ export default function Home() {
               </ul>
 
               {/* Buttons */}
-              <div className="hero-btn-group" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', textShadow: 'none' }}>
+              <div className="hero-btn-group" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
                 <Link to="/investeringsplannen" className="btn-primary">
-                  <span>Bekijk Tarieven &amp; Actie</span>
+                  <span>Bekijk Tarieven &amp; Keuzehulp</span>
                   <ArrowRight size={17} />
                 </Link>
 
                 <Link to="/portfolio" className="btn-secondary">
-                  <span>Bekijk Recente Projecten</span>
+                  <span>Bekijk Live Cases</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right Column: Real Multi-Device Showcase Image (LCP Image) */}
-            <div>
+            {/* Right Column: Architectural Framed Showcase (LCP Image) */}
+            <div className="hero-reveal-delay">
               <Link
                 to="/portfolio"
                 className="portfolio-card"
                 style={{
                   display: 'block',
-                  borderRadius: '10px',
+                  borderRadius: '12px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(197, 160, 89, 0.48)',
-                  boxShadow: '0 24px 54px rgba(0, 0, 0, 0.7)',
-                  backgroundColor: '#090E17',
+                  border: '1px solid rgba(197, 160, 89, 0.42)',
+                  backgroundColor: '#0D1526',
                 }}
               >
-                <img
-                  src="/assets/marktplaats_1_onpoint_koeriers.jpg"
-                  alt="OnPoint Koeriers maatwerk website weergave op laptop, telefoon en tablet"
-                  fetchPriority="high"
-                  width="1280"
-                  height="853"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
+                <div style={{ overflow: 'hidden', backgroundColor: '#090E17' }}>
+                  <img
+                    src="/assets/marktplaats_1_onpoint_koeriers.jpg"
+                    alt="OnPoint Koeriers live maatwerk Next.js website weergave op laptop, telefoon en tablet"
+                    fetchPriority="high"
+                    width="1280"
+                    height="853"
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                  />
+                </div>
                 <div
                   style={{
-                    padding: '1rem 1.35rem',
-                    backgroundColor: 'rgba(22, 34, 59, 0.96)',
-                    borderTop: '1px solid rgba(197, 160, 89, 0.28)',
+                    padding: '1.05rem 1.35rem',
+                    backgroundColor: '#0D1526',
+                    borderTop: '1px solid rgba(197, 160, 89, 0.22)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -147,8 +153,19 @@ export default function Home() {
                     color: '#CBD5E1',
                   }}
                 >
-                  <span>
-                    Uitgelicht project: <strong style={{ color: '#F5EFE4' }}>OnPoint Koeriers</strong>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+                    <span
+                      style={{
+                        width: '8px',
+                        height: '8px',
+                        borderRadius: '50%',
+                        backgroundColor: '#22C55E',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>
+                      <strong style={{ color: '#F5EFE4' }}>OnPoint Koeriers</strong> · Live in Next.js
+                    </span>
                   </span>
                   <span
                     style={{
@@ -161,7 +178,7 @@ export default function Home() {
                       gap: '0.35rem',
                     }}
                   >
-                    <span>Bekijk portfolio</span>
+                    <span>Case bekijken</span>
                     <ArrowRight size={15} />
                   </span>
                 </div>
@@ -171,28 +188,74 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. RECENTE PROJECTEN SECTIE (Ruime 2x2 Grid + Achtergrondafbeelding) */}
+      {/* 2. RANDLOZE ARCHITECTURALE TRUST- & KERNFEITENBALK */}
+      <section aria-label="Kernfeiten Webvastgoed" style={{ backgroundColor: '#0C1322' }}>
+        <div className="container">
+          <div className="trust-strip-grid">
+            {[
+              { value: 'React & Next.js', label: 'Moderne webarchitectuur' },
+              { value: '0% PHP', label: 'Geen lekke plugins of wp-admin' },
+              { value: '5–10 dagen', label: 'Gemiddelde oplevertijd' },
+              { value: '€\u00A0300,-', label: 'Eenmalige starter actie' },
+              { value: '100% Eigendom', label: 'Geen verplichte contracten' },
+            ].map((item, idx) => (
+              <div key={idx} className="trust-strip-item">
+                <div
+                  className="font-serif tabular-nums"
+                  style={{
+                    fontSize: 'clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem)',
+                    fontWeight: 700,
+                    color: '#C5A059',
+                    marginBottom: '0.25rem',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {item.value}
+                </div>
+                <div style={{ fontSize: '0.84rem', color: '#CBD5E1', lineHeight: 1.4 }}>
+                  {item.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. INTERACTIEVE ARCHITECTUUR- & SNELHEIDSVERGELIJKER ("Show, Don't Tell") */}
+      <ArchitectureCompare />
+
+      {/* 4. FLAGSHIP PORTFOLIO SHOWCASE (Ademend, geen achtergrondfoto-ruis) */}
       <section
+        className="blueprint-surface-deep"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(17, 26, 46, 0.90) 0%, rgba(9, 14, 23, 0.84) 50%, rgba(17, 26, 46, 0.92) 100%), url('/assets/hero_portfolio.jpg?v=2')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
           color: '#F5EFE4',
-          padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-          borderBottom: '1px solid rgba(197, 160, 89, 0.25)',
+          padding: 'clamp(4rem, 7vw, 6.25rem) 0',
+          borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
         }}
       >
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.25rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-              <span>Gerealiseerd Werk</span>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: '1.5rem',
+              marginBottom: '3rem',
+            }}
+          >
+            <div style={{ maxWidth: '640px' }}>
+              <h2 style={{ color: '#F5EFE4', marginBottom: '0.7rem' }}>
+                Recente projecten uit ons portfolio
+              </h2>
+              <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.65 }}>
+                Van zakelijk spoedtransport en internationale routeplanners tot luxe webshops en vakbedrijven. Elk ontwerp is vanaf een leeg canvas gebouwd.
+              </p>
             </div>
-            <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
-              Recente projecten uit ons portfolio
-            </h2>
-            <p style={{ color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.65 }}>
-              Van zakelijk spoedtransport en afbouw tot internationale reisplatforms en luxe webshops. Elk project is 100% op maat ontworpen voor laptop, telefoon en tablet.
-            </p>
+            <Link to="/portfolio" className="arch-link" style={{ fontSize: '0.96rem' }}>
+              <span>Alle cases &amp; technische details</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
 
           <div
@@ -203,322 +266,333 @@ export default function Home() {
               gap: '2.25rem',
             }}
           >
-            {PORTFOLIO_PROJECTS.map((project) => (
-              <Link
-                key={project.id}
-                to="/portfolio"
-                className="portfolio-card"
-                style={{
-                  backgroundColor: 'rgba(17, 26, 46, 0.92)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(197, 160, 89, 0.32)',
-                  borderRadius: '10px',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  textDecoration: 'none',
-                  boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
-                }}
-              >
-                <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', backgroundColor: '#090E17' }}>
-                  <img
-                    src={project.image}
-                    alt={`${project.title} website op laptop, telefoon en tablet`}
-                    loading="lazy"
-                    decoding="async"
-                    width="1280"
-                    height="853"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                </div>
-                <div style={{ padding: 'clamp(1.25rem, 3vw, 1.85rem)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                  <div>
-                    <div style={{ fontSize: '0.75rem', color: '#C5A059', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                      {project.category}
-                    </div>
-                    <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.7rem)', color: '#F5EFE4', marginBottom: '0.5rem' }}>
-                      {project.title}
-                    </h3>
-                    <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.35rem' }}>
-                      {project.summary}
-                    </p>
+            {PORTFOLIO_PROJECTS.map((project) => {
+              const isLive = LIVE_PROJECT_IDS.has(project.id);
+              return (
+                <Link
+                  key={project.id}
+                  to="/portfolio"
+                  className="portfolio-card"
+                  style={{
+                    backgroundColor: '#0D1526',
+                    border: '1px solid rgba(197, 160, 89, 0.24)',
+                    borderRadius: '12px',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', backgroundColor: '#090E17' }}>
+                    <img
+                      src={project.image}
+                      alt={`${project.title} website op laptop, telefoon en tablet`}
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="853"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
                   </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '1rem',
-                      paddingTop: '1rem',
-                      borderTop: '1px solid rgba(148, 163, 184, 0.18)',
-                      fontSize: '0.88rem',
-                    }}
-                  >
-                    <span style={{ color: '#94A3B8', fontWeight: 500, fontSize: '0.84rem' }}>
-                      Laptop · Telefoon · Tablet
-                    </span>
-                    <span
+                  <div style={{ padding: 'clamp(1.35rem, 3vw, 1.9rem)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                        <span style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600 }}>
+                          {project.category}
+                        </span>
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            fontSize: '0.76rem',
+                            fontWeight: 600,
+                            color: isLive ? '#86EFAC' : '#94A3B8',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {isLive && (
+                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22C55E' }} />
+                          )}
+                          {isLive ? 'Live' : 'Showcase'}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.65rem)', color: '#F5EFE4', marginBottom: '0.55rem' }}>
+                        {project.title}
+                      </h3>
+                      <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.35rem' }}>
+                        {project.summary}
+                      </p>
+                    </div>
+                    <div
                       style={{
-                        color: '#C5A059',
-                        fontWeight: 600,
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0,
-                        display: 'inline-flex',
+                        display: 'flex',
                         alignItems: 'center',
-                        gap: '0.35rem',
+                        justifyContent: 'space-between',
+                        gap: '1rem',
+                        paddingTop: '1rem',
+                        borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+                        fontSize: '0.86rem',
                       }}
                     >
-                      <span>Case bekijken</span>
-                      <ArrowRight size={15} />
-                    </span>
+                      <span style={{ color: '#94A3B8', fontWeight: 500 }}>
+                        {project.techSpecs[0]}
+                      </span>
+                      <span
+                        style={{
+                          color: '#C5A059',
+                          fontWeight: 600,
+                          whiteSpace: 'nowrap',
+                          flexShrink: 0,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                        }}
+                      >
+                        <span>Case bekijken</span>
+                        <ArrowRight size={15} />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-            <Link to="/portfolio" className="btn-secondary">
-              <span>Alle Case Studies &amp; Details Bekijken</span>
-              <ArrowRight size={16} />
-            </Link>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. DE FILOSOFIE VAN WEBVASTGOED SECTIE (Donkere Luxe Stijl, Geen Wit, Geen AI-Icoontjes) */}
-      <section
-        style={{
-          backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.84) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/office_detail.jpg?v=2')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          color: '#F5EFE4',
-          padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-          borderBottom: '1px solid rgba(197, 160, 89, 0.25)',
-        }}
-      >
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-              <span>De Filosofie van Webvastgoed</span>
-            </div>
-            <h2 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-              Meer dan een website: het online fundament van uw bedrijf
-            </h2>
-            <p style={{ color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.7 }}>
-              Net als bij een echt bedrijfspand bepaalt de fundering de waarde en levensduur. Veel aanbieders zetten binnen een middag een standaard WordPress thema online met twintig losse plugins. Dat lijkt goedkoop, totdat de site traag wordt, op mobiel verspringt of kwetsbaar blijkt. Bij Webvastgoed bouwen wij een duurzame digitale fundering waar uw onderneming jarenlang op kan groeien.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: '2rem',
-            }}
-          >
-            {[
-              {
-                label: 'Digitaal Bedrijfspand',
-                title: 'Een Sterke Fundering op Maat',
-                text: 'Uw website is vaak het eerste contactmoment met een nieuwe klant. Wij ontwerpen elk project vanaf een leeg canvas rond uw merk, zodat uw bedrijf direct vertrouwen en autoriteit uitstraalt.',
-              },
-              {
-                label: 'Moderne Webarchitectuur',
-                title: '100% Veilig (Geen PHP)',
-                text: 'Omdat wij bouwen met moderne React en Next.js websoftware zonder kwetsbare PHP databases of lekke plugins, staat het fundament van uw website als een huis.',
-              },
-              {
-                label: 'Waarde & Vindbaarheid',
-                title: 'Gebouwd voor Blijvend Rendement',
-                text: 'Schone code en een doordachte structuur zorgen voor minimale laadtijden op mobiel en desktop. Dat levert een hogere positie in Google en structureel meer aanvragen op.',
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: 'rgba(22, 34, 59, 0.92)',
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(197, 160, 89, 0.3)',
-                  borderTop: '3px solid #C5A059',
-                  borderRadius: '10px',
-                  padding: 'clamp(1.6rem, 3vw, 2.25rem)',
-                  boxShadow: '0 16px 36px rgba(0, 0, 0, 0.4)',
-                }}
-              >
-                <div style={{ marginBottom: '0.85rem', paddingBottom: '0.7rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#C5A059' }}>
-                    {item.label}
-                  </span>
-                </div>
-                <h3 style={{ color: '#F5EFE4', fontSize: '1.45rem', marginBottom: '0.65rem' }}>
-                  {item.title}
-                </h3>
-                <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. HOE HET WERKT IN 3 STAPPEN + ZEKERHEDEN (CRO SECTIE) */}
+      {/* 5. ASYMMETRISCHE EDITORIAL FILOSOFIE SECTIE (Geen 3 gelijke doosjes meer!) */}
       <section
         style={{
           backgroundColor: '#090E17',
           color: '#F5EFE4',
-          padding: 'clamp(3.5rem, 7vw, 5.5rem) 0',
-          borderBottom: '1px solid rgba(197, 160, 89, 0.25)',
+          padding: 'clamp(4rem, 7vw, 6.25rem) 0',
+          borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
         }}
       >
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.25rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-              <span>Heldere Werkwijze</span>
-            </div>
-            <h2 style={{ color: '#F5EFE4', marginBottom: '0.85rem' }}>
-              Van eerste idee tot livegang in drie heldere stappen
-            </h2>
-            <p style={{ color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.68 }}>
-              Wij houden niet van eindeloze vergaderingen of onduidelijke offertes. Binnen gemiddeld 5 tot 10 werkdagen staat uw nieuwe website veilig en razendsnel online.
-            </p>
-          </div>
-
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: '2rem',
-              marginBottom: '2.75rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+              gap: 'clamp(2.5rem, 5vw, 4.5rem)',
+              alignItems: 'start',
             }}
           >
-            {[
-              {
-                phase: 'Stap 1 · Dezelfde dag reactie',
-                title: 'Kennismaking & Blauwdruk',
-                text: 'U laat ons kort weten wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend mee en geven direct aan of uw project binnen de € 300,- Portfolio Actie valt of welk pakket het beste past.',
-              },
-              {
-                phase: 'Stap 2 · Binnen 5 tot 10 werkdagen',
-                title: 'Maatwerk Ontwerp & Bouw',
-                text: 'Wij ontwerpen en bouwen uw website op maat in React en Next.js. U ontvangt een werkende live proefversie die u rustig op uw eigen telefoon, tablet en laptop kunt bekijken en bijsturen.',
-              },
-              {
-                phase: 'Stap 3 · Zorgeloos Online',
-                title: 'Oplevering & Volledig Eigendom',
-                text: 'Na uw volledige goedkeuring koppelen wij uw domeinnaam, verzorgen we indien gewenst de verhuizing van uw huidige adres en melden we uw website direct technisch aan bij Google.',
-              },
-            ].map((step, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: 'rgba(17, 26, 46, 0.94)',
-                  border: '1px solid rgba(197, 160, 89, 0.3)',
-                  borderTop: '3px solid #C5A059',
-                  borderRadius: '10px',
-                  padding: 'clamp(1.6rem, 3vw, 2.2rem)',
-                  boxShadow: '0 16px 36px rgba(0, 0, 0, 0.4)',
-                }}
-              >
-                <div style={{ marginBottom: '0.8rem', paddingBottom: '0.65rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#C5A059' }}>
-                    {step.phase}
-                  </span>
-                </div>
-                <h3 style={{ color: '#F5EFE4', fontSize: '1.45rem', marginBottom: '0.65rem' }}>
-                  {step.title}
-                </h3>
-                <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                  {step.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Compacte Zekerheden & CTA Balk */}
-          <div
-            style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.94)',
-              border: '1px solid rgba(197, 160, 89, 0.38)',
-              borderRadius: '10px',
-              padding: '1.85rem 2.25rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-            }}
-          >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.35rem', fontSize: '0.92rem', color: '#F1F5F9', fontWeight: 500 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                <CheckCircle2 size={17} color="#C5A059" /> Vooraf vaste prijsafspraak
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                <CheckCircle2 size={17} color="#C5A059" /> 100% eigenaar van uw domein &amp; content
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                <CheckCircle2 size={17} color="#C5A059" /> Inclusief technische Google SEO basis
-              </span>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-              <Link to="/contact?pakket=actie" className="btn-primary">
-                <span>Start voor € 300,-</span>
-                <ArrowRight size={16} />
-              </Link>
-              <Link to="/kennisbank" className="btn-secondary">
-                <span>Lees Onze Kennisbank</span>
+            {/* Left: Editorial Manifesto */}
+            <div>
+              <h2 style={{ color: '#F5EFE4', marginBottom: '1.15rem', maxWidth: '18ch' }}>
+                Meer dan een website: uw digitale bedrijfspand
+              </h2>
+              <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '1.5rem', maxWidth: '52ch' }}>
+                Net als bij fysiek vastgoed bepaalt de fundering de waarde en levensduur. Veel aanbieders zetten in een middag een standaard WordPress thema online met twintig losse plugins. Dat oogt voordelig, totdat de site traag wordt, verspringt op mobiel of kwetsbaar blijkt.
+              </p>
+              <Link to="/over-ons" className="arch-link" style={{ fontSize: '0.96rem' }}>
+                <span>Lees onze werkwijze &amp; filosofie</span>
+                <ArrowRight size={15} />
               </Link>
             </div>
-          </div>
 
-          {/* Directe SEO Snelkoppelingen naar Veelgezochte Onderwerpen */}
-          <div
-            style={{
-              marginTop: '2.25rem',
-              paddingTop: '1.85rem',
-              borderTop: '1px solid rgba(148, 163, 184, 0.16)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem',
-            }}
-          >
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059' }}>
-              Veelgezochte specialismen:
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+            {/* Right: Hairline-Separated Architectural Principles (Zero boxed cards) */}
+            <div style={{ borderTop: '1px solid rgba(197, 160, 89, 0.35)' }}>
               {[
-                { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
-                { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website of Webshop Vernieuwen' },
-                { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Laten Maken Hovenier' },
-                { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatiebedrijf' },
-              ].map((link, idx) => (
-                <Link
+                {
+                  title: 'Een sterke fundering vanaf een leeg canvas',
+                  text: 'Uw website is vaak het allereerste contactmoment met een nieuwe opdrachtgever. Wij ontwerpen elk project rond uw merk en branche zodat uw bedrijf direct autoriteit uitstraalt.',
+                },
+                {
+                  title: '100% veilig zonder PHP of kwetsbare plugins',
+                  text: 'Doordat wij bouwen met gecompileerde React en Next.js websoftware zonder open SQL databases of publieke wp-admin schermen, staat uw digitale pand als een huis.',
+                },
+                {
+                  title: 'Gebouwd voor Google én blijvend rendement',
+                  text: 'Schone SSR HTML, snelle Core Web Vitals en gestructureerde Schema.org data zorgen voor directe mobiele laadtijden en structureel meer eigen aanvragen.',
+                },
+              ].map((item, idx) => (
+                <div
                   key={idx}
-                  to={link.to}
                   style={{
-                    fontSize: '0.86rem',
-                    color: '#E2E8F0',
-                    backgroundColor: 'rgba(17, 26, 46, 0.9)',
-                    border: '1px solid rgba(197, 160, 89, 0.28)',
-                    borderRadius: '6px',
-                    padding: '0.45rem 0.85rem',
-                    textDecoration: 'none',
-                    fontWeight: 500,
+                    padding: '1.6rem 0',
+                    borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
                   }}
                 >
-                  {link.label}
-                </Link>
+                  <h3 style={{ color: '#F5EFE4', fontSize: '1.35rem', marginBottom: '0.5rem' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.7, maxWidth: '60ch' }}>
+                    {item.text}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. VEELGESTELDE VRAGEN (FAQ) */}
+      {/* 6. OPEN ARCHITECTURALE TIJDLIJN: 01 · 02 · 03 (Echte sequentie zonder kaarten) */}
+      <section
+        className="blueprint-surface"
+        style={{
+          color: '#F5EFE4',
+          padding: 'clamp(4rem, 7vw, 6rem) 0',
+          borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
+        }}
+      >
+        <div className="container">
+          <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
+            <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
+              Van eerste idee tot livegang in drie heldere stappen
+            </h2>
+            <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.68 }}>
+              Geen eindeloze vergaderingen of onduidelijke offertes. Binnen gemiddeld 5 tot 10 werkdagen staat uw nieuwe website veilig en razendsnel online.
+            </p>
+          </div>
+
+          <div className="timeline-grid" style={{ marginBottom: '3.25rem' }}>
+            {[
+              {
+                num: '01',
+                timing: 'Dezelfde dag reactie',
+                title: 'Kennismaking & Blauwdruk',
+                text: 'U laat kort weten wat uw bedrijf doet. Wij denken vrijblijvend mee en geven direct aan of uw project binnen de €\u00A0300,- Portfolio Actie valt of welk pakket het beste past.',
+              },
+              {
+                num: '02',
+                timing: 'Binnen 5 tot 10 werkdagen',
+                title: 'Maatwerk Ontwerp & Bouw',
+                text: 'Wij bouwen uw website op een besloten live testlink naast uw eventuele huidige site. U bekijkt en test alles rustig op uw eigen smartphone en laptop.',
+              },
+              {
+                num: '03',
+                timing: 'Zorgeloos online',
+                title: 'Oplevering & Volledig Eigendom',
+                text: 'Pas na uw volledige goedkeuring koppelen wij uw domeinnaam zonder downtime, regelen we 301 doorverwijzingen en melden we de site aan bij Google.',
+              },
+            ].map((step) => (
+              <div key={step.num} style={{ position: 'relative' }}>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.85rem',
+                    backgroundColor: '#090E17',
+                    paddingRight: '1rem',
+                    marginBottom: '1.15rem',
+                  }}
+                >
+                  <span
+                    className="font-serif tabular-nums"
+                    style={{
+                      fontSize: '2.35rem',
+                      fontWeight: 700,
+                      color: '#C5A059',
+                      lineHeight: 1,
+                    }}
+                  >
+                    {step.num}
+                  </span>
+                  <span style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 500 }}>
+                    {step.timing}
+                  </span>
+                </div>
+                <h3 style={{ color: '#F5EFE4', fontSize: '1.38rem', marginBottom: '0.6rem' }}>
+                  {step.title}
+                </h3>
+                <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Strakke CTA & Specialismen Balk */}
+          <div
+            style={{
+              backgroundColor: '#0D1526',
+              border: '1px solid rgba(197, 160, 89, 0.34)',
+              borderRadius: '12px',
+              padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1.5rem',
+                paddingBottom: '1.5rem',
+                borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
+              }}
+            >
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.92rem', color: '#F1F5F9', fontWeight: 500 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <CheckCircle2 size={17} color="#C5A059" /> Vooraf vaste prijsafspraak
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <CheckCircle2 size={17} color="#C5A059" /> 100% eigenaar van domein &amp; content
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <CheckCircle2 size={17} color="#C5A059" /> Technische Google SEO basis inbegrepen
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+                <Link to="/contact?pakket=actie" className="btn-primary">
+                  <span>Start voor €&nbsp;300,-</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link to="/kennisbank" className="btn-secondary">
+                  <span>Bekijk Kennisbank</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Directe SEO Snelkoppelingen */}
+            <div
+              style={{
+                paddingTop: '1.35rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+              }}
+            >
+              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#C5A059' }}>
+                Veelgezochte specialismen:
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                {[
+                  { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
+                  { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website of Webshop Vernieuwen' },
+                  { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Laten Maken Hovenier' },
+                  { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatiebedrijf' },
+                ].map((link, idx) => (
+                  <Link
+                    key={idx}
+                    to={link.to}
+                    style={{
+                      fontSize: '0.86rem',
+                      color: '#E2E8F0',
+                      backgroundColor: '#090E17',
+                      border: '1px solid rgba(197, 160, 89, 0.25)',
+                      borderRadius: '6px',
+                      padding: '0.45rem 0.85rem',
+                      textDecoration: 'none',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. VEELGESTELDE VRAGEN (FAQ) */}
       <FAQSection />
     </div>
   );

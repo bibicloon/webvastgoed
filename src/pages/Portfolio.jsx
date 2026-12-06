@@ -62,12 +62,11 @@ export default function Portfolio() {
 
   return (
     <div
-      className="bg-luxury-cover"
+      className="blueprint-surface"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.86) 0%, rgba(17, 26, 46, 0.80) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_portfolio.jpg?v=2')`,
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
+        paddingTop: 'clamp(3rem, 6vw, 4.75rem)',
         paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
@@ -94,17 +93,13 @@ export default function Portfolio() {
       />
 
       <div className="container">
-        {/* Centered Page Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Gerealiseerd Werk</span>
-          </div>
-
+        {/* Centered Page Header (Clean, no eyebrow pill) */}
+        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.25rem auto' }}>
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Recente projecten uit ons portfolio
           </h1>
-          <p style={{ fontSize: '1.06rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Geen standaard templates, maar 100% echt maatwerk afgestemd op de branche en doelgroep van de ondernemer. Klik op een project om de volledige case te bekijken.
+          <p style={{ fontSize: '1.05rem', color: '#CBD5E1', lineHeight: 1.68 }}>
+            Geen standaard templates, maar 100% echt maatwerk afgestemd op de branche en doelgroep van de ondernemer. Klik op een project voor de volledige preview.
           </p>
         </div>
 
@@ -117,19 +112,19 @@ export default function Portfolio() {
           }}
           className="portfolio-grid-2col"
         >
-          {PORTFOLIO_PROJECTS.map((project, index) => (
+          {PORTFOLIO_PROJECTS.map((project, index) => {
+            const isLive = project.id === 'onpoint' || project.id === 'smartstops';
+            return (
             <article
               key={project.id}
               onClick={() => openModal(project)}
               style={{
-                backgroundColor: 'rgba(22, 34, 59, 0.92)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(197, 160, 89, 0.32)',
-                borderRadius: '10px',
+                backgroundColor: '#0D1526',
+                border: '1px solid rgba(197, 160, 89, 0.28)',
+                borderRadius: '12px',
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 16px 40px rgba(9, 14, 23, 0.5)',
                 cursor: 'pointer',
               }}
               className="portfolio-card"
@@ -161,15 +156,21 @@ export default function Portfolio() {
               </div>
 
               {/* Card Body */}
-              <div style={{ padding: '2rem 2.2rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div style={{ padding: '1.85rem 2rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#C5A059', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
-                    {project.category}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600 }}>
+                      {project.category}
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.76rem', fontWeight: 600, color: isLive ? '#86EFAC' : '#94A3B8', whiteSpace: 'nowrap' }}>
+                      {isLive && <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22C55E' }} />}
+                      {isLive ? 'Live' : 'Showcase'}
+                    </span>
                   </div>
-                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.85rem', color: '#F5EFE4', marginBottom: '0.6rem' }}>
+                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#F5EFE4', marginBottom: '0.6rem' }}>
                     {project.title}
                   </h2>
-                  <p style={{ fontSize: '0.98rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.5rem' }}>
+                  <p style={{ fontSize: '0.96rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.5rem' }}>
                     {project.summary}
                   </p>
                 </div>
@@ -180,12 +181,12 @@ export default function Portfolio() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: '1rem',
-                    borderTop: '1px solid rgba(148, 163, 184, 0.18)',
-                    paddingTop: '1.15rem',
+                    borderTop: '1px solid rgba(148, 163, 184, 0.16)',
+                    paddingTop: '1.1rem',
                   }}
                 >
                   <span style={{ fontSize: '0.84rem', color: '#94A3B8' }}>
-                    Laptop · Telefoon · Tablet
+                    {project.techSpecs[0]}
                   </span>
                   <span
                     style={{
@@ -205,7 +206,8 @@ export default function Portfolio() {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Live Uitgewerkte Case Studies (Volledig zichtbaar in HTML voor bezoekers & Google — OnPoint Koeriers & Smart Stops Europe) */}
@@ -214,13 +216,10 @@ export default function Portfolio() {
           style={{
             marginTop: '4.5rem',
             paddingTop: '3.5rem',
-            borderTop: '1px solid rgba(197, 160, 89, 0.28)',
+            borderTop: '1px solid rgba(197, 160, 89, 0.24)',
           }}
         >
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-              <span>Diepgaande Live Cases</span>
-            </div>
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
             <h2 id="live-cases-heading" style={{ color: '#F5EFE4', marginBottom: '0.85rem' }}>
               Uitgewerkte live projecten: van vraagstuk naar resultaat
             </h2>
