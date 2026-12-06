@@ -4,6 +4,13 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
 import ArchitectureCompare from '../components/ArchitectureCompare';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  BlueprintCrosshairs,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
 
 const LIVE_PROJECT_IDS = new Set(['onpoint', 'smartstops']);
@@ -69,6 +76,7 @@ export default function Home() {
               </h1>
 
               <div
+                className="hero-rule-draw"
                 style={{
                   width: '72px',
                   height: '2px',
@@ -105,13 +113,13 @@ export default function Home() {
 
               {/* Buttons */}
               <div className="hero-btn-group" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-                <Link to="/investeringsplannen" className="btn-primary">
-                  <span>Bekijk Tarieven &amp; Keuzehulp</span>
-                  <ArrowRight size={17} />
+                <Link to="/investeringsplannen" className="btn-primary kinetic-trigger">
+                  <KineticText>Bekijk Tarieven &amp; Keuzehulp</KineticText>
+                  <DiagonalArrow size={17} color="#090E17" />
                 </Link>
 
-                <Link to="/portfolio" className="btn-secondary">
-                  <span>Bekijk Live Cases</span>
+                <Link to="/portfolio" className="btn-secondary kinetic-trigger">
+                  <KineticText>Bekijk Live Cases</KineticText>
                 </Link>
               </div>
             </div>
@@ -120,7 +128,9 @@ export default function Home() {
             <div className="hero-reveal-delay">
               <Link
                 to="/portfolio"
-                className="portfolio-card"
+                className="portfolio-card spotlight-card"
+                data-cursor="Bekijk case"
+                onMouseMove={handleSpotlightMove}
                 style={{
                   display: 'block',
                   borderRadius: '12px',
@@ -179,11 +189,15 @@ export default function Home() {
                     }}
                   >
                     <span>Case bekijken</span>
-                    <ArrowRight size={15} />
+                    <ArrowRight size={15} className="card-arrow" />
                   </span>
                 </div>
               </Link>
             </div>
+          </div>
+
+          <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
+            <BlueprintCrosshairs count={4} label="Scroll · Ontdek het verschil" />
           </div>
         </div>
       </section>
@@ -234,29 +248,31 @@ export default function Home() {
         }}
       >
         <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-              marginBottom: '3rem',
-            }}
-          >
-            <div style={{ maxWidth: '640px' }}>
-              <h2 style={{ color: '#F5EFE4', marginBottom: '0.7rem' }}>
-                Recente projecten uit ons portfolio
-              </h2>
-              <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.65 }}>
-                Van zakelijk spoedtransport en internationale routeplanners tot luxe webshops en vakbedrijven. Elk ontwerp is vanaf een leeg canvas gebouwd.
-              </p>
+          <Reveal variant="up">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '1.5rem',
+                marginBottom: '3rem',
+              }}
+            >
+              <div style={{ maxWidth: '640px' }}>
+                <h2 style={{ color: '#F5EFE4', marginBottom: '0.7rem' }}>
+                  Recente projecten uit ons portfolio
+                </h2>
+                <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.65 }}>
+                  Van zakelijk spoedtransport en internationale routeplanners tot luxe webshops en vakbedrijven. Elk ontwerp is vanaf een leeg canvas gebouwd.
+                </p>
+              </div>
+              <Link to="/portfolio" className="arch-link kinetic-trigger" style={{ fontSize: '0.96rem' }}>
+                <KineticText>Alle cases &amp; technische details</KineticText>
+                <DiagonalArrow size={16} color="#C5A059" />
+              </Link>
             </div>
-            <Link to="/portfolio" className="arch-link" style={{ fontSize: '0.96rem' }}>
-              <span>Alle cases &amp; technische details</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
+          </Reveal>
 
           <div
             className="portfolio-grid-2col"
@@ -266,95 +282,99 @@ export default function Home() {
               gap: '2.25rem',
             }}
           >
-            {PORTFOLIO_PROJECTS.map((project) => {
+            {PORTFOLIO_PROJECTS.map((project, idx) => {
               const isLive = LIVE_PROJECT_IDS.has(project.id);
               return (
-                <Link
-                  key={project.id}
-                  to="/portfolio"
-                  className="portfolio-card"
-                  style={{
-                    backgroundColor: '#0D1526',
-                    border: '1px solid rgba(197, 160, 89, 0.24)',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', backgroundColor: '#090E17' }}>
-                    <img
-                      src={project.image}
-                      alt={`${project.title} website op laptop, telefoon en tablet`}
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="853"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    />
-                  </div>
-                  <div style={{ padding: 'clamp(1.35rem, 3vw, 1.9rem)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                        <span style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600 }}>
-                          {project.category}
+                <Reveal key={project.id} variant="curtain" delay={(idx % 2) * 90}>
+                  <Link
+                    to="/portfolio"
+                    className="portfolio-card spotlight-card"
+                    data-cursor="Bekijk case"
+                    onMouseMove={handleSpotlightMove}
+                    style={{
+                      backgroundColor: '#0D1526',
+                      border: '1px solid rgba(197, 160, 89, 0.24)',
+                      borderRadius: '12px',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      height: '100%',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', backgroundColor: '#090E17' }}>
+                      <img
+                        src={project.image}
+                        alt={`${project.title} website op laptop, telefoon en tablet`}
+                        loading="lazy"
+                        decoding="async"
+                        width="1280"
+                        height="853"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
+                    </div>
+                    <div style={{ padding: 'clamp(1.35rem, 3vw, 1.9rem)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                          <span style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600 }}>
+                            {project.category}
+                          </span>
+                          <span
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.4rem',
+                              fontSize: '0.76rem',
+                              fontWeight: 600,
+                              color: isLive ? '#86EFAC' : '#94A3B8',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {isLive && (
+                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22C55E' }} />
+                            )}
+                            {isLive ? 'Live' : 'Showcase'}
+                          </span>
+                        </div>
+                        <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.65rem)', color: '#F5EFE4', marginBottom: '0.55rem' }}>
+                          {project.title}
+                        </h3>
+                        <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.35rem' }}>
+                          {project.summary}
+                        </p>
+                      </div>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '1rem',
+                          paddingTop: '1rem',
+                          borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+                          fontSize: '0.86rem',
+                        }}
+                      >
+                        <span style={{ color: '#94A3B8', fontWeight: 500 }}>
+                          {project.techSpecs[0]}
                         </span>
                         <span
                           style={{
+                            color: '#C5A059',
+                            fontWeight: 600,
+                            whiteSpace: 'nowrap',
+                            flexShrink: 0,
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '0.4rem',
-                            fontSize: '0.76rem',
-                            fontWeight: 600,
-                            color: isLive ? '#86EFAC' : '#94A3B8',
-                            whiteSpace: 'nowrap',
+                            gap: '0.35rem',
                           }}
                         >
-                          {isLive && (
-                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22C55E' }} />
-                          )}
-                          {isLive ? 'Live' : 'Showcase'}
+                          <span>Case bekijken</span>
+                          <ArrowRight size={15} className="card-arrow" />
                         </span>
                       </div>
-                      <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.65rem)', color: '#F5EFE4', marginBottom: '0.55rem' }}>
-                        {project.title}
-                      </h3>
-                      <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.35rem' }}>
-                        {project.summary}
-                      </p>
                     </div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '1rem',
-                        paddingTop: '1rem',
-                        borderTop: '1px solid rgba(148, 163, 184, 0.14)',
-                        fontSize: '0.86rem',
-                      }}
-                    >
-                      <span style={{ color: '#94A3B8', fontWeight: 500 }}>
-                        {project.techSpecs[0]}
-                      </span>
-                      <span
-                        style={{
-                          color: '#C5A059',
-                          fontWeight: 600,
-                          whiteSpace: 'nowrap',
-                          flexShrink: 0,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                        }}
-                      >
-                        <span>Case bekijken</span>
-                        <ArrowRight size={15} />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -380,21 +400,22 @@ export default function Home() {
             }}
           >
             {/* Left: Editorial Manifesto */}
-            <div>
+            <Reveal variant="up">
               <h2 style={{ color: '#F5EFE4', marginBottom: '1.15rem', maxWidth: '18ch' }}>
                 Meer dan een website: uw digitale bedrijfspand
               </h2>
               <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '1.5rem', maxWidth: '52ch' }}>
                 Net als bij fysiek vastgoed bepaalt de fundering de waarde en levensduur. Veel aanbieders zetten in een middag een standaard WordPress thema online met twintig losse plugins. Dat oogt voordelig, totdat de site traag wordt, verspringt op mobiel of kwetsbaar blijkt.
               </p>
-              <Link to="/over-ons" className="arch-link" style={{ fontSize: '0.96rem' }}>
-                <span>Lees onze werkwijze &amp; filosofie</span>
-                <ArrowRight size={15} />
+              <Link to="/over-ons" className="arch-link kinetic-trigger" style={{ fontSize: '0.96rem' }}>
+                <KineticText>Lees onze werkwijze &amp; filosofie</KineticText>
+                <DiagonalArrow size={15} color="#C5A059" />
               </Link>
-            </div>
+            </Reveal>
 
             {/* Right: Hairline-Separated Architectural Principles (Zero boxed cards) */}
-            <div style={{ borderTop: '1px solid rgba(197, 160, 89, 0.35)' }}>
+            <div>
+              <Reveal variant="line" style={{ height: '1px', backgroundColor: 'rgba(197, 160, 89, 0.42)' }} />
               {[
                 {
                   title: 'Een sterke fundering vanaf een leeg canvas',
@@ -405,12 +426,14 @@ export default function Home() {
                   text: 'Doordat wij bouwen met gecompileerde React en Next.js websoftware zonder open SQL databases of publieke wp-admin schermen, staat uw digitale pand als een huis.',
                 },
                 {
-                  title: 'Gebouwd voor Google én blijvend rendement',
+                  title: 'Gebouwd voor Google en blijvend rendement',
                   text: 'Schone SSR HTML, snelle Core Web Vitals en gestructureerde Schema.org data zorgen voor directe mobiele laadtijden en structureel meer eigen aanvragen.',
                 },
               ].map((item, idx) => (
-                <div
+                <Reveal
                   key={idx}
+                  variant="up"
+                  delay={idx * 75}
                   style={{
                     padding: '1.6rem 0',
                     borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
@@ -422,7 +445,7 @@ export default function Home() {
                   <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.7, maxWidth: '60ch' }}>
                     {item.text}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -439,14 +462,16 @@ export default function Home() {
         }}
       >
         <div className="container">
-          <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
-            <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
-              Van eerste idee tot livegang in drie heldere stappen
-            </h2>
-            <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.68 }}>
-              Geen eindeloze vergaderingen of onduidelijke offertes. Binnen gemiddeld 5 tot 10 werkdagen staat uw nieuwe website veilig en razendsnel online.
-            </p>
-          </div>
+          <Reveal variant="up">
+            <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
+              <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
+                Van eerste idee tot livegang in drie heldere stappen
+              </h2>
+              <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.68 }}>
+                Geen eindeloze vergaderingen of onduidelijke offertes. Binnen gemiddeld 5 tot 10 werkdagen staat uw nieuwe website veilig en razendsnel online.
+              </p>
+            </div>
+          </Reveal>
 
           <div className="timeline-grid" style={{ marginBottom: '3.25rem' }}>
             {[
@@ -468,8 +493,8 @@ export default function Home() {
                 title: 'Oplevering & Volledig Eigendom',
                 text: 'Pas na uw volledige goedkeuring koppelen wij uw domeinnaam zonder downtime, regelen we 301 doorverwijzingen en melden we de site aan bij Google.',
               },
-            ].map((step) => (
-              <div key={step.num} style={{ position: 'relative' }}>
+            ].map((step, idx) => (
+              <Reveal key={step.num} variant="up" delay={idx * 85} style={{ position: 'relative' }}>
                 <div
                   style={{
                     display: 'inline-flex',
@@ -501,94 +526,101 @@ export default function Home() {
                 <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.7 }}>
                   {step.text}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Strakke CTA & Specialismen Balk */}
-          <div
-            style={{
-              backgroundColor: '#0D1526',
-              border: '1px solid rgba(197, 160, 89, 0.34)',
-              borderRadius: '12px',
-              padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-            }}
-          >
+          <Reveal variant="up">
             <div
+              className="spotlight-card"
+              onMouseMove={handleSpotlightMove}
               style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1.5rem',
-                paddingBottom: '1.5rem',
-                borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
+                backgroundColor: '#0D1526',
+                border: '1px solid rgba(197, 160, 89, 0.34)',
+                borderRadius: '12px',
+                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
               }}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.92rem', color: '#F1F5F9', fontWeight: 500 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={17} color="#C5A059" /> Vooraf vaste prijsafspraak
-                </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={17} color="#C5A059" /> 100% eigenaar van domein &amp; content
-                </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={17} color="#C5A059" /> Technische Google SEO basis inbegrepen
-                </span>
-              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '1.5rem',
+                  paddingBottom: '1.5rem',
+                  borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
+                }}
+              >
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.92rem', color: '#F1F5F9', fontWeight: 500 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <CheckCircle2 size={17} color="#C5A059" /> Vooraf vaste prijsafspraak
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <CheckCircle2 size={17} color="#C5A059" /> 100% eigenaar van domein &amp; content
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <CheckCircle2 size={17} color="#C5A059" /> Technische Google SEO basis inbegrepen
+                  </span>
+                </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-                <Link to="/contact?pakket=actie" className="btn-primary">
-                  <span>Start voor €&nbsp;300,-</span>
-                  <ArrowRight size={16} />
-                </Link>
-                <Link to="/kennisbank" className="btn-secondary">
-                  <span>Bekijk Kennisbank</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Directe SEO Snelkoppelingen */}
-            <div
-              style={{
-                paddingTop: '1.35rem',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-            >
-              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#C5A059' }}>
-                Veelgezochte specialismen:
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
-                {[
-                  { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
-                  { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website of Webshop Vernieuwen' },
-                  { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Laten Maken Hovenier' },
-                  { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatiebedrijf' },
-                ].map((link, idx) => (
-                  <Link
-                    key={idx}
-                    to={link.to}
-                    style={{
-                      fontSize: '0.86rem',
-                      color: '#E2E8F0',
-                      backgroundColor: '#090E17',
-                      border: '1px solid rgba(197, 160, 89, 0.25)',
-                      borderRadius: '6px',
-                      padding: '0.45rem 0.85rem',
-                      textDecoration: 'none',
-                      fontWeight: 500,
-                    }}
-                  >
-                    {link.label}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+                  <Link to="/contact?pakket=actie" className="btn-primary kinetic-trigger">
+                    <KineticText>Start voor €&nbsp;300,-</KineticText>
+                    <DiagonalArrow size={16} color="#090E17" />
                   </Link>
-                ))}
+                  <Link to="/kennisbank" className="btn-secondary kinetic-trigger">
+                    <KineticText>Bekijk Kennisbank</KineticText>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Directe SEO Snelkoppelingen */}
+              <div
+                style={{
+                  paddingTop: '1.35rem',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '1rem',
+                }}
+              >
+                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#C5A059' }}>
+                  Veelgezochte specialismen:
+                </span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                  {[
+                    { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
+                    { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website of Webshop Vernieuwen' },
+                    { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Laten Maken Hovenier' },
+                    { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatiebedrijf' },
+                    { to: '/kennisbank/website-voor-kapsalon-en-barbershop', label: 'Website Kapsalon & Barbershop' },
+                    { to: '/kennisbank/website-laten-maken-zzp', label: 'Website Laten Maken ZZP' },
+                  ].map((link, idx) => (
+                    <Link
+                      key={idx}
+                      to={link.to}
+                      className="kinetic-trigger"
+                      style={{
+                        fontSize: '0.86rem',
+                        color: '#E2E8F0',
+                        backgroundColor: '#090E17',
+                        border: '1px solid rgba(197, 160, 89, 0.25)',
+                        borderRadius: '6px',
+                        padding: '0.45rem 0.85rem',
+                        textDecoration: 'none',
+                        fontWeight: 500,
+                      }}
+                    >
+                      <KineticText>{link.label}</KineticText>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { Check, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import PackageConfigurator from '../components/PackageConfigurator';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 
 export default function Investeringsplannen() {
   const plansSchema = {
@@ -104,7 +110,10 @@ export default function Investeringsplannen() {
         <PackageConfigurator />
 
         {/* Highlight Banner: Portfolio Actie € 300,- */}
+        <Reveal variant="up">
         <div
+          className="spotlight-card"
+          onMouseMove={handleSpotlightMove}
           style={{
             backgroundColor: 'rgba(22, 34, 59, 0.94)',
             backdropFilter: 'blur(12px)',
@@ -155,12 +164,13 @@ export default function Investeringsplannen() {
             <div style={{ fontSize: '0.85rem', color: '#CBD5E1', marginBottom: '1.25rem' }}>
               Eenmalig (excl. btw) · Geen verplichte maandkosten
             </div>
-            <Link to="/contact?pakket=actie" className="btn-primary" style={{ width: '100%' }}>
-              <span>Actie Aanvragen</span>
-              <ArrowRight size={16} />
+            <Link to="/contact?pakket=actie" className="btn-primary kinetic-trigger" style={{ width: '100%' }}>
+              <KineticText>Actie Aanvragen</KineticText>
+              <DiagonalArrow size={16} color="#090E17" />
             </Link>
           </div>
         </div>
+        </Reveal>
 
         {/* 3 Standard Packages Grid (Donkere Luxe Stijl, Geen Wit) */}
         <div
@@ -387,7 +397,10 @@ export default function Investeringsplannen() {
         </div>
 
         {/* OPTIONEEL LOSGEKOPPELD: HOSTING, BEVEILIGING & ONDERHOUD */}
+        <Reveal variant="up">
         <div
+          className="spotlight-card"
+          onMouseMove={handleSpotlightMove}
           style={{
             marginTop: '4.5rem',
             backgroundColor: 'rgba(22, 34, 59, 0.94)',
@@ -588,8 +601,10 @@ export default function Investeringsplannen() {
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* EERLIJKE PRIJSVERGELIJKING & WAARDEVERANKERING */}
+        <Reveal variant="up">
         <div
           style={{
             marginTop: '4rem',
@@ -721,12 +736,13 @@ export default function Investeringsplannen() {
                 Wat kost een professionele bedrijfswebsite laten maken?
               </Link>
             </span>
-            <Link to="/portfolio" style={{ color: '#C5A059', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <span>Bekijk opgeleverde voorbeelden</span>
-              <ArrowRight size={15} />
+            <Link to="/portfolio" className="arch-link kinetic-trigger" style={{ color: '#C5A059', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <KineticText>Bekijk opgeleverde voorbeelden</KineticText>
+              <DiagonalArrow size={15} color="#C5A059" />
             </Link>
           </div>
         </div>
+        </Reveal>
       </div>
     </div>
   );

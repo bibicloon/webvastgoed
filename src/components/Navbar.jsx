@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Building2, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Building2 } from 'lucide-react';
+import { KineticText, DiagonalArrow } from './MotionPrimitives';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,14 +18,15 @@ export default function Navbar() {
 
   return (
     <header
+      className="wv-header"
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        backgroundColor: 'rgba(9, 14, 23, 0.95)',
+        backgroundColor: 'rgba(9, 14, 23, 0.92)',
         backdropFilter: 'blur(14px)',
         borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
-        padding: '1.1rem 0',
+        padding: '1.05rem 0',
       }}
     >
       <div
@@ -39,7 +41,7 @@ export default function Navbar() {
         }}
       >
         {/* Brand Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}>
+        <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}>
           <div
             style={{
               width: '40px',
@@ -77,17 +79,18 @@ export default function Navbar() {
                 whiteSpace: 'nowrap',
               }}
             >
-              Maatwerk Websites & Webshops
+              Maatwerk Websites &amp; Webshops
             </span>
           </div>
         </Link>
 
-        {/* Desktop Multi-Page Navigation */}
+        {/* Desktop Multi-Page Navigation (Dual-Layer Vertical Slot-Roll Links) */}
         <nav className="desktop-nav" aria-label="Hoofdnavigatie" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
+              className="kinetic-trigger"
               style={({ isActive }) => ({
                 fontSize: '0.88rem',
                 fontWeight: 600,
@@ -95,20 +98,20 @@ export default function Navbar() {
                 borderBottom: isActive ? '2px solid #C5A059' : '2px solid transparent',
                 paddingBottom: '0.25rem',
                 textDecoration: 'none',
-                transition: 'all 0.2s ease',
+                transition: 'color 0.22s ease, border-color 0.22s ease',
                 whiteSpace: 'nowrap',
               })}
             >
-              {link.name}
+              <KineticText>{link.name}</KineticText>
             </NavLink>
           ))}
         </nav>
 
-        {/* CTA Button */}
+        {/* CTA Button + Studio Mobile Toggle */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <Link
             to="/contact"
-            className="btn-primary desktop-cta"
+            className="btn-primary desktop-cta kinetic-trigger"
             style={{
               padding: '0.7rem 1.35rem',
               fontSize: '0.84rem',
@@ -117,82 +120,90 @@ export default function Navbar() {
               textDecoration: 'none',
             }}
           >
-            <span>Project Bespreken</span>
-            <ArrowUpRight size={15} />
+            <KineticText>Project Bespreken</KineticText>
+            <DiagonalArrow size={15} color="#090E17" />
           </Link>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Studio Mobile Menu Toggle Button (Lusion-style rotating .. / :) */}
           <button
             type="button"
             className="mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((open) => !open)}
             style={{
-              background: 'none',
-              border: 'none',
+              background: 'rgba(22, 34, 59, 0.85)',
+              border: '1px solid rgba(197, 160, 89, 0.45)',
+              borderRadius: '999px',
               color: '#F5EFE4',
               cursor: 'pointer',
-              padding: '0.5rem',
+              padding: '0.5rem 1rem',
+              gap: '0.6rem',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              letterSpacing: '0.04em',
               display: 'none',
             }}
             aria-expanded={mobileMenuOpen}
             aria-label="Menu openen of sluiten"
           >
-            {mobileMenuOpen ? <X size={26} color="#C5A059" /> : <Menu size={26} color="#F5EFE4" />}
+            <span>{mobileMenuOpen ? 'Sluit' : 'Menu'}</span>
+            <span className={`menu-dots-icon ${mobileMenuOpen ? 'is-open' : ''}`} aria-hidden="true">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <nav
-          aria-label="Mobiele navigatie"
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            right: 0,
-            backgroundColor: '#090E17',
-            borderBottom: '1px solid #334155',
-            padding: '1.5rem 2rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.8)',
-          }}
-        >
-          {navLinks.map((link) => (
+      {/* Asymmetric Cascade Mobile Drawer (Top-to-Bottom Open, Bottom-to-Top Close) */}
+      <nav
+        aria-label="Mobiele navigatie"
+        aria-hidden={!mobileMenuOpen}
+        className={`mobile-drawer ${mobileMenuOpen ? 'is-open' : ''}`}
+      >
+        {navLinks.map((link, idx) => {
+          const openDelay = `${idx * 32}ms`;
+          const closeDelay = `${(navLinks.length - 1 - idx) * 20}ms`;
+          return (
             <NavLink
               key={link.path}
               to={link.path}
+              tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={() => setMobileMenuOpen(false)}
+              className="mobile-drawer-item"
               style={({ isActive }) => ({
-                fontSize: '1rem',
+                '--open-delay': openDelay,
+                '--close-delay': closeDelay,
+                fontSize: '1.05rem',
                 fontWeight: 600,
                 color: isActive ? '#C5A059' : '#F5EFE4',
                 textDecoration: 'none',
-                padding: '0.4rem 0',
+                padding: '0.55rem 0',
+                borderBottom: '1px solid rgba(148, 163, 184, 0.12)',
               })}
             >
               {link.name}
             </NavLink>
-          ))}
-          <Link
-            to="/contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="btn-primary"
-            style={{
-              marginTop: '0.5rem',
-              justifyContent: 'center',
-              backgroundColor: '#C5A059',
-              color: '#090E17',
-              textDecoration: 'none',
-            }}
-          >
-            <span>Project Bespreken</span>
-            <ArrowUpRight size={16} />
-          </Link>
-        </nav>
-      )}
+          );
+        })}
+        <Link
+          to="/contact"
+          tabIndex={mobileMenuOpen ? 0 : -1}
+          onClick={() => setMobileMenuOpen(false)}
+          className="btn-primary mobile-drawer-item"
+          style={{
+            '--open-delay': `${navLinks.length * 32}ms`,
+            '--close-delay': '0ms',
+            marginTop: '0.65rem',
+            justifyContent: 'center',
+            backgroundColor: '#C5A059',
+            color: '#090E17',
+            textDecoration: 'none',
+          }}
+        >
+          <span>Project Bespreken</span>
+          <DiagonalArrow size={16} color="#090E17" />
+        </Link>
+      </nav>
     </header>
   );
 }

@@ -3,6 +3,12 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { WHATSAPP_URL } from '../components/WhatsAppButton';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
 
 export { KENNISBANK_ARTICLES };
@@ -601,11 +607,13 @@ export default function Kennisbank() {
             if (activeFilter === 'branches') return art.category.startsWith('Branche:');
             if (activeFilter === 'tarieven') return !art.category.includes('Overstappen') && !art.category.startsWith('Branche:');
             return true;
-          }).map((article) => (
+          }).map((article, idx) => (
+            <Reveal key={article.slug} variant="up" delay={(idx % 3) * 60}>
             <Link
-              key={article.slug}
               to={`/kennisbank/${article.slug}`}
-              className="portfolio-card"
+              className="portfolio-card spotlight-card"
+              data-cursor="Lees gids"
+              onMouseMove={handleSpotlightMove}
               style={{
                 backgroundColor: 'rgba(22, 34, 59, 0.92)',
                 backdropFilter: 'blur(10px)',
@@ -616,6 +624,7 @@ export default function Kennisbank() {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                height: '100%',
                 textDecoration: 'none',
                 boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
               }}
@@ -674,10 +683,11 @@ export default function Kennisbank() {
                   }}
                 >
                   <span>Artikel lezen</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} className="card-arrow" />
                 </span>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
 
@@ -705,9 +715,9 @@ export default function Kennisbank() {
               Wij denken vrijblijvend met u mee en laten u graag zien wat er voor uw bedrijf mogelijk is.
             </p>
           </div>
-          <Link to="/contact" className="btn-primary">
-            <span>Vrijblijvend Bespreken</span>
-            <ArrowRight size={16} />
+          <Link to="/contact" className="btn-primary kinetic-trigger">
+            <KineticText>Vrijblijvend Bespreken</KineticText>
+            <DiagonalArrow size={16} color="#090E17" />
           </Link>
         </div>
       </div>

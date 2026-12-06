@@ -2,6 +2,12 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ArrowRight, X, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
 
 export { PORTFOLIO_PROJECTS };
@@ -115,9 +121,11 @@ export default function Portfolio() {
           {PORTFOLIO_PROJECTS.map((project, index) => {
             const isLive = project.id === 'onpoint' || project.id === 'smartstops';
             return (
+            <Reveal key={project.id} variant="curtain" delay={(index % 2) * 90}>
             <article
-              key={project.id}
               onClick={() => openModal(project)}
+              onMouseMove={handleSpotlightMove}
+              data-cursor="Open preview"
               style={{
                 backgroundColor: '#0D1526',
                 border: '1px solid rgba(197, 160, 89, 0.28)',
@@ -125,9 +133,10 @@ export default function Portfolio() {
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                height: '100%',
                 cursor: 'pointer',
               }}
-              className="portfolio-card"
+              className="portfolio-card spotlight-card"
             >
               {/* Multi-Device Showcase Image */}
               <div
@@ -201,11 +210,12 @@ export default function Portfolio() {
                     }}
                   >
                     <span>Case bekijken</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={16} className="card-arrow" />
                   </span>
                 </div>
               </div>
             </article>
+            </Reveal>
             );
           })}
         </div>
@@ -246,9 +256,11 @@ export default function Portfolio() {
                     };
 
               return (
+                <Reveal key={`live-case-${project.id}`} variant="up">
                 <article
-                  key={`live-case-${project.id}`}
                   id={`case-${project.id}`}
+                  className="spotlight-card"
+                  onMouseMove={handleSpotlightMove}
                   style={{
                     backgroundColor: 'rgba(17, 26, 46, 0.94)',
                     backdropFilter: 'blur(10px)',
@@ -414,13 +426,17 @@ export default function Portfolio() {
                     )}
                   </div>
                 </article>
+                </Reveal>
               );
             })}
           </div>
         </section>
 
         {/* Bottom CTA */}
+        <Reveal variant="up">
         <div
+          className="spotlight-card"
+          onMouseMove={handleSpotlightMove}
           style={{
             marginTop: '4rem',
             backgroundColor: 'rgba(22, 34, 59, 0.92)',
@@ -447,11 +463,12 @@ export default function Portfolio() {
               of vraag direct vrijblijvend een voorstel aan.
             </p>
           </div>
-          <Link to="/contact" className="btn-primary">
-            <span>Vrijblijvend Bespreken</span>
-            <ArrowRight size={16} />
+          <Link to="/contact" className="btn-primary kinetic-trigger">
+            <KineticText>Vrijblijvend Bespreken</KineticText>
+            <DiagonalArrow size={16} color="#090E17" />
           </Link>
         </div>
+        </Reveal>
       </div>
 
       {/* Native HTML <dialog> Modal */}

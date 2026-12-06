@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play, RotateCcw, Check, AlertTriangle } from 'lucide-react';
+import { Reveal, KineticText, DiagonalArrow, handleSpotlightMove } from './MotionPrimitives';
 
 const COMPARISON_ROWS = [
   {
@@ -82,6 +83,7 @@ export default function ArchitectureCompare() {
     >
       <div className="container">
         {/* Section Header (Clean, no eyebrow pill) */}
+        <Reveal variant="up">
         <div
           style={{
             display: 'flex',
@@ -128,11 +130,12 @@ export default function ArchitectureCompare() {
             ) : (
               <>
                 <Play size={16} />
-                <span>Test laadsnelheid live</span>
+                <KineticText>Test laadsnelheid live</KineticText>
               </>
             )}
           </button>
         </div>
+        </Reveal>
 
         {/* Main 2-Column Interactive Blueprint Panel */}
         <div
@@ -144,7 +147,10 @@ export default function ArchitectureCompare() {
           }}
         >
           {/* Left: Live Side-by-Side Load Race Monitor */}
+          <Reveal variant="up">
           <div
+            className="spotlight-card"
+            onMouseMove={handleSpotlightMove}
             style={{
               backgroundColor: 'rgba(13, 21, 38, 0.94)',
               border: '1px solid rgba(197, 160, 89, 0.3)',
@@ -281,9 +287,10 @@ export default function ArchitectureCompare() {
               * Illustratieve vergelijking op basis van gemiddelde mobiele metingen bij reguliere MKB WordPress-sites met pagebuilders ten opzichte van vooraf gerenderde React/Next.js pagina’s.
             </p>
           </div>
+          </Reveal>
 
           {/* Right: Interactive Spec Switcher */}
-          <div>
+          <Reveal variant="up" delay={90}>
             <div
               role="tablist"
               aria-label="Kies architectuur om te inspecteren"
@@ -377,15 +384,15 @@ export default function ArchitectureCompare() {
             </div>
 
             <div style={{ marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem' }}>
-              <Link to="/kennisbank/maatwerk-website-vs-wordpress" className="arch-link" style={{ fontSize: '0.94rem' }}>
-                <span>Lees de volledige technische vergelijking</span>
-                <ArrowRight size={15} />
+              <Link to="/kennisbank/maatwerk-website-vs-wordpress" className="arch-link kinetic-trigger" style={{ fontSize: '0.94rem' }}>
+                <KineticText>Lees de volledige technische vergelijking</KineticText>
+                <DiagonalArrow size={15} color="#C5A059" />
               </Link>
               <Link to="/kennisbank/wordpress-website-vervangen-door-maatwerk" style={{ fontSize: '0.9rem', color: '#CBD5E1', textDecoration: 'underline' }}>
                 Bestaande WordPress site vernieuwen?
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
