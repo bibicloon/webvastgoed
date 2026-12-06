@@ -40,7 +40,7 @@ export default function SEO({ title, description, keywords, schema }) {
       : 'Maatwerk Websites & Webshops zonder Standaard Templates | Webvastgoed.nl';
     const fullDesc =
       description ||
-      'Razendsnelle maatwerk websites en webshops op React & Next.js architectuur. Geen kwetsbare PHP plugins of standaard templates. Tijdelijke portfolio actie vanaf € 300,- eenmalig.';
+      'Snelle maatwerk websites en webshops op React & Next.js architectuur, zonder PHP plugins of standaard templates. Starter actie vanaf € 300,- eenmalig.';
 
     document.title = fullTitle;
 

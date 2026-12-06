@@ -42,15 +42,11 @@ export default function OverOns() {
       <div className="container">
         {/* Centered Page Header */}
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.75rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Onze Visie &amp; Werkwijze</span>
-          </div>
-
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Meer dan een website: het digitale fundament van uw bedrijf
+            Over Webvastgoed.nl: een sterke website als online bedrijfspand
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            De naam <strong style={{ color: '#C5A059', fontWeight: 600 }}>Webvastgoed</strong> staat voor onze overtuiging: een goede website is geen wegwerpproduct, maar uw online bedrijfspand en de fundering waarop uw onderneming groeit.
+            De naam <strong style={{ color: '#C5A059', fontWeight: 600 }}>Webvastgoed</strong> zegt precies hoe wij werken: wij bouwen een zakelijke website waar uw onderneming jarenlang op kan groeien.
           </p>
         </div>
 
@@ -70,15 +66,14 @@ export default function OverOns() {
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(10px)',
               border: '1px solid rgba(197, 160, 89, 0.35)',
-              borderTop: '3px solid #C5A059',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem',
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
             <div style={{ marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#C5A059' }}>
-                Waarom Webvastgoed.nl · De Fundering van Uw Bedrijf
+                Waarom Webvastgoed.nl
               </span>
             </div>
 
@@ -91,7 +86,7 @@ export default function OverOns() {
                   lineHeight: 1.75,
                 }}
               >
-                Een website is voor vrijwel elke klant de allereerste kennismaking met uw bedrijf. Net zoals u een bedrijfspand niet op een zwakke ondergrond bouwt, hoort uw online aanwezigheid ook op een rotsvast fundament te staan.
+                Voor de meeste klanten is uw website de eerste indruk van uw bedrijf. Net zoals u een bedrijfspand stevig fundeert, verdient uw website techniek die na een jaar nog steeds snel en veilig draait.
               </p>
               <p
                 style={{
@@ -101,7 +96,7 @@ export default function OverOns() {
                   lineHeight: 1.75,
                 }}
               >
-                Veel ondernemers betalen of duizenden euro&apos;s bij een traditioneel bureau, of krijgen voor weinig geld een traag standaard WordPress template dat na een paar maanden problemen geeft. Met onze moderne React en Next.js webarchitectuur bewijzen wij dat echt maatwerk, maximale veiligheid zonder PHP en betaalbaarheid wel samen kunnen gaan. Zo bouwen wij aan digitaal vastgoed dat dag en nacht voor uw bedrijf werkt.
+                Veel ondernemers betalen bij een traditioneel bureau duizenden euro&apos;s, of krijgen voor weinig geld een traag WordPress template dat na een paar updates problemen geeft. Met React en Next.js bouwen wij echt maatwerk zonder PHP, tegen vaste prijzen die ook voor ZZP en MKB kloppen.
               </p>
             </blockquote>
 
@@ -236,8 +231,7 @@ export default function OverOns() {
                   backgroundColor: 'rgba(22, 34, 59, 0.92)',
                   backdropFilter: 'blur(10px)',
                   border: '1px solid rgba(197, 160, 89, 0.3)',
-                  borderTop: '3px solid #C5A059',
-                  borderRadius: '8px',
+                  borderRadius: '12px',
                   padding: '2.25rem 2rem',
                   boxShadow: '0 14px 32px rgba(0, 0, 0, 0.35)',
                 }}

@@ -25,7 +25,7 @@ export default function FAQPage() {
     },
     {
       question: 'Kunnen jullie ook een maatwerk webshop met iDEAL bouwen?',
-      answer: 'Ja. Wij bouwen complete maatwerk webshops (zoals Pastry Company) die razendsnel laden op smartphone, tablet en desktop. Uw klanten rekenen direct af via iDEAL, Bancontact of creditcard. Beschikbaar vanaf een eenmalige investering van € 1.950,-.',
+      answer: 'Ja. Wij bouwen maatwerk webshops (zoals Pastry Company) die direct laden op smartphone, tablet en desktop. Uw klanten rekenen vlot af via iDEAL, Bancontact of creditcard. Beschikbaar vanaf een eenmalige investering van € 1.950,-.',
     },
     {
       question: 'Bouwen jullie ook websites voor transportbedrijven, koeriers en bouwbedrijven?',
@@ -33,11 +33,11 @@ export default function FAQPage() {
     },
     {
       question: 'Hoe zorgen jullie ervoor dat mijn website hoog in Google komt?',
-      answer: 'Elke website van Webvastgoed.nl wordt standaard geleverd met een sterke technische SEO fundering: razendsnelle laadtijden (Core Web Vitals), een logische H1/H2 koppenstructuur, mobiele optimalisatie, automatische XML sitemap en gestructureerde Schema.org data voor Google. Daarnaast bieden wij maandelijkse SEO groeipakketten aan.',
+      answer: 'Elke website van Webvastgoed.nl wordt standaard geleverd met een sterke technische SEO basis: korte laadtijden (Core Web Vitals), een logische H1/H2 koppenstructuur, mobiele optimalisatie, automatische XML sitemap en gestructureerde Schema.org data voor Google. Daarnaast bieden wij maandelijkse SEO groeipakketten aan.',
     },
     {
       question: 'Kan ik mijn huidige domeinnaam behouden of verhuizen?',
-      answer: 'Ja, dat kan altijd. Of uw domeinnaam nu bij TransIP, MijnDomein, Hostnet of een andere provider staat: wij koppelen uw bestaande domeinnaam naadloos en zonder onderbreking aan uw nieuwe website, of regelen desgewenst de verhuizing.',
+      answer: 'Ja, dat kan altijd. Of uw domeinnaam nu bij TransIP, MijnDomein, Hostnet of een andere provider staat: wij koppelen uw bestaande domeinnaam zonder onderbreking aan uw nieuwe website, of regelen desgewenst de verhuizing.',
     },
     {
       question: 'Hoe snel staat mijn nieuwe website of webshop live?',
@@ -90,10 +90,6 @@ export default function FAQPage() {
 
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.5rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Kenniscentrum &amp; Antwoorden</span>
-          </div>
-
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Veelgestelde vragen
           </h1>

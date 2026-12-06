@@ -21,7 +21,7 @@ const ROUTES = [
     breadcrumb: 'Home',
     title: 'Maatwerk Websites & Webshops (Vanaf € 300) | Webvastgoed.nl',
     description:
-      'Razendsnelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Tijdelijke starter actie € 300,- eenmalig, binnen 7 dagen live.',
+      'Snelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Starter website € 300,- eenmalig, binnen 5 tot 10 werkdagen live.',
     keywords:
       'maatwerk website laten maken, website zonder wordpress, website zonder php, react webdesign, zakelijke website laten bouwen, webshop laten maken, webvastgoed',
     schema: {

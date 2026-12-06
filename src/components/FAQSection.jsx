@@ -18,7 +18,7 @@ export default function FAQSection() {
     },
     {
       question: 'Bouwen jullie ook maatwerk webshops met iDEAL en Bancontact?',
-      answer: 'Jazeker. Wij ontwikkelen razendsnelle maatwerk webshops (zoals Pastry Company) met een luxe uitstraling, overzichtelijk productbeheer en directe betaling via iDEAL, Bancontact en creditcard. Beschikbaar vanaf € 1.950,- eenmalig.',
+      answer: 'Jazeker. Wij ontwikkelen snelle maatwerk webshops (zoals Pastry Company) met een eigen uitstraling, overzichtelijk productbeheer en directe betaling via iDEAL, Bancontact en creditcard. Beschikbaar vanaf € 1.950,- eenmalig.',
     },
     {
       question: 'Voor welke branches bouwen jullie websites op maat?',

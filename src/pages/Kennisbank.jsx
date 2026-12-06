@@ -134,10 +134,9 @@ export default function Kennisbank() {
             style={{
               backgroundColor: 'rgba(22, 34, 59, 0.94)',
               backdropFilter: 'blur(12px)',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: 'clamp(1.75rem, 4vw, 3.25rem)',
               border: '1px solid rgba(197, 160, 89, 0.35)',
-              borderTop: '3px solid #C5A059',
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.5)',
             }}
           >
@@ -538,15 +537,11 @@ export default function Kennisbank() {
       <div className="container">
         {/* Centered Header */}
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.25rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Kennisbank &amp; Inzichten</span>
-          </div>
-
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Advies over maatwerk websites, kosten &amp; online groei
           </h1>
           <p style={{ fontSize: '1.08rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Heldere antwoorden en praktijkvoorbeelden voor ondernemers die een snelle, veilige website of webshop willen laten bouwen die echt klanten oplevert.
+            Praktische gidsen en rekenvoorbeelden voor ondernemers die een snelle, veilige website of webshop willen laten bouwen die ook echt klanten oplevert.
           </p>
         </div>
 
@@ -618,8 +613,7 @@ export default function Kennisbank() {
                 backgroundColor: 'rgba(22, 34, 59, 0.92)',
                 backdropFilter: 'blur(10px)',
                 border: '1px solid rgba(197, 160, 89, 0.3)',
-                borderTop: '3px solid #C5A059',
-                borderRadius: '10px',
+                borderRadius: '12px',
                 padding: 'clamp(1.6rem, 3vw, 2.2rem)',
                 display: 'flex',
                 flexDirection: 'column',

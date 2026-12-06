@@ -6,7 +6,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/assets/marktplaats_1_onpoint_koeriers.jpg',
     summary: 'Moderne Next.js webarchitectuur voor direct en toegewijd spoedtransport met personenauto en compacte bestelwagen door heel Nederland en Europa.',
     challenge: 'OnPoint Koeriers zocht een krachtige, zakelijke website die direct vertrouwen wekt bij bedrijven met urgente zendingen (medisch spoedtransport, juridische documenten en kritieke automotive onderdelen) zonder de traagheid van een standaard template.',
-    solution: 'Wij ontwierpen en bouwden een razendsnelle Next.js website op maat met een strakke donkere huisstijl, directe bel- en aanvraagknoppen, heldere dienstpagina’s per sector en een vlekkeloze mobiele weergave voor klanten die onderweg direct moeten schakelen.',
+    solution: 'Wij ontwierpen en bouwden een snelle Next.js website op maat met een strakke donkere huisstijl, directe bel- en aanvraagknoppen, duidelijke dienstpagina’s per sector en een goed leesbare mobiele weergave voor klanten die onderweg direct moeten schakelen.',
     results: [
       'Directe conversiegerichtheid met prominente "Bel Direct" en transportmodules.',
       'Supersnelle laadtijden op zowel desktop, tablet als smartphone zonder kwetsbare PHP plugins.',
@@ -46,7 +46,7 @@ export const PORTFOLIO_PROJECTS = [
     results: [
       'Luxe merkbeleving die direct aansluit bij ambachtelijke patisserie en zakelijke gifting (B2B).',
       'Duidelijke productkaarten en directe bestelflow op zowel smartphone, tablet als desktop.',
-      'Razendsnelle pagina-opbouw zonder zware, vertragende standaard webshop templates.',
+      'Korte laadtijden zonder zware, vertragende standaard webshop templates.',
     ],
     techSpecs: ['Maatwerk E-Commerce UI', 'Luxe Merkidentiteit', 'B2B Gifting Integratie', 'Geoptimaliseerde Mobiele Checkout'],
     location: 'Nederland (Landelijke Bezorging)',

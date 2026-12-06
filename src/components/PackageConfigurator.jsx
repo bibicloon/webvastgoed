@@ -39,7 +39,7 @@ const PROJECT_OPTIONS = [
     includes: [
       'Luxe maatwerk webshop tot 50 producten',
       'Directe koppeling met iDEAL, Bancontact & Apple Pay',
-      'Razendsnelle mobiele checkout zonder trage plugins',
+      'Snelle mobiele checkout zonder trage plugins',
     ],
   },
   {
@@ -120,7 +120,7 @@ export default function PackageConfigurator() {
           {/* Step 1 */}
           <div>
             <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#C5A059', marginBottom: '0.85rem' }}>
-              1. Wat wilt u laten bouwen of vernieuwen?
+              Wat wilt u laten bouwen of vernieuwen?
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
               {PROJECT_OPTIONS.map((opt) => {
@@ -155,7 +155,7 @@ export default function PackageConfigurator() {
           {/* Step 2 */}
           <div>
             <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#C5A059', marginBottom: '0.85rem' }}>
-              2. Kies uw gewenste hosting &amp; onderhoud (losgekoppeld)
+              Kies uw gewenste hosting &amp; onderhoud (losgekoppeld)
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {MAINTENANCE_OPTIONS.map((opt) => {

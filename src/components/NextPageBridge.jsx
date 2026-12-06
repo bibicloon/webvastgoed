@@ -25,7 +25,7 @@ const NEXT_ROUTE_MAP = {
     to: '/over-ons',
     eyebrow: 'Volgende pagina',
     title: 'Over Webvastgoed & Werkwijze',
-    subtitle: 'Maak kennis met Stefan en onze 3-stappen blauwdruk zonder kantooroverhead.',
+    subtitle: 'Maak kennis met Stefan en onze directe aanpak zonder kantooroverhead.',
   },
   '/over-ons': {
     to: '/contact',

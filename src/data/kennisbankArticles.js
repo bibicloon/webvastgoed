@@ -129,14 +129,14 @@ export const KENNISBANK_ARTICLES = [
           'Een veelgestelde vraag van ondernemers die een Next.js website willen laten maken is: "Kan ik zonder WordPress nog wel makkelijk een tekst, prijs of foto aanpassen?" Er zijn twee praktische opties:',
         ],
         bullets: [
-          'Optie 1 — Volledig ontzorgd (meest gekozen door MKB): Met ons Onderhoud & Content pakket (€ 89,- p/m) stuurt u een nieuwe foto of tekstwijziging via WhatsApp of e-mail en staat deze vaak dezelfde werkdag strak uitgelijnd live — zonder dat u zelf ooit een ingewikkelde pagebuilder hoeft te openen.',
-          'Optie 2 — Eigen Headless CMS koppeling: Wilt u wekelijks zelf tientallen artikelen of producten beheren? Dan koppelen wij een lichtgewicht, modern Headless CMS (zoals Sanity of Strapi) zodat u een schone beheeromgeving heeft terwijl de voorkant razendsnel blijft.',
+          'Optie 1 (Wij regelen uw wijzigingen, meest gekozen door MKB): Met Onderhoud & Content (€ 89,- p/m) stuurt u een nieuwe foto of tekstwijziging via WhatsApp of e-mail en staat deze vaak dezelfde werkdag netjes live. U hoeft zelf nooit in een pagebuilder te werken.',
+          'Optie 2 (Eigen Headless CMS koppeling): Wilt u wekelijks zelf tientallen artikelen of producten beheren? Dan koppelen wij een lichtgewicht Headless CMS (zoals Sanity of Strapi), zodat u een schone beheeromgeving heeft terwijl de voorkant onder 0,5 seconde blijft laden.',
         ],
       },
       {
         heading: 'Wat betekent dit voor uw vindbaarheid in Google en AI zoekmachines?',
         paragraphs: [
-          'Google gebruikt Core Web Vitals (LCP, INP en CLS) direct binnen zijn zoekresultaten en crawlt vooraf gerenderde SSR HTML efficiënter dan zware templates. Bovendien halen AI-zoekmachines zoals ChatGPT Search, Perplexity en Google AI Overviews hun antwoorden rechtstreeks uit schone HTML-structuren zonder JavaScript-vertraging. Daardoor presteert een strak gebouwde React/Next.js website zowel in klassiek Google als in AI-antwoorden aantoonbaar sterker — met snellere indexatie en hogere doorklikratio’s op mobiel.',
+          'Google gebruikt Core Web Vitals (LCP, INP en CLS) direct binnen zijn zoekresultaten en crawlt vooraf gerenderde SSR HTML efficiënter dan zware templates. Bovendien halen AI-zoekmachines zoals ChatGPT Search, Perplexity en Google AI Overviews hun antwoorden rechtstreeks uit schone HTML-structuren zonder JavaScript-vertraging. Daardoor presteert een strak gebouwde React/Next.js website zowel in klassiek Google als in AI-antwoorden aantoonbaar sterker, met snellere indexatie en hogere doorklikratio’s op mobiel.',
         ],
       },
     ],
@@ -160,7 +160,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/portfolio', label: 'Bekijk onze live Next.js cases: OnPoint Koeriers en Smart Stops Europe' },
     ],
     ctaPackage: 'bedrijfswebsite',
-    ctaTitle: 'Klaar voor een razendsnelle website zonder WordPress of PHP?',
+    ctaTitle: 'Klaar voor een snelle website zonder WordPress of PHP?',
     ctaText: 'Bespreek vrijblijvend uw wensen en ontdek wat moderne React & Next.js architectuur voor uw bedrijf oplevert.',
   },
   {
@@ -176,7 +176,7 @@ export const KENNISBANK_ARTICLES = [
     metaDesc: 'Wat kost een zakelijke website in 2026? Vergelijk Nederlandse prijzen: Starter Actie € 300,-, Bedrijfswebsite vanaf € 950,- en Maatwerk Webshop vanaf € 1.950,-.',
     keywords: 'wat kost een website laten maken, zakelijke website kosten 2026, bedrijfswebsite laten maken prijs, prijzen webdesign mkb',
     excerpt: 'In Nederland lopen offertes voor een bedrijfswebsite uiteen van € 300,- tot € 10.000,-. Bekijk exact waar prijsverschillen vandaan komen, welke verborgen kosten u moet vermijden en wat onze vaste tarieven zijn.',
-    intro: 'Een professionele bedrijfswebsite laten maken kost in Nederland gemiddeld tussen de € 950,- en € 4.500,- eenmalig, afhankelijk van het aantal pagina’s, maatwerk design en SEO-opzet. Bij Webvastgoed.nl betaalt u heldere eenmalige bouwtarieven — € 300,- voor een Starter Website (tot 3 pagina’s), vanaf € 950,- voor een complete Bedrijfswebsite (tot 8 pagina’s) en vanaf € 1.950,- voor een Maatwerk Webshop — met losgekoppeld, vrijblijvend onderhoud.',
+    intro: 'Een professionele bedrijfswebsite laten maken kost in Nederland gemiddeld tussen de € 950,- en € 4.500,- eenmalig, afhankelijk van het aantal pagina’s, maatwerk design en SEO-opzet. Bij Webvastgoed.nl betaalt u vaste eenmalige bouwtarieven: € 300,- voor een Starter Website (tot 3 pagina’s), vanaf € 950,- voor een complete Bedrijfswebsite (tot 8 pagina’s) en vanaf € 1.950,- voor een Maatwerk Webshop, met losgekoppeld onderhoud.',
     sections: [
       {
         heading: 'Overzicht van Nederlandse website prijzen in 2026',
@@ -202,8 +202,8 @@ export const KENNISBANK_ARTICLES = [
           'Bij Webvastgoed.nl betaalt u transparant eenmalig voor de bouw en kiest u daarna zelf welk onderhoud bij uw bedrijf past:',
         ],
         bullets: [
-          'Onderhoud Basis (€ 49,- p/m): Razendsnelle Europese cloud hosting, SSL-certificaat, dagelijkse automatische back-ups, 24/7 monitoring en technische software-updates.',
-          'Onderhoud & Content (€ 89,- p/m — Meest gekozen): Alles uit Onderhoud Basis plus doorlopende tekst- en fotowijzigingen, nieuwe projecten of producten laten plaatsen en prioriteitssupport via WhatsApp.',
+          'Onderhoud Basis (€ 49,- p/m): Snelle Europese cloud hosting, SSL-certificaat, dagelijkse automatische back-ups, 24/7 monitoring en technische software-updates.',
+          'Onderhoud & Content (€ 89,- p/m, meest gekozen): Alles uit Onderhoud Basis plus doorlopende tekst- en fotowijzigingen, nieuwe projecten of producten laten plaatsen en prioriteitssupport via WhatsApp.',
           'Geen onderhoud nodig? Oplevering op de eigen hosting van uw bedrijf tegen een eenmalige overdrachtstoeslag, zonder maandelijkse kosten bij ons.',
         ],
       },
@@ -247,7 +247,7 @@ export const KENNISBANK_ARTICLES = [
     ],
     ctaPackage: 'bedrijfswebsite',
     ctaTitle: 'Direct een heldere vaste prijs voor uw nieuwe website?',
-    ctaText: 'Bekijk onze interactieve keuzehulp of vraag vrijblijvend een voorstel aan — reactie dezelfde dag.',
+    ctaText: 'Bekijk onze interactieve keuzehulp of vraag vrijblijvend een voorstel aan. U krijgt dezelfde dag reactie.',
   },
   {
     slug: 'maatwerk-webshop-laten-maken',
@@ -276,7 +276,7 @@ export const KENNISBANK_ARTICLES = [
             ['Eenmalige bouwkosten', '€ 750,- tot € 2.500,- (thema)', '€ 1.500,- tot € 4.000,-', 'Vanaf € 1.950,- eenmalig (tot 50 prod.)'],
             ['Maandelijkse platform-/appkosten', '€ 36,- tot € 150,-+ p/m + % per order', '€ 25,- tot € 95,- p/m (zware host)', 'Geen platform-fee (onderhoud optioneel)'],
             ['iDEAL transactiekosten', 'Via Mollie/Shopify (~€ 0,32 + fee)', 'Via Mollie (~€ 0,32 per order)', 'Direct via Mollie/Stripe (~€ 0,32, 0% extra fee)'],
-            ['Mobiele checkout snelheid', 'Goed, maar beperkt in design', 'Vaak traag (3–5s) door plugins', 'Razendsnel (< 0,6s) en 100% merk-eigen'],
+            ['Mobiele checkout snelheid', 'Goed, maar beperkt in design', 'Vaak traag (3–5s) door plugins', 'Direct (< 0,6s) en 100% eigen ontwerp'],
             ['Beveiliging & updates', 'Beheerd (platform lock-in)', 'Hoog risico op kapotte betaalplugins', '100% PHP vrij, stabiele React/Next.js code'],
           ],
         },
@@ -332,7 +332,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/kennisbank/website-voor-horeca-bakkerij-en-food', label: 'Bekijk ook onze aanpak voor food-, bakkerij- en patisserie-webshops' },
     ],
     ctaPackage: 'webshop',
-    ctaTitle: 'Uw producten verkopen via een razendsnelle maatwerk webshop?',
+    ctaTitle: 'Uw producten verkopen via een snelle maatwerk webshop?',
     ctaText: 'Bespreek uw assortiment en wensen vrijblijvend met ons voor een vast voorstel op maat.',
   },
   {
@@ -358,7 +358,7 @@ export const KENNISBANK_ARTICLES = [
           'Prominente "Bel Direct" en spoedaanvraag knoppen die op mobiel direct onder de duim zitten',
           'Heldere presentatie van uw wagenpark (zoals personenauto, caddy en bestelwagen) en B2B sectoren',
           'Lokale en landelijke SEO opbouw zodat bedrijven die zoeken op spoedkoerier of spoedtransport u direct vinden',
-          'Razendsnelle laadtijd voor planners en klanten die onderweg via hun mobiele netwerk zoeken',
+          'Korte laadtijd voor planners en klanten die onderweg via 4G of 5G zoeken',
         ],
       },
       {
@@ -439,17 +439,17 @@ export const KENNISBANK_ARTICLES = [
     imageAlt: 'Voorbeeld van een moderne maatwerk vakmanschap website op laptop, telefoon en tablet voor techniek en installatie',
     title: 'Website laten maken voor elektricien, installatiebedrijf of loodgieter',
     metaTitle: 'Website Elektricien & Installatie (€ 300)',
-    metaDesc: 'Website laten maken voor elektricien, installatiebedrijf of loodgieter? Razendsnel maatwerk vanaf € 300,- of € 950,-. Binnen 5 tot 10 werkdagen live.',
+    metaDesc: 'Website laten maken voor elektricien, installatiebedrijf of loodgieter? Snel maatwerk vanaf € 300,- of € 950,-. Binnen 5 tot 10 werkdagen live.',
     keywords: 'website laten maken elektricien, website voor installatiebedrijf, website laten maken installatiebedrijf, website loodgieter laten maken, webdesign installatietechniek',
     excerpt: 'Voor elektriciens, installatiebedrijven en loodgieters draait een goede website om regionale vindbaarheid, keurmerken, spoedbereikbaarheid en gerichte offerteaanvragen.',
-    intro: 'Of uw bedrijf nu actief is als zelfstandig elektricien, totaalinstallateur, loodgieter of specialist in laadpalen, airco en warmtepompen: zowel particulieren als zakelijke opdrachtgevers zoeken u vrijwel altijd via hun smartphone in hun eigen regio. Een razendsnelle maatwerk website zorgt ervoor dat uw installatiebedrijf direct vakbekwaamheid uitstraalt, de juiste klussen filtert en zonder dure leadplatforms eigen aanvragen binnenhaalt.',
+    intro: 'Of uw bedrijf nu actief is als zelfstandig elektricien, totaalinstallateur, loodgieter of specialist in laadpalen, airco en warmtepompen: zowel particulieren als zakelijke opdrachtgevers zoeken u vrijwel altijd via hun smartphone in hun eigen regio. Een snelle maatwerk website laat direct uw vakkennis zien, filtert de juiste klussen en levert eigen aanvragen op zonder dure leadplatforms.',
     sections: [
       {
         heading: 'Hoe klanten online een elektricien of installatiebedrijf kiezen',
         paragraphs: [
           'In de installatietechniek zijn er twee compleet verschillende bezoekers die uw website openen. De eerste groep heeft directe spoed, bijvoorbeeld een uitgevallen groepenkast, kortsluiting of een lekkage. Deze bezoeker zoekt op zijn telefoon en wil binnen drie seconden zien of u in zijn regio rijdt en op een directe belknop of WhatsApp knop kunnen tikken.',
           'De tweede groep plant een grotere klus vooruit: een nieuwe 3-fase groepenkast, een laadpaal aan huis, zonnepanelen, vloerverwarming of een complete verbouwing. Deze klant vergelijkt twee tot drie aanbieders in Google. Hij kijkt naar uw keurmerken (zoals InstallQ, VCA of NEN 1010/3140), uw werkgebied, duidelijke uitleg per dienst en echte foto’s van netjes afgewerkte meterkasten of installaties.',
-          'Veel gevestigde installateurs en elektriciens verliezen deze lucratieve opdrachten niet op vakmanschap, maar op een verouderde, trage website waar het telefoonnummer verstopt zit en waar diensten door elkaar lopen.',
+          'Veel gevestigde installateurs en elektriciens lopen die klussen mis door een verouderde, trage website waar het telefoonnummer verstopt zit en waar diensten door elkaar lopen.',
         ],
       },
       {
@@ -485,7 +485,7 @@ export const KENNISBANK_ARTICLES = [
       {
         heading: 'Regionale Google SEO: gevonden worden in uw eigen werkgebied',
         paragraphs: [
-          'U wilt geen telefoontjes voor klussen op anderhalf uur rijden, maar juist aanvragen uit uw eigen stad en omliggende gemeenten. Daarom bouwen wij uw diensten technisch op met lokale zoektermen, logische URL’s en Schema.org LocalBusiness en Service metadata. Gecombineerd met een goed gekoppeld Google Bedrijfsprofiel vormt uw website een blijvende aanvoer van regionale aanvragen waarvoor u niet elke maand per klik hoeft te betalen.',
+          'U wilt gerichte aanvragen uit uw eigen stad en omliggende gemeenten, zodat u geen uren kwijt bent aan reistijd. Daarom bouwen wij uw diensten technisch op met lokale zoektermen, logische URL’s en Schema.org LocalBusiness en Service metadata. Gecombineerd met een goed ingericht bedrijfsprofiel levert uw website een blijvende stroom regionale aanvragen op waarvoor u niet elke maand per klik hoeft te betalen.',
         ],
       },
       {
@@ -555,7 +555,7 @@ export const KENNISBANK_ARTICLES = [
         ],
         bullets: [
           'Heldere dienstenpagina’s per specialisme: tuinontwerp, complete tuinaanleg, sierbestrating, schuttingen & overkappingen en periodiek tuinonderhoud',
-          'Haarscherpe projectgalerij die dankzij slimme beeldoptimalisatie razendsnel laadt op 4G/5G zonder wachttijd',
+          'Scherpe projectgalerij die dankzij beeldoptimalisatie vlot laadt op 4G en 5G zonder wachttijd',
           'Slimme offerteaanvraag waarbij klanten direct de geschatte oppervlakte (m2), gewenste werkzaamheden en foto’s van hun huidige tuin kunnen sturen',
           'Lokale SEO focus op uw vestigingsplaats en omliggende dorpen zodat u op "hovenier [plaatsnaam]" en "tuinaanleg [regio]" zichtbaar bent',
           'Directe WhatsApp knop en eenvoudig nieuwe tuinfoto’s laten plaatsen via ons Onderhoud & Content pakket zonder zelf achter de computer te hoeven zitten',
@@ -580,7 +580,7 @@ export const KENNISBANK_ARTICLES = [
       {
         heading: 'Geen technisch gedoe tijdens het drukke tuinseizoen',
         paragraphs: [
-          'Van maart tot en met oktober staat u buiten bij uw klanten en heeft u geen tijd om WordPress plugins te updaten of een gehackte site op te lossen. Doordat wij bouwen met React en Next.js zonder PHP of kwetsbare databases, blijft uw website het hele jaar door razendsnel, veilig en storingsvrij online. Stuurt u na een mooie oplevering drie foto’s door via WhatsApp? Met Onderhoud & Content (€ 89,- p/m) zetten wij het project netjes op uw site.',
+          'Van maart tot en met oktober staat u buiten bij uw klanten en heeft u geen tijd om WordPress plugins te updaten of een gehackte site op te lossen. Doordat wij bouwen met React en Next.js zonder PHP of kwetsbare databases, blijft uw website het hele jaar door snel, veilig en storingsvrij online. Stuurt u na een mooie oplevering drie foto’s door via WhatsApp? Met Onderhoud & Content (€ 89,- p/m) zetten wij het project netjes op uw site.',
         ],
       },
     ],
@@ -591,7 +591,7 @@ export const KENNISBANK_ARTICLES = [
       },
       {
         q: 'Ik heb vooral foto’s op mijn telefoon staan, is dat genoeg?',
-        a: 'Jazeker. Echte smartphonefoto’s van uw eigen tuinaanleg, bestrating of overkappingen werken in Google en bij klanten juist veel beter dan generieke stockfoto’s. Wij snijden ze strak bij en optimaliseren ze voor razendsnelle laadtijden.',
+        a: 'Jazeker. Echte smartphonefoto’s van uw eigen tuinaanleg, bestrating of overkappingen werken in Google en bij klanten juist veel beter dan generieke stockfoto’s. Wij snijden ze strak bij en optimaliseren ze voor korte laadtijden.',
       },
       {
         q: 'Kan ik starten met de € 300,- actie en later uitbreiden met extra dienstenpagina’s?',
@@ -604,7 +604,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Al een oude hovenierswebsite? Lees hoe wij bestaande websites zonder downtime vernieuwen' },
     ],
     ctaPackage: 'bedrijfswebsite',
-    ctaTitle: 'Uw mooiste tuinprojecten presenteren op een razendsnelle hovenierswebsite?',
+    ctaTitle: 'Uw mooiste tuinprojecten presenteren op een snelle hovenierswebsite?',
     ctaText: 'Vraag vrijblijvend een voorstel aan voor uw hoveniers- of bestratingsbedrijf.',
   },
   {
@@ -618,7 +618,7 @@ export const KENNISBANK_ARTICLES = [
     metaTitle: 'Website & Webshop Horeca en Bakkerij',
     metaDesc: 'Smaakvolle website of eigen bestelwebshop voor horeca, bakkerij, patisserie of catering? Direct bestellen via iDEAL zonder commissie per order.',
     keywords: 'website laten maken horeca, webshop bakkerij patisserie, website laten maken catering, restaurant website laten bouwen, food webshop met ideal',
-    excerpt: 'In de horeca, patisserie en catering beslist een bezoeker met zijn ogen. Ontdek hoe een luxe ontwerp en een razendsnelle mobiele bestelmodule zorgen voor meer reserveringen en bestellingen.',
+    excerpt: 'In de horeca, patisserie en catering beslist een bezoeker met zijn ogen. Ontdek hoe een verzorgd ontwerp en een vlotte mobiele bestelmodule zorgen voor meer reserveringen en bestellingen.',
     intro: 'Of u nu een ambachtelijke patisserie, bakkerij, cateringbedrijf, delicatessezaak of restaurant runt: uw website moet direct dezelfde beleving en kwaliteit uitstralen als uw producten. Bovendien zoeken vrijwel al uw gasten en bestellers op hun smartphone, vaak vlak voor het moment dat zij willen reserveren of bestellen.',
     sections: [
       {
@@ -630,7 +630,7 @@ export const KENNISBANK_ARTICLES = [
           'Luxe merkpresentatie met warme kleuren en hoogwaardige typografie die uw ambacht onderstreept',
           'Direct online bestellen en afrekenen via iDEAL en Bancontact zonder commissie per bestelling af te dragen aan thuisbezorgd-platforms',
           'Aparte module voor zakelijke bestellingen, bedrijfslunches of relatiegeschenken op factuur',
-          'Razendsnelle mobiele laadtijd zodat hongerige bezoekers nooit afhaken',
+          'Korte mobiele laadtijd zodat bezoekers direct kunnen bestellen zonder wachten',
         ],
       },
       {
@@ -683,7 +683,7 @@ export const KENNISBANK_ARTICLES = [
       {
         heading: 'Kennisbank en inhoudelijke diepgang als klantenmagneet',
         paragraphs: [
-          'Als adviseur of zakelijk specialist wint u het vertrouwen van potentiële cliënten door heldere antwoorden te geven op veelvoorkomende vraagstukken. Wij richten uw website zo in dat uw diensten en eventuele kennisartikelen naadloos in elkaar overlopen, met op elk moment een laagdrempelige stap naar een vrijblijvend adviesgesprek.',
+          'Als adviseur of zakelijk specialist wint u het vertrouwen van potentiële cliënten door heldere antwoorden te geven op veelvoorkomende vraagstukken. Wij richten uw website zo in dat uw diensten en kennisartikelen logisch op elkaar aansluiten, met op elke pagina een directe stap naar een vrijblijvend adviesgesprek.',
         ],
       },
       {
@@ -708,8 +708,8 @@ export const KENNISBANK_ARTICLES = [
     datePublished: '2026-11-12',
     dateModified: '2026-12-05',
     image: 'https://www.webvastgoed.nl/assets/marktplaats_2_smartstops_europe.jpg',
-    imageAlt: 'Smart Stops Europe live Next.js maatwerk webapplicatie als razendsnel alternatief voor WordPress',
-    title: 'WordPress website vernieuwen of laten aanpassen? Stap over op razendsnel maatwerk',
+    imageAlt: 'Smart Stops Europe live Next.js maatwerk webapplicatie als snel alternatief voor WordPress',
+    title: 'WordPress website vernieuwen of laten aanpassen? Stap over op snel maatwerk',
     metaTitle: 'WordPress Website Vernieuwen (Vanaf € 300)',
     metaDesc: 'WordPress website vernieuwen, laten aanpassen of WooCommerce webshop vernieuwen? Wij bouwen naast uw oude site zonder downtime of SEO-verlies.',
     keywords: 'wordpress website vernieuwen, wordpress website laten aanpassen, nieuwe wordpress website bouwen naast de oude, wordpress webshop vernieuwen, wordpress website vervangen',
@@ -744,14 +744,14 @@ export const KENNISBANK_ARTICLES = [
           'Stap 1: Inventarisatie van al uw huidige goed scorende URL’s, teksten en afbeeldingen op uw oude WordPress site',
           'Stap 2: Ontwerp en bouw van uw nieuwe React & Next.js website op een besloten live testlink naast de oude site',
           'Stap 3: Inrichten van exacte 301 doorverwijzingen voor elke gewijzigde URL zodat u 0% Google-autoriteit verliest',
-          'Stap 4: Naadloze livegang met automatische SSL-beveiliging en directe herindexatie in Google Search Console',
+          'Stap 4: Directe livegang zonder downtime, automatische SSL-beveiliging en herindexatie in Google Search Console',
         ],
       },
       {
         heading: 'WordPress webshop vernieuwen (WooCommerce vervangen door snel maatwerk)',
         paragraphs: [
           'Draait uw webwinkel nu op WordPress met WooCommerce? Dan herkent u waarschijnlijk de hoge serverkosten, trage winkelwagenpagina’s op mobiel en betaalplugins die na een update ineens foutmeldingen geven bij iDEAL. Juist bij e-commerce kost elke extra seconde laadtijd direct omzet.',
-          'Wanneer u uw WordPress webshop laat vernieuwen door Webvastgoed.nl (vanaf € 1.950,- eenmalig voor een maatwerk webshop tot 50 producten), stappen we over op een razendsnelle mobiele checkout met directe koppeling voor iDEAL, Bancontact, Apple Pay en creditcard. Al uw bestaande product- en categorie-URL’s worden netjes doorgestuurd via 301 redirects zodat uw opgebouwde posities in Google volledig behouden blijven.',
+          'Wanneer u uw WordPress webshop laat vernieuwen door Webvastgoed.nl (vanaf € 1.950,- eenmalig voor een maatwerk webshop tot 50 producten), stappen we over op een snelle mobiele checkout met directe koppeling voor iDEAL, Bancontact, Apple Pay en creditcard. Al uw bestaande product- en categorie-URL’s worden netjes doorgestuurd via 301 redirects zodat uw opgebouwde posities in Google volledig behouden blijven.',
         ],
       },
       {
@@ -783,7 +783,7 @@ export const KENNISBANK_ARTICLES = [
     ],
     ctaPackage: 'bedrijfswebsite',
     ctaTitle: 'Uw WordPress website of webshop zorgeloos laten vernieuwen?',
-    ctaText: 'Stuur ons uw huidige website-adres en ontvang dezelfde dag een helder voorstel voor een razendsnelle nieuwe versie.',
+    ctaText: 'Stuur ons uw huidige website-adres en ontvang dezelfde dag een helder voorstel voor uw nieuwe website.',
   },
   {
     slug: 'bestaande-website-laten-vernieuwen',
@@ -795,10 +795,10 @@ export const KENNISBANK_ARTICLES = [
     imageAlt: 'OnPoint Koeriers live maatwerk website op laptop, telefoon en tablet gebouwd door Webvastgoed.nl',
     title: 'Website vernieuwen? Laat uw bestaande website professioneel vernieuwen vanaf € 300,-',
     metaTitle: 'Website Laten Vernieuwen? Vanaf € 300,-',
-    metaDesc: 'Bestaande website vernieuwen of oude website laten vernieuwen? Binnen 5 tot 10 werkdagen een razendsnel nieuw ontwerp met behoud van domein en Google SEO.',
+    metaDesc: 'Bestaande website vernieuwen of oude website laten vernieuwen? Binnen 5 tot 10 werkdagen een snel nieuw ontwerp met behoud van domein en Google SEO.',
     keywords: 'website vernieuwen, website laten vernieuwen, bestaande website vernieuwen, oude website vernieuwen, zakelijke website vernieuwen kosten',
     excerpt: 'Past uw huidige website niet meer bij de kwaliteit die uw bedrijf vandaag levert? Ontdek hoe u uw bestaande website laat vernieuwen zonder downtime, met transparante prijzen en behoud van uw Google-posities.',
-    intro: 'Wanneer u zoekt op website vernieuwen of bestaande website laten vernieuwen, merkt u waarschijnlijk dat uw huidige site niet meer laat zien wie uw bedrijf vandaag is. Misschien oogt het ontwerp gedateerd, werkt de website stroef op moderne smartphones of levert de site nauwelijks nog directe offerteaanvragen op. Bij Webvastgoed.nl vernieuwen wij uw bestaande website binnen 5 tot 10 werkdagen naar een modern, razendsnel digitaal bedrijfspand op React & Next.js architectuur — met 100% behoud van uw domeinnaam, zakelijke e-mail en Google-vindbaarheid.',
+    intro: 'Wanneer u zoekt op website vernieuwen of bestaande website laten vernieuwen, merkt u waarschijnlijk dat uw huidige site niet meer laat zien wie uw bedrijf vandaag is. Misschien oogt het ontwerp gedateerd, werkt de website stroef op moderne smartphones of levert de site nauwelijks nog directe offerteaanvragen op. Bij Webvastgoed.nl vernieuwen wij uw bestaande website binnen 5 tot 10 werkdagen naar een modern, snel ontwerp op React & Next.js architectuur, met 100% behoud van uw domeinnaam, zakelijke e-mail en Google-vindbaarheid.',
     sections: [
       {
         heading: '6 duidelijke signalen dat het tijd is om uw bestaande website te vernieuwen',
@@ -839,7 +839,7 @@ export const KENNISBANK_ARTICLES = [
           'Stap 1 (Gratis quick-scan op basis van uw huidige URL): U stuurt ons uw huidige website-adres. Wij analyseren wat er goed werkt en waar u nu klanten en Google-posities laat liggen.',
           'Stap 2 (Bouw naast uw oude site): Wij nemen uw bestaande teksten en foto’s als basis, scherpen ze aan en bouwen uw volledig nieuwe website op een besloten live testlink. Uw oude website blijft 100% online.',
           'Stap 3 (Review op uw eigen telefoon & laptop): U bekijkt de werkende proefversie rustig op uw eigen apparaten en geeft eventuele laatste aanpassingen door via WhatsApp of telefoon.',
-          'Stap 4 (Naadloze livegang + SEO behoud): Wij koppelen uw bestaande domeinnaam zonder downtime, richten 301 doorverwijzingen in voor oude URL’s en melden de nieuwe sitemap aan bij Google.',
+          'Stap 4 (Livegang zonder downtime + SEO behoud): Wij koppelen uw bestaande domeinnaam zonder onderbreking, richten 301 doorverwijzingen in voor oude URL’s en melden de nieuwe sitemap aan bij Google.',
         ],
       },
       {
@@ -882,10 +882,10 @@ export const KENNISBANK_ARTICLES = [
     imageAlt: 'Voorbeeld van luxe mobiel-eerst maatwerk webdesign op smartphone, tablet en laptop door Webvastgoed.nl',
     title: 'Website laten maken voor kapsalon of barbershop? Binnen 7 dagen live voor € 300,-',
     metaTitle: 'Website Laten Maken Kapsalon (€ 300)',
-    metaDesc: 'Website laten maken voor uw kapsalon of barbershop? Binnen 7 dagen live voor € 300,- eenmalig, zonder Treatwell-commissie en razendsnel op mobiel.',
+    metaDesc: 'Website laten maken voor uw kapsalon of barbershop? Binnen 7 dagen live voor € 300,- eenmalig, zonder Treatwell-commissie en supersnel op mobiel.',
     keywords: 'website laten maken kapsalon, barbershop website laten maken, website kapper kosten, kapsalon website met afspraken, beauty salon website 300 euro',
     excerpt: 'Meer dan 85% van uw salonklanten zoekt via de smartphone naar een kapper of barbier in de buurt. Ontdek hoe een eigen website van € 300,- u direct nieuwe boekingen oplevert zonder 35% boekingscommissie af te dragen.',
-    intro: 'Een professionele website laten maken voor uw kapsalon, barbershop of beautysalon kost bij Webvastgoed.nl via de tijdelijke Portfolio Actie slechts € 300,- eenmalig excl. btw (tot maximaal 3 pagina’s) en staat binnen 5 tot 7 werkdagen live. Ruim 85% van de mensen die zoeken op "kapper in de buurt" of "barbershop [plaatsnaam]" opent uw website direct op de smartphone. Met een razendsnelle eigen website met overzichtelijke prijslijst en directe "Afspraak Maken" knop behoudt u de volledige omzet per knipbeurt, zonder 25% tot 35% commissie per nieuwe klant af te dragen aan platforms zoals Treatwell.',
+    intro: 'Een professionele website laten maken voor uw kapsalon, barbershop of beautysalon kost bij Webvastgoed.nl via de tijdelijke Portfolio Actie slechts € 300,- eenmalig excl. btw (tot maximaal 3 pagina’s) en staat binnen 5 tot 7 werkdagen live. Ruim 85% van de mensen die zoeken op "kapper in de buurt" of "barbershop [plaatsnaam]" opent uw website direct op de smartphone. Met een snelle eigen website met overzichtelijke prijslijst en directe "Afspraak Maken" knop behoudt u de volledige omzet per knipbeurt, zonder 25% tot 35% commissie per nieuwe klant af te dragen aan platforms zoals Treatwell.',
     sections: [
       {
         heading: 'Waarom kost alleen Instagram of Treatwell een kapsalon duizenden euro’s per jaar?',
@@ -933,7 +933,7 @@ export const KENNISBANK_ARTICLES = [
         heading: 'Hoe werkt het proces als u druk in de stoel staat?',
         paragraphs: [
           'Als kapper of barbier heeft u overdag de schaar in uw hand en geen tijd voor lange vergaderingen of ingewikkelde WordPress-cursussen. U stuurt ons via WhatsApp simpelweg uw prijslijst, openingstijden, adres, eventuele boekingslink en een paar foto’s van uw salon of knipwerk. Binnen 5 tot 7 werkdagen ontvangt u een werkende live proefversie op uw eigen telefoon.',
-          'Wilt u later uw tarieven aanpassen, een zomeractie tonen of nieuwe kapsels toevoegen? Met Onderhoud & Content (€ 89,- p/m) stuurt u de nieuwe prijzen of foto’s via WhatsApp door en verwerken wij dit binnen een werkdag. Voor alleen razendsnelle cloud hosting, SSL en beveiliging volstaat Onderhoud Basis (€ 49,- p/m), of u kiest voor eenmalige oplevering op uw eigen hosting.',
+          'Wilt u later uw tarieven aanpassen, een zomeractie tonen of nieuwe kapsels toevoegen? Met Onderhoud & Content (€ 89,- p/m) stuurt u de nieuwe prijzen of foto’s via WhatsApp door en verwerken wij dit binnen een werkdag. Voor alleen snelle cloud hosting, SSL en beveiliging volstaat Onderhoud Basis (€ 49,- p/m), of u kiest voor eenmalige oplevering op uw eigen hosting.',
         ],
       },
     ],
@@ -944,7 +944,7 @@ export const KENNISBANK_ARTICLES = [
       },
       {
         q: 'Is de € 300,- Starter Actie voldoende voor mijn kapsalon of barbershop?',
-        a: 'Voor de meeste zelfstandige kapsalons, barbershops en nagel- of beautysalons is de Starter Actie van € 300,- eenmalig ideaal. U krijgt tot 3 complete pagina’s op maat — bijvoorbeeld Home (sfeer, reviews & direct boeken), Behandelingen & Prijslijst en Contact (adres, route, openingstijden & WhatsApp). Wilt u daarnaast aparte SEO-pagina’s voor bijvoorbeeld bruidskapsels, extensions en krullen knippen? Dan past de Bedrijfswebsite vanaf € 950,- het beste.',
+        a: 'Voor de meeste zelfstandige kapsalons, barbershops en nagel- of beautysalons is de Starter Actie van € 300,- eenmalig ideaal. U krijgt tot 3 complete pagina’s op maat, bijvoorbeeld Home (sfeer, reviews en direct boeken), Behandelingen & Prijslijst en Contact (adres, route, openingstijden en WhatsApp). Wilt u daarnaast aparte SEO-pagina’s voor bruidskapsels, extensions en krullen knippen? Dan past de Bedrijfswebsite vanaf € 950,- het beste.',
       },
       {
         q: 'Hoe snel kan mijn nieuwe salonwebsite online staan?',
@@ -978,7 +978,7 @@ export const KENNISBANK_ARTICLES = [
       {
         heading: 'Wat kost een ZZP website in 2026? (Zelf bouwen vs. Huur vs. Webvastgoed)',
         paragraphs: [
-          'Startende ondernemers en ervaren zelfstandigen staan vaak voor dezelfde keuze: avonden lang zelf prutsen in een websitebouwer, een duur maandabonnement nemen of het direct goed laten bouwen. Onderstaande tabel vergelijkt de echte kosten over 3 jaar — inclusief uw eigen verloren uren:',
+          'Startende ondernemers en ervaren zelfstandigen staan vaak voor dezelfde keuze: avonden lang zelf prutsen in een websitebouwer, een duur maandabonnement nemen of het direct goed laten bouwen. Onderstaande tabel vergelijkt de echte kosten over 3 jaar, inclusief uw eigen verloren uren:',
         ],
         table: {
           caption: 'Kostenvergelijking voor een ZZP-website over 3 jaar (incl. eigen tijdsinvestering en eigendom)',
@@ -994,7 +994,7 @@ export const KENNISBANK_ARTICLES = [
       {
         heading: 'Is een website fiscaal aftrekbaar voor ZZP’ers? (BTW & Inkomstenbelasting)',
         paragraphs: [
-          'Ja. De Belastingdienst ziet een zakelijke website, domeinnaam en hosting als volledige ondernemingskosten. Omdat het investeringsbedrag van € 300,- excl. btw onder de investeringsgrens van € 450,- blijft, mag u het gehele bedrag in hetzelfde boekjaar in 1 keer van uw winst aftrekken — u hoeft dus niets over 5 jaar af te schrijven.',
+          'Ja. De Belastingdienst ziet een zakelijke website, domeinnaam en hosting als volledige ondernemingskosten. Omdat het investeringsbedrag van € 300,- excl. btw onder de investeringsgrens van € 450,- blijft, mag u het gehele bedrag in hetzelfde boekjaar in 1 keer van uw winst aftrekken. U hoeft dus niets over 5 jaar af te schrijven.',
         ],
         bullets: [
           '21% btw direct terugvorderen: op € 300,- betaalt u € 63,- btw, die u bij uw eerstvolgende btw-aangifte direct terugvraagt (mits u niet in de KOR zit)',
@@ -1011,7 +1011,7 @@ export const KENNISBANK_ARTICLES = [
         ],
         bullets: [
           'Geen gedoe met WordPress-updates, kapotte plugins of gehackte contactformulieren terwijl u bij klanten aan het werk bent',
-          'Razendsnelle mobiele laadtijd onder 1 seconde, wat direct zorgt voor een betere positie in Google en meer vertrouwen bij nieuwe opdrachtgevers',
+          'Mobiele laadtijd onder 1 seconde, wat direct zorgt voor een betere positie in Google en meer vertrouwen bij nieuwe opdrachtgevers',
           'Conversiegericht vanaf dag 1: duidelijke diensten, zichtbare KvK-gegevens, snelle offerteknop en directe WhatsApp-koppeling',
           'Groeit moeiteloos mee: begin vandaag compact met de € 300,- Starter Actie (3 pagina’s) en breid later uit met extra dienstenpagina’s of lokale SEO zodra uw bedrijf groeit',
         ],
@@ -1027,11 +1027,11 @@ export const KENNISBANK_ARTICLES = [
     faqs: [
       {
         q: 'Wat moet ik zelf aanleveren voor mijn ZZP-website van € 300,-?',
-        a: 'Heel weinig: uw bedrijfsnaam, een korte omschrijving van uw diensten, uw contactgegevens (en eventueel KvK-nummer) en — als u die heeft — uw logo en enkele werkfoto’s. Heeft u nog geen logo of eigen foto’s? Dan zorgen wij voor een strak typografisch woordmerk en passend zakelijk beeldmateriaal zonder meerkosten.',
+        a: 'Heel weinig: uw bedrijfsnaam, een korte omschrijving van uw diensten, uw contactgegevens (en eventueel KvK-nummer) en, als u die heeft, uw logo en enkele werkfoto’s. Heeft u nog geen logo of eigen foto’s? Dan zorgen wij voor een strak typografisch woordmerk en passend zakelijk beeldmateriaal zonder meerkosten.',
       },
       {
         q: 'Zit ik als ZZP’er vast aan een verplicht maandabonnement bij Webvastgoed.nl?',
-        a: 'Nee, nooit. U betaalt € 300,- eenmalig voor het bouwen van de Starter Website. Daarna kiest u zelf: volledig ontzorgd worden via Onderhoud Basis (€ 49,- p/m voor Europese cloud hosting, SSL, back-ups en updates), Onderhoud & Content (€ 89,- p/m inclusief doorlopende tekst- en fotowijzigingen), of eenmalige oplevering op uw eigen hosting tegen een eenmalige overdrachtstoeslag.',
+        a: 'Nee, nooit. U betaalt € 300,- eenmalig voor het bouwen van de Starter Website. Daarna kiest u zelf: Onderhoud Basis (€ 49,- p/m voor Europese cloud hosting, SSL, back-ups en updates), Onderhoud & Content (€ 89,- p/m inclusief doorlopende tekst- en fotowijzigingen), of eenmalige oplevering op uw eigen hosting tegen een eenmalige overdrachtstoeslag.',
       },
       {
         q: 'Kan ik mijn ZZP-website later uitbreiden als mijn bedrijf groeit?',

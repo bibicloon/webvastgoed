@@ -105,7 +105,7 @@ export default function Portfolio() {
             Recente projecten uit ons portfolio
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#CBD5E1', lineHeight: 1.68 }}>
-            Geen standaard templates, maar 100% echt maatwerk afgestemd op de branche en doelgroep van de ondernemer. Klik op een project voor de volledige preview.
+            Elke website hieronder is vanaf nul op maat ontworpen en gebouwd voor de branche van de ondernemer. Klik op een project voor de volledige preview.
           </p>
         </div>
 
@@ -265,8 +265,7 @@ export default function Portfolio() {
                     backgroundColor: 'rgba(17, 26, 46, 0.94)',
                     backdropFilter: 'blur(10px)',
                     border: '1px solid rgba(197, 160, 89, 0.35)',
-                    borderTop: '3px solid #C5A059',
-                    borderRadius: '10px',
+                    borderRadius: '12px',
                     padding: 'clamp(1.75rem, 4vw, 2.75rem)',
                     boxShadow: '0 18px 44px rgba(0, 0, 0, 0.45)',
                   }}
@@ -453,7 +452,7 @@ export default function Portfolio() {
         >
           <div>
             <h2 style={{ fontSize: '1.85rem', color: '#F5EFE4', marginBottom: '0.5rem' }}>
-              Ook zo&apos;n razendsnelle maatwerk website voor uw bedrijf?
+              Ook een snelle maatwerk website voor uw bedrijf?
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '1rem' }}>
               Bekijk onze{' '}
@@ -505,14 +504,11 @@ export default function Portfolio() {
 
             {/* Header info */}
             <div style={{ marginBottom: '1.75rem', paddingRight: '3rem' }}>
-              <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
-                <span>{selectedProject.category}</span>
-              </div>
-
-              <h2 id="case-study-title" style={{ fontSize: 'clamp(1.85rem, 3vw, 2.6rem)', color: '#F5EFE4', marginBottom: '0.4rem' }}>
+              <h2 id="case-study-title" style={{ fontSize: 'clamp(1.85rem, 3vw, 2.6rem)', color: '#F5EFE4', marginBottom: '0.45rem' }}>
                 {selectedProject.title}
               </h2>
-              <div style={{ fontSize: '0.92rem', color: '#94A3B8', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem' }}>
+              <div style={{ fontSize: '0.92rem', color: '#94A3B8', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
+                <span style={{ color: '#C5A059', fontWeight: 600 }}>{selectedProject.category}</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                   <MapPin size={15} color="#C5A059" />
                   {selectedProject.location}

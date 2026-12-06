@@ -84,15 +84,11 @@ export default function DigitaleGroei() {
       <div className="container">
         {/* Centered Page Header */}
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Meer Bezoekers uit Google</span>
-          </div>
-
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            SEO &amp; Organische Groei
+            SEO &amp; hoger in Google komen
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Een snelle website is de eerste stap. Met structurele zoekmachine optimalisatie zorgen wij ervoor dat klanten die in Google zoeken naar uw diensten direct bij uw bedrijf uitkomen.
+            Een snelle website is de basis. Met gerichte zoekmachine optimalisatie zorgen wij dat ondernemers en particulieren die in Google naar uw diensten zoeken direct op uw site uitkomen.
           </p>
         </div>
 
@@ -111,10 +107,9 @@ export default function DigitaleGroei() {
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(12px)',
               color: '#F5EFE4',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
-              borderTop: '3px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -274,10 +269,9 @@ export default function DigitaleGroei() {
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(12px)',
               color: '#F5EFE4',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
-              borderTop: '3px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -346,17 +340,14 @@ export default function DigitaleGroei() {
           </div>
         </div>
 
-        {/* 4 Pijlers van Structurele SEO & AI-Vindbaarheid */}
+        {/* 4 Onderdelen van Structurele SEO & AI-Vindbaarheid */}
         <section style={{ marginTop: '4.25rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '0.85rem' }}>
-              <span>Onze Aanpak</span>
-            </div>
             <h2 style={{ color: '#F5EFE4', marginBottom: '0.65rem' }}>
               Hoe wij uw bedrijf blijvend hoger in Google en AI zoekmachines brengen
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: 1.7 }}>
-              Hoger ranken in Google is geen trucje, maar het structureel goed inrichten van vier pijlers die samen zorgen voor duurzame aanvragen zonder doorlopende advertentiekosten per klik.
+              Hoger ranken in Google draait om vier concrete onderdelen die samen zorgen voor blijvende aanvragen, zonder doorlopende advertentiekosten per klik.
             </p>
           </div>
 
@@ -369,24 +360,24 @@ export default function DigitaleGroei() {
           >
             {[
               {
-                label: 'Pijler 1 · Techniek',
+                label: 'Techniek',
                 title: 'Core Web Vitals & Schone SSR HTML',
-                text: 'Google beoordeelt uw website op mobiele laadsnelheid (LCP onder 2,5s), directe reactietijd (INP onder 200ms) en stabiele opmaak (CLS). Wij zorgen voor schone, vooraf gerenderde HTML zonder vertragende plugins.',
+                text: 'Google beoordeelt uw website op mobiele laadsnelheid (LCP onder 2,5s), directe reactietijd (INP onder 200ms) en stabiele opmaak (CLS). Wij leveren vooraf gerenderde HTML zonder vertragende plugins.',
               },
               {
-                label: 'Pijler 2 · Zoekintentie',
+                label: 'Zoekintentie',
                 title: 'Gerichte Diensten- & Regiopagina’s',
-                text: 'In plaats van algemene teksten bouwen wij diepgaande pagina’s rondom exacte commerciële zoekopdrachten waar uw ideale klant op zoekt, compleet met duidelijke tabellen, antwoorden en directe offerteknoppen.',
+                text: 'Wij schrijven specifieke pagina’s rond de exacte zoekopdrachten waar uw klanten op zoeken, met overzichtelijke tabellen, concrete prijzen en directe offerteknoppen.',
               },
               {
-                label: 'Pijler 3 · Autoriteit',
+                label: 'Autoriteit',
                 title: 'Interne Structuur, Schema & Backlinks',
-                text: 'Met valide Schema.org JSON-LD (Service, Organization, BreadcrumbList), slimme interne linkstructuren en kwalitatieve externe verwijzingen bewijzen wij aan Google dat uw bedrijf een autoriteit is in uw vakgebied.',
+                text: 'Met valide Schema.org JSON-LD (Service, Organization, BreadcrumbList), logische interne links en sterke externe vermeldingen ziet Google direct waar uw bedrijf in uitblinkt.',
               },
               {
-                label: 'Pijler 4 · AI Search (GEO)',
+                label: 'AI Search (GEO)',
                 title: 'Zichtbaar in Google AI Overviews & ChatGPT',
-                text: 'Steeds meer ondernemers en consumenten stellen hun vraag direct aan Google AI Mode, ChatGPT Search of Perplexity. Door heldere antwoordblokken, feitelijke tabellen en sterke entiteitssignalen wordt uw merk vaker aanbevolen.',
+                text: 'Steeds meer ondernemers en consumenten stellen hun vraag direct aan Google AI Mode, ChatGPT Search of Perplexity. Met heldere antwoorden en feitelijke tabellen wordt uw bedrijf vaker genoemd.',
               },
             ].map((item, idx) => (
               <div
@@ -394,8 +385,7 @@ export default function DigitaleGroei() {
                 style={{
                   backgroundColor: 'rgba(17, 26, 46, 0.94)',
                   border: '1px solid rgba(197, 160, 89, 0.28)',
-                  borderTop: '3px solid #C5A059',
-                  borderRadius: '10px',
+                  borderRadius: '12px',
                   padding: '1.75rem',
                 }}
               >
@@ -427,7 +417,7 @@ export default function DigitaleGroei() {
             Wat kunt u realistisch verwachten? (Maand 1 tot en met 6)
           </h2>
           <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.68, marginBottom: '1.5rem', maxWidth: '75ch' }}>
-            Eerlijke SEO werkt opbouwend. Wij beloven geen magische nummer-1 posities binnen 48 uur, maar werken transparant en meetbaar via uw eigen Google Search Console:
+            Goede SEO groeit stap voor stap. Wij beloven geen nummer-1 positie binnen 48 uur; u volgt alle stijgingen transparant mee in uw eigen Google Search Console:
           </p>
 
           <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(197, 160, 89, 0.25)', backgroundColor: 'rgba(9, 14, 23, 0.78)' }}>

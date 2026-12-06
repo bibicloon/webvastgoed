@@ -33,9 +33,6 @@ export default function Privacybeleid() {
       <div className="container" style={{ maxWidth: '940px' }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Juridische Informatie · AVG / GDPR</span>
-          </div>
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Privacybeleid &amp; Cookieverklaring
           </h1>
@@ -49,10 +46,9 @@ export default function Privacybeleid() {
           style={{
             backgroundColor: 'rgba(22, 34, 59, 0.92)',
             backdropFilter: 'blur(12px)',
-            borderRadius: '10px',
+            borderRadius: '12px',
             padding: 'clamp(1.75rem, 4vw, 3rem)',
             border: '1px solid rgba(197, 160, 89, 0.35)',
-            borderTop: '3px solid #C5A059',
             boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
             display: 'flex',
             flexDirection: 'column',

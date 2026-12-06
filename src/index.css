@@ -1051,11 +1051,11 @@ details.faq-disclosure[open] .faq-chevron {
 .timeline-grid::before {
   content: '';
   position: absolute;
-  top: 2.1rem;
+  top: 0.55rem;
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgba(197, 160, 89, 0.65) 0%, rgba(197, 160, 89, 0.25) 65%, rgba(197, 160, 89, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.55) 0%, rgba(197, 160, 89, 0.22) 65%, rgba(197, 160, 89, 0.08) 100%);
   pointer-events: none;
 }
 

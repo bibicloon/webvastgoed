@@ -187,10 +187,9 @@ export default function Investeringsplannen() {
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(12px)',
               color: '#F5EFE4',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
-              borderTop: '3px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -225,7 +224,7 @@ export default function Investeringsplannen() {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
                 {[
                   'Volledig maatwerk ontwerp (tot 8 pagina’s)',
-                  'Razendsnelle React & Next.js webarchitectuur',
+                  'Snelle React & Next.js webarchitectuur',
                   'Geoptimaliseerd voor mobiel, tablet & desktop',
                   'Uitgebreide technische Google SEO & Schema.org opzet',
                   'Conversiegerichte offerte- & WhatsApp modules',
@@ -334,10 +333,9 @@ export default function Investeringsplannen() {
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(12px)',
               color: '#F5EFE4',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
-              borderTop: '3px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -406,21 +404,17 @@ export default function Investeringsplannen() {
             backgroundColor: 'rgba(22, 34, 59, 0.94)',
             backdropFilter: 'blur(12px)',
             border: '1px solid rgba(197, 160, 89, 0.35)',
-            borderTop: '3px solid #C5A059',
-            borderRadius: '10px',
+            borderRadius: '12px',
             padding: 'clamp(1.85rem, 4vw, 3rem)',
             boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
           }}
         >
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.5rem auto' }}>
-            <div className="badge-tag" style={{ marginBottom: '0.85rem' }}>
-              <span>Optioneel &amp; Flexibel Losgekoppeld</span>
-            </div>
             <h2 style={{ fontSize: 'clamp(1.6rem, 2.3vw, 2.25rem)', color: '#F5EFE4', marginBottom: '0.75rem' }}>
-              Onderhoud, Hosting &amp; Doorlopende Support
+              Onderhoud, hosting &amp; doorlopende support
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '0.98rem', lineHeight: 1.7 }}>
-              Wij koppelen het onderhoud bewust los van de bouwkosten van uw website. Zo betaalt u voor de bouw slechts eenmalig en kiest u daarna zelf of u de hosting, beveiliging en wijzigingen zorgeloos door ons laat verzorgen.
+              Wij koppelen het onderhoud los van de bouwkosten van uw website. U betaalt voor de bouw eenmalig en kiest daarna zelf of u hosting, beveiliging en aanpassingen door ons laat regelen.
             </p>
           </div>
 
@@ -447,7 +441,7 @@ export default function Investeringsplannen() {
               <div>
                 <div style={{ minHeight: '28px', display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059' }}>
-                    Technisch Ontzorgd
+                    Technisch Beheer
                   </span>
                 </div>
                 <h3 style={{ fontSize: '1.42rem', color: '#F5EFE4', marginBottom: '0.6rem', whiteSpace: 'nowrap' }}>
@@ -460,12 +454,12 @@ export default function Investeringsplannen() {
                   <span style={{ fontSize: '0.9rem', color: '#94A3B8', whiteSpace: 'nowrap' }}>p/m (excl. btw)</span>
                 </div>
                 <p style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  Voor ondernemers die willen dat hun website of webshop altijd razendsnel, veilig en up-to-date in de lucht blijft zonder er zelf naar om te kijken.
+                  Voor ondernemers die willen dat hun website of webshop altijd snel, veilig en up-to-date in de lucht blijft zonder er zelf naar om te kijken.
                 </p>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.9rem', color: '#E2E8F0', marginBottom: '1.5rem' }}>
                   <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
                     <Check size={16} color="#C5A059" style={{ flexShrink: 0, marginTop: '3px' }} />
-                    <span>Razendsnelle Europese cloud hosting &amp; SSL-certificaat</span>
+                    <span>Snelle Europese cloud hosting &amp; SSL-certificaat</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
                     <Check size={16} color="#C5A059" style={{ flexShrink: 0, marginTop: '3px' }} />
@@ -503,7 +497,7 @@ export default function Investeringsplannen() {
               <div>
                 <div style={{ minHeight: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059' }}>
-                    Volledig Ontzorgd
+                    Beheer &amp; Aanpassingen
                   </span>
                   <span
                     style={{
@@ -611,8 +605,7 @@ export default function Investeringsplannen() {
             backgroundColor: 'rgba(22, 34, 59, 0.94)',
             backdropFilter: 'blur(12px)',
             border: '1px solid rgba(197, 160, 89, 0.35)',
-            borderTop: '3px solid #C5A059',
-            borderRadius: '10px',
+            borderRadius: '12px',
             padding: 'clamp(1.85rem, 4vw, 3rem)',
             boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
           }}

@@ -159,15 +159,11 @@ export default function Contact() {
       <div className="container">
         {/* Centered Page Header */}
         <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.5rem auto' }}>
-          <div className="badge-tag" style={{ marginBottom: '1rem' }}>
-            <span>Vrijblijvend Sparren</span>
-          </div>
-
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
             Bespreek uw nieuwe website
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Laat kort weten wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend met u mee en reageren vrijwel altijd dezelfde dag nog.
+            Vertel kort wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend mee en reageren vrijwel altijd dezelfde dag.
           </p>
         </div>
 
@@ -184,11 +180,10 @@ export default function Contact() {
             style={{
               backgroundColor: 'rgba(22, 34, 59, 0.92)',
               backdropFilter: 'blur(12px)',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2.25rem',
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
               border: '1px solid rgba(197, 160, 89, 0.35)',
-              borderTop: '3px solid #C5A059',
             }}
           >
             {!submitted ? (
@@ -336,19 +331,19 @@ export default function Contact() {
                       Maatwerk Platform / Specifieke Modules (op aanvraag)
                     </option>
                     <option value="Onderhoud Basis (€ 49,- p/m)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
-                      Onderhoud Basis — Hosting, SSL &amp; Updates (€ 49,- p/m)
+                      Onderhoud Basis: Hosting, SSL &amp; Updates (€ 49,- p/m)
                     </option>
                     <option value="Onderhoud & Content (€ 89,- p/m)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
-                      Onderhoud &amp; Content — Volledig Ontzorgd (€ 89,- p/m)
+                      Onderhoud &amp; Content: Hosting + Wijzigingen (€ 89,- p/m)
                     </option>
                     <option value="SEO Start (€ 149,- p/m)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
-                      SEO Start — Basis Vindbaarheid (€ 149,- p/m)
+                      SEO Start: Basis Vindbaarheid (€ 149,- p/m)
                     </option>
                     <option value="SEO Grow (€ 299,- p/m)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
-                      SEO Grow — Structurele Groei (€ 299,- p/m)
+                      SEO Grow: Structurele Groei (€ 299,- p/m)
                     </option>
                     <option value="SEO Dominate (€ 549,- p/m)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
-                      SEO Dominate — Maximale Autoriteit (€ 549,- p/m)
+                      SEO Dominate: Maximale Autoriteit (€ 549,- p/m)
                     </option>
                     <option value="SEO & Vindbaarheid" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
                       SEO &amp; Hogere Vindbaarheid in Google (Algemeen)
@@ -480,10 +475,9 @@ export default function Contact() {
                 backgroundColor: 'rgba(22, 34, 59, 0.92)',
                 backdropFilter: 'blur(12px)',
                 color: '#F5EFE4',
-                borderRadius: '10px',
+                borderRadius: '12px',
                 padding: '2.25rem',
                 border: '1px solid rgba(197, 160, 89, 0.35)',
-                borderTop: '3px solid #C5A059',
                 boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
               }}
             >
@@ -562,20 +556,20 @@ export default function Contact() {
                 backgroundColor: 'rgba(22, 34, 59, 0.92)',
                 backdropFilter: 'blur(12px)',
                 color: '#F5EFE4',
-                borderRadius: '10px',
+                borderRadius: '12px',
                 padding: '2.25rem',
                 border: '1px solid rgba(197, 160, 89, 0.28)',
                 boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
               }}
             >
               <h3 style={{ fontSize: '1.45rem', color: '#C5A059', marginBottom: '1rem' }}>
-                In 3 stappen online
+                Zo verloopt het traject
               </h3>
-              <ol style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-                <li><strong style={{ color: '#F5EFE4' }}>Korte kennismaking:</strong> wij bespreken uw wensen en geven direct aan of dit binnen het € 300,- pakket (tot 3 pagina&apos;s) valt of wat een uitgebreidere opzet kost.</li>
-                <li><strong style={{ color: '#F5EFE4' }}>Ontwerp &amp; Bouw:</strong> wij bouwen uw maatwerk website in onze nieuwste React/Next.js omgeving en sturen u een live proefversie.</li>
-                <li><strong style={{ color: '#F5EFE4' }}>Oplevering:</strong> na uw goedkeuring zetten wij de website direct veilig en razendsnel live op uw domeinnaam.</li>
-              </ol>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65 }}>
+                <li><strong style={{ color: '#F5EFE4' }}>Kennismaking:</strong> wij bespreken uw wensen en geven direct aan of dit binnen het € 300,- pakket (tot 3 pagina&apos;s) valt of wat een grotere opzet kost.</li>
+                <li><strong style={{ color: '#F5EFE4' }}>Ontwerp en bouw:</strong> wij bouwen uw website in React en Next.js en sturen een besloten proeflink om alles op telefoon en laptop te bekijken.</li>
+                <li><strong style={{ color: '#F5EFE4' }}>Oplevering:</strong> na uw akkoord koppelen wij de website veilig op uw eigen domeinnaam en melden we uw pagina&apos;s aan bij Google.</li>
+              </ul>
             </div>
           </div>
         </div>

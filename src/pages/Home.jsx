@@ -38,7 +38,7 @@ export default function Home() {
     <div>
       <SEO
         title="Maatwerk Websites & Webshops (Vanaf € 300)"
-        description="Razendsnelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Tijdelijke starter actie € 300,- eenmalig, binnen 7 dagen live."
+        description="Snelle maatwerk websites en webshops in React & Next.js zonder WordPress of PHP. Starter website € 300,- eenmalig, binnen 5 tot 10 werkdagen live."
         keywords="maatwerk website laten maken, website zonder wordpress, react webdesign, zakelijke website laten bouwen, webvastgoed"
         schema={homeSchema}
       />
@@ -94,7 +94,7 @@ export default function Home() {
                   maxWidth: '58ch',
                 }}
               >
-                Geen trage WordPress templates of kwetsbare PHP plugins, maar een oersterke fundering in moderne React &amp; Next.js software. Haarscherp op laptop, telefoon en tablet — opgeleverd binnen 5 tot 10 werkdagen.
+                Wij bouwen zakelijke websites en webshops in moderne React en Next.js code, zonder WordPress templates of kwetsbare PHP plugins. Scherp op laptop, telefoon en tablet en binnen 5 tot 10 werkdagen live.
               </p>
 
               {/* Concise Key Facts */}
@@ -465,10 +465,10 @@ export default function Home() {
           <Reveal variant="up">
             <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
               <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
-                Van eerste idee tot livegang in drie heldere stappen
+                Hoe wij uw website bouwen en live zetten
               </h2>
               <p style={{ color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.68 }}>
-                Geen eindeloze vergaderingen of onduidelijke offertes. Binnen gemiddeld 5 tot 10 werkdagen staat uw nieuwe website veilig en razendsnel online.
+                Korte lijnen en vaste prijzen vooraf. Gemiddeld staat uw nieuwe website binnen 5 tot 10 werkdagen op uw eigen domeinnaam.
               </p>
             </div>
           </Reveal>
@@ -476,47 +476,40 @@ export default function Home() {
           <div className="timeline-grid" style={{ marginBottom: '3.25rem' }}>
             {[
               {
-                num: '01',
                 timing: 'Dezelfde dag reactie',
-                title: 'Kennismaking & Blauwdruk',
-                text: 'U laat kort weten wat uw bedrijf doet. Wij denken vrijblijvend mee en geven direct aan of uw project binnen de €\u00A0300,- Portfolio Actie valt of welk pakket het beste past.',
+                title: 'Kennismaking & Plan',
+                text: 'U laat kort weten wat uw bedrijf doet. Wij denken vrijblijvend mee en geven direct aan of uw project binnen de €\u00A0300,- Portfolio Actie valt of welk pakket beter past.',
               },
               {
-                num: '02',
                 timing: 'Binnen 5 tot 10 werkdagen',
-                title: 'Maatwerk Ontwerp & Bouw',
-                text: 'Wij bouwen uw website op een besloten live testlink naast uw eventuele huidige site. U bekijkt en test alles rustig op uw eigen smartphone en laptop.',
+                title: 'Ontwerp & Bouw',
+                text: 'Wij bouwen uw nieuwe website op een besloten testlink naast uw eventuele huidige site. U bekijkt en test alles rustig op uw eigen telefoon en laptop.',
               },
               {
-                num: '03',
-                timing: 'Zorgeloos online',
+                timing: 'Zonder downtime live',
                 title: 'Oplevering & Volledig Eigendom',
-                text: 'Pas na uw volledige goedkeuring koppelen wij uw domeinnaam zonder downtime, regelen we 301 doorverwijzingen en melden we de site aan bij Google.',
+                text: 'Pas na uw goedkeuring koppelen wij uw domeinnaam, richten we 301 doorverwijzingen in voor oude pagina’s en melden we de site aan bij Google.',
               },
             ].map((step, idx) => (
-              <Reveal key={step.num} variant="up" delay={idx * 85} style={{ position: 'relative' }}>
+              <Reveal key={step.title} variant="up" delay={idx * 85} style={{ position: 'relative' }}>
                 <div
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.85rem',
                     backgroundColor: '#090E17',
                     paddingRight: '1rem',
-                    marginBottom: '1.15rem',
+                    marginBottom: '0.9rem',
                   }}
                 >
                   <span
-                    className="font-serif tabular-nums"
                     style={{
-                      fontSize: '2.35rem',
-                      fontWeight: 700,
+                      fontSize: '0.82rem',
                       color: '#C5A059',
-                      lineHeight: 1,
+                      fontWeight: 700,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
                     }}
                   >
-                    {step.num}
-                  </span>
-                  <span style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 500 }}>
                     {step.timing}
                   </span>
                 </div>
