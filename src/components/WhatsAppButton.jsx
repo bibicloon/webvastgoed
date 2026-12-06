@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export const WHATSAPP_URL = 'https://wa.me/31630037257?text=Hallo%20Webvastgoed%2C%20ik%20heb%20een%20vraag%20over%20een%20maatwerk%20website.';
@@ -26,6 +26,16 @@ export function WhatsAppIcon({ size = 18, color = 'currentColor' }) {
 
 export default function WhatsAppButton() {
   const { pathname } = useLocation();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 120);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
 
   // Op de contactpagina staat al een prominente WhatsApp-kaart; voorkom dubbele knoppen en overlap
   if (pathname === '/contact') {
@@ -38,6 +48,8 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Stuur ons direct een bericht via WhatsApp"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       className="whatsapp-floating-btn"
       style={{
         position: 'fixed',
@@ -59,6 +71,10 @@ export default function WhatsAppButton() {
         fontSize: '0.86rem',
         letterSpacing: '0.02em',
         textDecoration: 'none',
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateY(0)' : 'translateY(14px)',
+        pointerEvents: visible ? 'auto' : 'none',
+        transition: 'opacity 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease',
       }}
     >
       <span
