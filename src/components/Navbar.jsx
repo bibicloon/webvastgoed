@@ -30,6 +30,7 @@ export default function Navbar() {
       }}
     >
       <div
+        className="wv-header-inner"
         style={{
           maxWidth: '1380px',
           width: '100%',
@@ -38,14 +39,17 @@ export default function Navbar() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          gap: '0.75rem',
         }}
       >
         {/* Brand Logo */}
-        <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}>
+        <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', minWidth: 0 }}>
           <div
+            className="wv-logo-mark"
             style={{
-              width: '40px',
-              height: '40px',
+              width: '38px',
+              height: '38px',
+              flexShrink: 0,
               borderRadius: '6px',
               backgroundColor: '#16223B',
               border: '1px solid rgba(197, 160, 89, 0.65)',
@@ -54,25 +58,28 @@ export default function Navbar() {
               justifyContent: 'center',
             }}
           >
-            <Building2 size={21} color="#C5A059" />
+            <Building2 size={20} color="#C5A059" />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <span
+              className="wv-logo-wordmark"
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: '1.35rem',
+                fontSize: 'clamp(1.06rem, 3.4vw, 1.35rem)',
                 fontWeight: 700,
-                letterSpacing: '0.03em',
+                letterSpacing: '0.025em',
                 color: '#F5EFE4',
                 lineHeight: 1,
+                whiteSpace: 'nowrap',
               }}
             >
               Webvastgoed<span style={{ color: '#C5A059' }}>.nl</span>
             </span>
             <span
+              className="wv-logo-tagline"
               style={{
-                fontSize: '0.7rem',
-                letterSpacing: '0.08em',
+                fontSize: '0.68rem',
+                letterSpacing: '0.07em',
                 color: '#CBD5E1',
                 fontWeight: 500,
                 marginTop: '3px',

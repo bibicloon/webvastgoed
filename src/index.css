@@ -109,10 +109,10 @@ html.lenis body {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   z-index: 220;
   pointer-events: none;
-  background: rgba(197, 160, 89, 0.12);
+  background: rgba(197, 160, 89, 0.14);
 }
 
 .scroll-progress-fill {
@@ -750,20 +750,22 @@ details.faq-disclosure[open] .faq-chevron {
   display: block;
 }
 
-/* Asymmetric Cascade Mobile Drawer */
+/* Asymmetric Cascade Mobile Drawer (Full-Viewport Opaque Surface) */
 .mobile-drawer {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background-color: rgba(9, 14, 23, 0.98);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
-  padding: 1.5rem 2rem;
+  min-height: calc(100dvh - 70px);
+  max-height: calc(100dvh - 70px);
+  background-color: #090E17;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 1.5rem 1.5rem 2.5rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78);
+  overflow-y: auto;
+  z-index: 99;
   opacity: 0;
   transform: translate3d(0, -10px, 0);
   pointer-events: none;
@@ -1096,6 +1098,9 @@ details.faq-disclosure[open] .faq-chevron {
 }
 
 @media (max-width: 768px) {
+  .wv-header-inner {
+    padding: 0 1.15rem !important;
+  }
   .whatsapp-floating-btn {
     width: 50px !important;
     height: 50px !important;
@@ -1108,6 +1113,21 @@ details.faq-disclosure[open] .faq-chevron {
   .whatsapp-floating-label,
   .whatsapp-status-dot {
     display: none !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .wv-logo-mark {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .wv-logo-tagline {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.04em !important;
+  }
+  .mobile-toggle {
+    padding: 0.42rem 0.75rem !important;
+    font-size: 0.78rem !important;
   }
 }
 
