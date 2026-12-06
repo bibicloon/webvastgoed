@@ -68,12 +68,10 @@ export default function Portfolio() {
 
   return (
     <div
-      className="blueprint-surface"
       style={{
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 4.75rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -98,16 +96,43 @@ export default function Portfolio() {
         }}
       />
 
-      <div className="container">
-        {/* Centered Page Header (Clean, no eyebrow pill) */}
-        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.25rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Recente projecten uit ons portfolio
-          </h1>
-          <p style={{ fontSize: '1.05rem', color: '#CBD5E1', lineHeight: 1.68 }}>
-            Elke website hieronder is vanaf nul op maat ontworpen en gebouwd voor de branche van de ondernemer. Klik op een project voor de volledige preview.
-          </p>
+      {/* Luxury Gallery Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_portfolio_luxury.jpg')`,
+            backgroundPosition: 'center 60%',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.62) 0%, rgba(9, 14, 23, 0.48) 52%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Recente projecten uit ons portfolio
+            </h1>
+            <p style={{ fontSize: '1.05rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Elke website hieronder is vanaf nul op maat ontworpen en gebouwd voor de branche van de ondernemer. Klik op een project voor de volledige preview.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         {/* 4 Real Projects Grid */}
         <div

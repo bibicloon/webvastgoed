@@ -432,9 +432,9 @@ for (const route of ROUTES) {
       `<meta name="twitter:image" content="${ogImage}" />`
     )
     .replace(
-      route.isHome || route.path === '/portfolio'
+      route.isHome
         ? /(?!)/
-        : /\s*<!-- Preload Homepage LCP Showcase Image -->\s*<link\s+rel="preload"[^>]*\/>/,
+        : /\s*<!-- Preload Homepage LCP Showcase & Hero Backdrop Images -->[\s\S]*?<link\s+rel="preload"[^>]*marktplaats_1_onpoint_koeriers\.jpg[^>]*\/>/,
       ''
     )
     .replace(

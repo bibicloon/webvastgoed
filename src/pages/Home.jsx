@@ -43,16 +43,32 @@ export default function Home() {
         schema={homeSchema}
       />
 
-      {/* 1. ARCHITECTURALE HERO (Pure Dark Luxury + Blueprint Canvas) */}
+      {/* 1. ARCHITECTURALE HERO (Nocturnal Pavilion + Brushed Bronze Parallax Backdrop) */}
       <section
-        className="blueprint-surface"
+        className="luxury-hero-band"
         style={{
           color: '#F5EFE4',
-          paddingTop: 'clamp(2.5rem, 5vw, 4.5rem)',
-          paddingBottom: 'clamp(3rem, 6vw, 5rem)',
+          paddingTop: 'clamp(3rem, 5.5vw, 5rem)',
+          paddingBottom: 'clamp(3rem, 5.5vw, 4.75rem)',
         }}
       >
-        <div className="container">
+        <div
+          className="luxury-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_home_luxury.jpg')`,
+            backgroundPosition: '68% center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(96deg, rgba(9, 14, 23, 0.90) 0%, rgba(9, 14, 23, 0.72) 48%, rgba(9, 14, 23, 0.44) 100%), linear-gradient(180deg, rgba(9, 14, 23, 0.35) 0%, rgba(9, 14, 23, 0.12) 55%, rgba(12, 19, 34, 0.98) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
           <div
             style={{
               display: 'grid',
@@ -238,16 +254,33 @@ export default function Home() {
       {/* 3. INTERACTIEVE ARCHITECTUUR- & SNELHEIDSVERGELIJKER ("Show, Don't Tell") */}
       <ArchitectureCompare />
 
-      {/* 4. FLAGSHIP PORTFOLIO SHOWCASE (Ademend, geen achtergrondfoto-ruis) */}
+      {/* 4. FLAGSHIP PORTFOLIO SHOWCASE (Gallery Stone Backdrop) */}
       <section
-        className="blueprint-surface-deep"
+        className="luxury-hero-band"
         style={{
           color: '#F5EFE4',
           padding: 'clamp(4rem, 7vw, 6.25rem) 0',
           borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
         }}
       >
-        <div className="container">
+        <div
+          className="luxury-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_portfolio_luxury.jpg')`,
+            backgroundPosition: 'center center',
+            opacity: 0.42,
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.92) 0%, rgba(12, 19, 34, 0.74) 48%, rgba(9, 14, 23, 0.95) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
           <Reveal variant="up">
             <div
               style={{
@@ -452,16 +485,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. OPEN ARCHITECTURALE TIJDLIJN: 01 · 02 · 03 (Echte sequentie zonder kaarten) */}
+      {/* 6. OPEN ARCHITECTURALE TIJDLIJN (Smoked-Oak & Brass Material Backdrop) */}
       <section
-        className="blueprint-surface"
+        className="luxury-hero-band"
         style={{
           color: '#F5EFE4',
           padding: 'clamp(4rem, 7vw, 6rem) 0',
           borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
         }}
       >
-        <div className="container">
+        <div
+          className="luxury-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_tarieven_luxury.jpg')`,
+            backgroundPosition: 'right center',
+            opacity: 0.3,
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(9, 14, 23, 0.94) 0%, rgba(9, 14, 23, 0.78) 60%, rgba(9, 14, 23, 0.62) 100%), linear-gradient(180deg, rgba(9, 14, 23, 0.85) 0%, rgba(9, 14, 23, 0.2) 50%, rgba(12, 19, 34, 0.95) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
           <Reveal variant="up">
             <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
               <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>

@@ -452,6 +452,45 @@ details.faq-disclosure[open] .faq-chevron {
   border-color: var(--color-gold);
 }
 
+/* Bespoke Nocturnal Architectural Hero Backdrop + GPU Scroll Parallax */
+.luxury-hero-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #090E17;
+}
+
+.luxury-hero-bg {
+  position: absolute;
+  inset: -8% 0 -8% 0;
+  background-size: cover;
+  background-position: center;
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * 110px), 0) scale(1.06);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.luxury-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luxury-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .luxury-hero-bg {
+    inset: 0;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 /* Architectural Blueprint Canvas (Webvastgoed Signature Surface) */
 .blueprint-surface {
   background-color: #090E17;
@@ -966,6 +1005,7 @@ details.faq-disclosure[open] .faq-chevron {
   }
   .wv-reveal--curtain img,
   .portfolio-card img,
+  .luxury-hero-bg,
   .blueprint-crosshair,
   .kinetic-text-primary,
   .kinetic-text-clone,

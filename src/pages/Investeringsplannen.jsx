@@ -80,12 +80,10 @@ export default function Investeringsplannen() {
 
   return (
     <div
-      className="blueprint-surface"
       style={{
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 4.75rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -95,16 +93,43 @@ export default function Investeringsplannen() {
         schema={plansSchema}
       />
 
-      <div className="container">
-        {/* Centered Header (Clean, no eyebrow pill) */}
-        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Website of webshop laten maken: tarieven &amp; pakketten
-          </h1>
-          <p style={{ fontSize: '1.08rem', color: '#CBD5E1', lineHeight: 1.68 }}>
-            Heldere eenmalige bouwtarieven zonder verplichte onderhoudscontracten. Gebruik onze keuzehulp voor een directe indicatie of vergelijk alle pakketten hieronder.
-          </p>
+      {/* Luxury Smoked-Oak & Marble Material Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_tarieven_luxury.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.64) 0%, rgba(9, 14, 23, 0.54) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Website of webshop laten maken: tarieven &amp; pakketten
+            </h1>
+            <p style={{ fontSize: '1.08rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Heldere eenmalige bouwtarieven zonder verplichte onderhoudscontracten. Gebruik onze keuzehulp voor een directe indicatie of vergelijk alle pakketten hieronder.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         {/* Interactieve 2-stappen Prijs- & Pakket-Keuzehulp */}
         <PackageConfigurator />
