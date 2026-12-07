@@ -55,4 +55,6 @@ Webvastgoed.nl ontwerpt en bouwt digitaal vastgoed: razendsnelle, veilige maatwe
 - **Telefoon / WhatsApp**: +31 6 30037257 (06 30037257)
 - **KvK-nummer**: 42077914
 - **BTW-nummer**: NL005478178B19
+- **LinkedIn**: https://www.linkedin.com/in/webvastgoed/
+- **Instagram**: https://www.instagram.com/webvastgoed/
 - **Uitgebreide versie voor AI-systemen**: [https://www.webvastgoed.nl/llms-full.txt](https://www.webvastgoed.nl/llms-full.txt)

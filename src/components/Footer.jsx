@@ -124,6 +124,30 @@ export default function Footer() {
                 </div>
                 <span>Nederland &amp; België</span>
               </div>
+              <div>
+                <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.2rem' }}>
+                  Socials
+                </div>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                  <a
+                    href="https://www.linkedin.com/in/webvastgoed/"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    style={{ color: '#F5EFE4', fontWeight: 600, textDecoration: 'none' }}
+                  >
+                    LinkedIn
+                  </a>
+                  <span style={{ color: 'rgba(197, 160, 89, 0.45)' }} aria-hidden="true">·</span>
+                  <a
+                    href="https://www.instagram.com/webvastgoed/"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    style={{ color: '#F5EFE4', fontWeight: 600, textDecoration: 'none' }}
+                  >
+                    Instagram
+                  </a>
+                </div>
+              </div>
               <div style={{ paddingTop: '0.35rem', borderTop: '1px solid rgba(148, 163, 184, 0.14)', fontSize: '0.82rem', color: '#94A3B8', lineHeight: 1.6 }}>
                 <div><strong style={{ color: '#CBD5E1' }}>KvK:</strong> 42077914</div>
                 <div><strong style={{ color: '#CBD5E1' }}>BTW:</strong> NL005478178B19</div>
