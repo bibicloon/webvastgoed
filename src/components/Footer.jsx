@@ -83,6 +83,8 @@ export default function Footer() {
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1' }}>
               <li><Link to="/kennisbank/bestaande-website-laten-vernieuwen" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Bestaande Website Vernieuwen</Link></li>
               <li><Link to="/kennisbank/wordpress-website-vervangen-door-maatwerk" style={{ color: '#CBD5E1', textDecoration: 'none' }}>WordPress Website Vernieuwen</Link></li>
+              <li><Link to="/kennisbank/website-voor-transport-en-koeriers" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Koerier &amp; Transport</Link></li>
+              <li><Link to="/kennisbank/website-voor-bouw-en-afbouw" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Bouwbedrijf &amp; Aannemer</Link></li>
               <li><Link to="/kennisbank/website-voor-hovenier-en-groenvoorziening" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Laten Maken Hovenier</Link></li>
               <li><Link to="/kennisbank/website-voor-installatiebedrijf-en-techniek" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Elektricien &amp; Installateur</Link></li>
               <li><Link to="/kennisbank/website-laten-maken-300-euro" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Starter Website Actie (€ 300,-)</Link></li>
