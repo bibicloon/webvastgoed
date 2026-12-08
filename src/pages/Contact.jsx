@@ -7,6 +7,7 @@ import { WHATSAPP_URL, WHATSAPP_DISPLAY } from '../components/WhatsAppButton';
 const PACKAGE_MAP = {
   actie: 'Starter Website € 300,- (tot 3 pagina’s)',
   starter: 'Starter Website € 300,- (tot 3 pagina’s)',
+  vernieuwen: 'Bestaande Website Vernieuwen (vanaf € 300,-)',
   bedrijfswebsite: 'Uitgebreide Bedrijfswebsite (vanaf € 950,-)',
   webshop: 'Maatwerk Webshop (vanaf € 1.950,-)',
   maatwerk: 'Maatwerk Platform / Specifieke Modules',
@@ -27,6 +28,13 @@ export default function Contact() {
 
   const initialPackageKey = (searchParams.get('pakket') || '').toLowerCase();
   const initialPackage = PACKAGE_MAP[initialPackageKey] || 'Starter Website € 300,- (tot 3 pagina’s)';
+  const initialSite = (searchParams.get('site') || '').trim();
+  const initialScore = (searchParams.get('score') || '').trim();
+  const initialMessage = initialSite
+    ? `Hoi Stefan, ik heb net ${initialSite} getest via de live snelheidscheck op webvastgoed.nl${
+        initialScore ? ` (mobiele score: ${initialScore}/100)` : ''
+      }. Ik ontvang graag een gratis 60-seconden advies over de verbeterpunten.`
+    : '';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -34,15 +42,25 @@ export default function Contact() {
     phone: '',
     company: '',
     packageType: initialPackage,
-    message: '',
+    message: initialMessage,
     honeypot: '',
   });
 
   useEffect(() => {
     const paramKey = (searchParams.get('pakket') || '').toLowerCase();
-    if (PACKAGE_MAP[paramKey]) {
-      setFormData((prev) => ({ ...prev, packageType: PACKAGE_MAP[paramKey] }));
-    }
+    const siteParam = (searchParams.get('site') || '').trim();
+    const scoreParam = (searchParams.get('score') || '').trim();
+    setFormData((prev) => ({
+      ...prev,
+      ...(PACKAGE_MAP[paramKey] ? { packageType: PACKAGE_MAP[paramKey] } : {}),
+      ...(siteParam && !prev.message
+        ? {
+            message: `Hoi Stefan, ik heb net ${siteParam} getest via de live snelheidscheck op webvastgoed.nl${
+              scoreParam ? ` (mobiele score: ${scoreParam}/100)` : ''
+            }. Ik ontvang graag een gratis 60-seconden advies over de verbeterpunten.`,
+          }
+        : {}),
+    }));
   }, [searchParams]);
 
   const sanitizeInput = (val) =>
@@ -320,6 +338,9 @@ export default function Contact() {
                   >
                     <option value="Starter Website € 300,- (tot 3 pagina’s)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
                       Starter Website € 300,- (tot 3 pagina’s)
+                    </option>
+                    <option value="Bestaande Website Vernieuwen (vanaf € 300,-)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
+                      Bestaande Website Vernieuwen / Sneller Maken (vanaf € 300,-)
                     </option>
                     <option value="Uitgebreide Bedrijfswebsite (vanaf € 950,-)" style={{ backgroundColor: '#090E17', color: '#F5EFE4' }}>
                       Uitgebreide Bedrijfswebsite (vanaf € 950,- eenmalig)
