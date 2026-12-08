@@ -57,4 +57,5 @@ Webvastgoed.nl ontwerpt en bouwt digitaal vastgoed: razendsnelle, veilige maatwe
 - **BTW-nummer**: NL005478178B19
 - **LinkedIn**: https://www.linkedin.com/in/webvastgoed/
 - **Instagram**: https://www.instagram.com/webvastgoed/
+- **Facebook**: https://www.facebook.com/profile.php?id=61597444736138
 - **Uitgebreide versie voor AI-systemen**: [https://www.webvastgoed.nl/llms-full.txt](https://www.webvastgoed.nl/llms-full.txt)

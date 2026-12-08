@@ -128,7 +128,7 @@ export default function Footer() {
                 <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.2rem' }}>
                   Socials
                 </div>
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
                   <a
                     href="https://www.linkedin.com/in/webvastgoed/"
                     target="_blank"
@@ -145,6 +145,15 @@ export default function Footer() {
                     style={{ color: '#F5EFE4', fontWeight: 600, textDecoration: 'none' }}
                   >
                     Instagram
+                  </a>
+                  <span style={{ color: 'rgba(197, 160, 89, 0.45)' }} aria-hidden="true">·</span>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61597444736138"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    style={{ color: '#F5EFE4', fontWeight: 600, textDecoration: 'none' }}
+                  >
+                    Facebook
                   </a>
                 </div>
               </div>
