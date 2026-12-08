@@ -640,9 +640,12 @@ export default function Home() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
                   {[
                     { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
-                    { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website of Webshop Vernieuwen' },
-                    { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Laten Maken Hovenier' },
-                    { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatiebedrijf' },
+                    { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website Vernieuwen' },
+                    { to: '/kennisbank/maatwerk-webshop-laten-maken', label: 'Maatwerk Webshop met iDEAL' },
+                    { to: '/kennisbank/website-voor-transport-en-koeriers', label: 'Website Koerier & Transport' },
+                    { to: '/kennisbank/website-voor-zakelijke-dienstverlening-en-advies', label: 'Website Zakelijke Dienstverlening' },
+                    { to: '/kennisbank/website-voor-hovenier-en-groenvoorziening', label: 'Website Hovenier' },
+                    { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Website Elektricien & Installatie' },
                     { to: '/kennisbank/website-voor-kapsalon-en-barbershop', label: 'Website Kapsalon & Barbershop' },
                     { to: '/kennisbank/website-laten-maken-zzp', label: 'Website Laten Maken ZZP' },
                   ].map((link, idx) => (
