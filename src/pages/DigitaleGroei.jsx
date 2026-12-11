@@ -2,6 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 
 export default function DigitaleGroei() {
   const seoPlansSchema = {
@@ -44,13 +50,10 @@ export default function DigitaleGroei() {
 
   return (
     <div
-      className="bg-luxury-cover"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.82) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_digitale_groei.jpg?v=2')`,
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -60,31 +63,61 @@ export default function DigitaleGroei() {
         schema={seoPlansSchema}
       />
 
-      <div className="container">
-        {/* Centered Page Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            SEO &amp; hoger in Google komen
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Een snelle website is de basis. Met gerichte zoekmachineoptimalisatie zorgen wij dat ondernemers en particulieren die in Google naar uw diensten zoeken direct op uw site uitkomen.
-          </p>
+      {/* Nocturnal Architectural Courtyard Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          data-parallax="0.18"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_modern_lounge.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.56) 0%, rgba(9, 14, 23, 0.54) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              SEO &amp; hoger in Google komen
+            </h1>
+            <p style={{ fontSize: '1.1rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Een snelle website is de basis. Met gerichte zoekmachineoptimalisatie zorgen wij dat ondernemers en particulieren die in Google naar uw diensten zoeken direct op uw site uitkomen.
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* 3 SEO Pricing Cards (Donkere Luxe Stijl, Geen Wit) */}
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
+
+        {/* 3 SEO Pricing Cards */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-            gap: '2rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+            gap: '1.75rem',
             alignItems: 'stretch',
           }}
         >
           {/* CARD 1: SEO START */}
+          <Reveal variant="scale" delay={0} style={{ display: 'flex' }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               color: '#F5EFE4',
               borderRadius: '12px',
               padding: '2.5rem 2rem',
@@ -92,6 +125,7 @@ export default function DigitaleGroei() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
@@ -144,26 +178,30 @@ export default function DigitaleGroei() {
 
             <Link
               to="/contact?pakket=seo-start"
-              className="btn-secondary"
+              className="btn-secondary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Start met SEO Start</span>
-              <ArrowRight size={16} color="#C5A059" />
+              <KineticText>Start met SEO Start</KineticText>
+              <DiagonalArrow size={16} color="#C5A059" />
             </Link>
           </div>
+          </Reveal>
 
           {/* CARD 2: SEO GROW */}
+          <Reveal variant="scale" delay={90} style={{ display: 'flex' }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(17, 26, 46, 0.96)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.98)',
               color: '#F5EFE4',
-              borderRadius: '10px',
+              borderRadius: '12px',
               padding: '2.5rem 2rem',
               border: '2px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.55)',
             }}
           >
@@ -234,19 +272,22 @@ export default function DigitaleGroei() {
 
             <Link
               to="/contact?pakket=seo-grow"
-              className="btn-primary"
+              className="btn-primary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Kies SEO Grow</span>
-              <ArrowRight size={16} />
+              <KineticText>Kies SEO Grow</KineticText>
+              <DiagonalArrow size={16} color="#090E17" />
             </Link>
           </div>
+          </Reveal>
 
           {/* CARD 3: SEO DOMINATE */}
+          <Reveal variant="scale" delay={180} style={{ display: 'flex' }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               color: '#F5EFE4',
               borderRadius: '12px',
               padding: '2.5rem 2rem',
@@ -254,6 +295,7 @@ export default function DigitaleGroei() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
@@ -310,13 +352,14 @@ export default function DigitaleGroei() {
 
             <Link
               to="/contact?pakket=seo-dominate"
-              className="btn-secondary"
+              className="btn-secondary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Kies SEO Dominate</span>
-              <ArrowRight size={16} color="#C5A059" />
+              <KineticText>Kies SEO Dominate</KineticText>
+              <DiagonalArrow size={16} color="#C5A059" />
             </Link>
           </div>
+          </Reveal>
         </div>
 
         {/* 4 Onderdelen van Structurele SEO & AI-Vindbaarheid */}
@@ -359,16 +402,19 @@ export default function DigitaleGroei() {
                 text: 'Steeds meer ondernemers en consumenten stellen hun vraag direct aan Google AI Mode, ChatGPT Search of Perplexity. Met heldere antwoorden en feitelijke tabellen wordt uw bedrijf vaker genoemd.',
               },
             ].map((item, idx) => (
+              <Reveal key={idx} variant="scale" delay={idx * 75} style={{ display: 'flex' }}>
               <div
-                key={idx}
+                className="spotlight-card interactive-card"
+                onMouseMove={handleSpotlightMove}
                 style={{
                   backgroundColor: 'rgba(17, 26, 46, 0.94)',
                   border: '1px solid rgba(197, 160, 89, 0.28)',
                   borderRadius: '12px',
                   padding: '1.75rem',
+                  width: '100%',
                 }}
               >
-                <div style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#C5A059', marginBottom: '0.55rem' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#C5A059', marginBottom: '0.55rem' }}>
                   {item.label}
                 </div>
                 <h3 style={{ fontSize: '1.25rem', color: '#F5EFE4', marginBottom: '0.6rem' }}>
@@ -378,6 +424,7 @@ export default function DigitaleGroei() {
                   {item.text}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
         </section>

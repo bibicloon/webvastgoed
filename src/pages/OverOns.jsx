@@ -2,17 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
+import {
+  Reveal,
+  KineticText,
+  DiagonalArrow,
+  handleSpotlightMove,
+} from '../components/MotionPrimitives';
 
 export default function OverOns() {
   return (
     <div
-      className="bg-luxury-cover"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.82) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_over_ons.jpg?v=2')`,
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -39,16 +42,44 @@ export default function OverOns() {
         }}
       />
 
-      <div className="container">
-        {/* Centered Page Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.75rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Over Webvastgoed.nl
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Rechtstreeks schakelen met de bouwer, vaste prijzen vooraf en een website waar uw bedrijf jarenlang op kan groeien.
-          </p>
+      {/* Minimalist Architectural Basalt Studio Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          data-parallax="0.18"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_studio_atelier.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.56) 0%, rgba(9, 14, 23, 0.54) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Over Webvastgoed.nl
+            </h1>
+            <p style={{ fontSize: '1.1rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Rechtstreeks schakelen met de bouwer, vaste prijzen vooraf en een website waar uw bedrijf jarenlang op kan groeien.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         {/* Main Grid: Vision Statement & Real Showcase */}
         <div
@@ -61,10 +92,12 @@ export default function OverOns() {
           }}
         >
           {/* Left: Vision */}
+          <Reveal variant="up">
           <div
+            className="spotlight-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(10px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               border: '1px solid rgba(197, 160, 89, 0.35)',
               borderRadius: '12px',
               padding: '2.5rem',
@@ -132,14 +165,16 @@ export default function OverOns() {
                 </div>
               </div>
 
-              <Link to="/portfolio" style={{ color: '#C5A059', fontSize: '0.9rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
-                <span>Bekijk ons werk</span>
-                <ArrowRight size={15} />
+              <Link to="/portfolio" className="arch-link kinetic-trigger" style={{ color: '#C5A059', fontSize: '0.9rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
+                <KineticText>Bekijk ons werk</KineticText>
+                <DiagonalArrow size={15} color="#C5A059" />
               </Link>
             </div>
           </div>
+          </Reveal>
 
           {/* Right: Concrete Guarantees & Real Project Preview */}
+          <Reveal variant="curtain" delay={90}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div
               style={{
@@ -192,9 +227,10 @@ export default function OverOns() {
               ))}
             </div>
           </div>
+          </Reveal>
         </div>
 
-        {/* 3 Core Technical Pillars (Geen AI-icoontjes) */}
+        {/* 3 Core Technical Pillars */}
         <div>
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <h2 style={{ color: '#F5EFE4', marginBottom: '0.5rem' }}>
@@ -229,19 +265,21 @@ export default function OverOns() {
                 text: 'Korte lijnen, heldere afspraken vooraf en snelle oplevering. U hoeft zich niet bezig te houden met ingewikkelde technische instellingen.',
               },
             ].map((item, idx) => (
+              <Reveal key={idx} variant="scale" delay={idx * 85} style={{ display: 'flex' }}>
               <div
-                key={idx}
+                className="spotlight-card interactive-card"
+                onMouseMove={handleSpotlightMove}
                 style={{
-                  backgroundColor: 'rgba(22, 34, 59, 0.92)',
-                  backdropFilter: 'blur(10px)',
+                  backgroundColor: 'rgba(17, 26, 46, 0.94)',
                   border: '1px solid rgba(197, 160, 89, 0.3)',
                   borderRadius: '12px',
                   padding: '2.25rem 2rem',
+                  width: '100%',
                   boxShadow: '0 14px 32px rgba(0, 0, 0, 0.35)',
                 }}
               >
                 <div style={{ marginBottom: '0.85rem', paddingBottom: '0.7rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
-                  <span style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#C5A059' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#C5A059' }}>
                     {item.label}
                   </span>
                 </div>
@@ -252,6 +290,7 @@ export default function OverOns() {
                   {item.text}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

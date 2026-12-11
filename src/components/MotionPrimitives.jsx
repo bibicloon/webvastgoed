@@ -3,12 +3,13 @@ import { ArrowUpRight } from 'lucide-react';
 
 /**
  * Architectural Scroll-Triggered Reveal (100% SSR & SEO safe).
- * Elements already in or above the viewport on mount stay visible immediately (0 LCP penalty).
+ * Elements already in or near the viewport on mount stay visible immediately (0 LCP penalty).
  * Only elements below the fold animate cleanly on scroll with GPU-composited properties.
  *
  * Variants:
- * - "up": editorial elevation glide (translate3d + opacity)
- * - "curtain": Lusion-inspired GPU clip-path media unveil + inner image scale deceleration
+ * - "up": smooth elevation glide (translate3d + opacity)
+ * - "scale": subtle architectural scale + elevation glide for feature/pricing cards
+ * - "curtain": GPU clip-path media unveil + inner image zoom deceleration
  * - "line": brushed-gold architectural hairline draw (scaleX 0 -> 1)
  */
 export function Reveal({
@@ -35,7 +36,7 @@ export function Reveal({
 
     const rect = el.getBoundingClientRect();
     // If already above or near initial fold, never hide it (protects LCP & prevents flash)
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight * 0.94) {
       setState('visible');
       return undefined;
     }
@@ -52,8 +53,8 @@ export function Reveal({
         }
       },
       {
-        rootMargin: '0px 0px -6% 0px',
-        threshold: 0.06,
+        rootMargin: '0px 0px -3% 0px',
+        threshold: 0.04,
       }
     );
 
@@ -62,7 +63,7 @@ export function Reveal({
   }, []);
 
   const mergedStyle = delay
-    ? { ...style, '--reveal-delay': `${Math.min(delay, 260)}ms` }
+    ? { ...style, '--reveal-delay': `${Math.min(delay, 280)}ms` }
     : style;
 
   return (
@@ -79,7 +80,7 @@ export function Reveal({
 }
 
 /**
- * Lusion-inspired Dual-Layer Vertical Slot-Roll Text.
+ * Dual-Layer Vertical Slot-Roll Text on hover/focus.
  * Keeps real semantic text in the DOM and marks the visual clone aria-hidden="true".
  */
 export function KineticText({ children, className = '' }) {
@@ -94,7 +95,7 @@ export function KineticText({ children, className = '' }) {
 }
 
 /**
- * Lusion-inspired Diagonal Dual-Arrow Swap.
+ * Diagonal Dual-Arrow Swap.
  * Primary arrow exits diagonally top-right while secondary arrow flies in from bottom-left.
  */
 export function DiagonalArrow({ size = 16, color = 'currentColor' }) {
@@ -112,7 +113,7 @@ export function DiagonalArrow({ size = 16, color = 'currentColor' }) {
 
 /**
  * Interactive Pointer Spotlight helper for architectural cards.
- * Keeps card frame anchored (zero hover jitter) while casting a subtle brushed-brass sheen.
+ * Casts a warm brushed-bronze light sheen following the pointer.
  */
 export function handleSpotlightMove(e) {
   const el = e.currentTarget;

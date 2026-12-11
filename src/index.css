@@ -85,7 +85,7 @@ a {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   font-size: 16px;
   background-color: var(--color-dark);
   color: var(--color-light);
@@ -211,17 +211,11 @@ button {
   }
 }
 
-/* Background Attachment Helper: Fixed on Desktop, Smooth Scroll on Tablet/Mobile */
+/* Clean Background Cover Helper (GPU scroll — zero background-attachment: fixed jank!) */
 .bg-luxury-cover {
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
-}
-
-@media (max-width: 1024px) {
-  .bg-luxury-cover {
-    background-attachment: scroll !important;
-  }
+  background-attachment: scroll;
 }
 
 /* Symmetrical Section Eyebrow Tag */
@@ -462,10 +456,10 @@ details.faq-disclosure[open] .faq-chevron {
 
 .luxury-hero-bg {
   position: absolute;
-  inset: -8% 0 -8% 0;
+  inset: -10% 0 -10% 0;
   background-size: cover;
   background-position: center;
-  transform: translate3d(0, calc(var(--scroll-progress, 0) * 110px), 0) scale(1.06);
+  transform: translate3d(0, 0, 0) scale(1.06);
   will-change: transform;
   pointer-events: none;
   z-index: 0;
@@ -570,14 +564,14 @@ details.faq-disclosure[open] .faq-chevron {
 
 /* Scroll-Triggered Architectural Reveals (SSR-Safe Default = Visible) */
 .wv-reveal {
-  transition: transform 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    opacity 0.66s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    clip-path 0.88s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .wv-reveal--up[data-reveal='pending'] {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 26px, 0);
 }
 
 .wv-reveal--up[data-reveal='visible'] {
@@ -585,13 +579,23 @@ details.faq-disclosure[open] .faq-chevron {
   transform: translate3d(0, 0, 0);
 }
 
+.wv-reveal--scale[data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.965);
+}
+
+.wv-reveal--scale[data-reveal='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 .wv-reveal--curtain[data-reveal='pending'] {
-  opacity: 0.2;
-  clip-path: inset(12% 0% 0% 0% round 12px);
+  opacity: 0.15;
+  clip-path: inset(10% 0% 0% 0% round 12px);
 }
 
 .wv-reveal--curtain[data-reveal='pending'] img {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .wv-reveal--curtain[data-reveal='visible'] {
@@ -600,7 +604,7 @@ details.faq-disclosure[open] .faq-chevron {
 }
 
 .wv-reveal--curtain[data-reveal='visible'] img {
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .wv-reveal--line {
@@ -707,6 +711,65 @@ details.faq-disclosure[open] .faq-chevron {
 
 .spotlight-card:hover::before {
   opacity: 1;
+}
+
+/* Tactile Interactive Card Elevation & Brushed-Gold Glow */
+.interactive-card {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s ease;
+}
+
+.interactive-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(197, 160, 89, 0.68) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(197, 160, 89, 0.16);
+}
+
+/* Ambient Nocturnal Architectural Glow Surface (Clean depth without noisy stock textures) */
+.ambient-glow-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 52% at 82% 18%, rgba(197, 160, 89, 0.09) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 48% at 14% 84%, rgba(30, 58, 110, 0.22) 0%, transparent 66%),
+    linear-gradient(180deg, #090E17 0%, #0D1526 52%, #090E17 100%);
+}
+
+/* Timeline Step Card Interaction */
+.timeline-step-card {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.65rem;
+  border-radius: 12px;
+  background: rgba(13, 21, 38, 0.72);
+  border: 1px solid rgba(197, 160, 89, 0.18);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background-color 0.32s ease,
+    box-shadow 0.38s ease;
+}
+
+.timeline-step-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(197, 160, 89, 0.62);
+  background: rgba(17, 26, 46, 0.92);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.timeline-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #C5A059;
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.16);
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.timeline-step-card:hover .timeline-step-dot {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.28);
 }
 
 /* Portfolio Card Hover & Image Scale (Outer Box Anchored — Children Animate) */
@@ -994,30 +1057,14 @@ details.faq-disclosure[open] .faq-chevron {
 .timeline-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem;
+  gap: 1.75rem;
   position: relative;
-}
-
-.timeline-grid::before {
-  content: '';
-  position: absolute;
-  top: 0.55rem;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(197, 160, 89, 0.55) 0%, rgba(197, 160, 89, 0.22) 65%, rgba(197, 160, 89, 0.08) 100%);
-  pointer-events: none;
 }
 
 @media (max-width: 860px) {
   .timeline-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-left: 1.5rem;
-    border-left: 1px solid rgba(197, 160, 89, 0.32);
-  }
-  .timeline-grid::before {
-    display: none;
+    gap: 1.35rem;
   }
 }
 
@@ -1119,7 +1166,6 @@ details.faq-disclosure[open] .faq-chevron {
 
 .home-hero-pavilion {
   background-position: 74% center;
-  transform: translate3d(0, calc(var(--scroll-progress, 0) * 140px), 0);
   animation: heroPavilionBreath 18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 

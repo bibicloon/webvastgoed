@@ -14,9 +14,8 @@ export default function Privacybeleid() {
 
   return (
     <div
-      className="bg-luxury-cover"
+      className="ambient-glow-band"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.90) 0%, rgba(17, 26, 46, 0.88) 50%, rgba(9, 14, 23, 0.96) 100%), url('/assets/hero_architecture.jpg?v=2')`,
         color: '#F5EFE4',
         minHeight: '85vh',
         paddingTop: 'clamp(3rem, 6vw, 5rem)',

@@ -94,9 +94,8 @@ export default function Kennisbank() {
 
     return (
       <div
-        className="bg-luxury-cover"
+        className="ambient-glow-band"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.90) 0%, rgba(17, 26, 46, 0.86) 50%, rgba(9, 14, 23, 0.95) 100%), url('/assets/hero_kennisbank.jpg?v=1')`,
           color: '#F5EFE4',
           minHeight: '85vh',
           paddingTop: 'clamp(2.5rem, 5vw, 4.5rem)',
@@ -518,13 +517,10 @@ export default function Kennisbank() {
 
   return (
     <div
-      className="bg-luxury-cover"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.88) 0%, rgba(17, 26, 46, 0.82) 50%, rgba(9, 14, 23, 0.94) 100%), url('/assets/hero_kennisbank.jpg?v=1')`,
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -534,16 +530,44 @@ export default function Kennisbank() {
         schema={collectionSchema}
       />
 
-      <div className="container">
-        {/* Centered Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.25rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Advies over maatwerk websites, kosten &amp; online groei
-          </h1>
-          <p style={{ fontSize: '1.08rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Praktische gidsen en rekenvoorbeelden voor ondernemers die een snelle, veilige website of webshop willen laten bouwen die ook echt klanten oplevert.
-          </p>
+      {/* Architectural Library Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.5rem, 4.5vw, 3.75rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          data-parallax="0.18"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_kennisbank.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.64) 0%, rgba(9, 14, 23, 0.58) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Advies over maatwerk websites, kosten &amp; online groei
+            </h1>
+            <p style={{ fontSize: '1.08rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Praktische gidsen en rekenvoorbeelden voor ondernemers die een snelle, veilige website of webshop willen laten bouwen die ook echt klanten oplevert.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.25rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         {/* Category Filter Bar */}
         <div

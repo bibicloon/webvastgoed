@@ -76,7 +76,7 @@ export default function Investeringsplannen() {
         schema={plansSchema}
       />
 
-      {/* Luxury Smoked-Oak & Marble Material Hero Header */}
+      {/* Minimalist Architectural Basalt Studio Hero Header */}
       <section
         className="luxury-hero-band"
         style={{
@@ -86,9 +86,10 @@ export default function Investeringsplannen() {
       >
         <div
           className="luxury-hero-bg"
+          data-parallax="0.18"
           aria-hidden="true"
           style={{
-            backgroundImage: `url('/assets/hero_tarieven_luxury.jpg')`,
+            backgroundImage: `url('/assets/hero_studio_atelier.jpg')`,
             backgroundPosition: 'center center',
           }}
         />
@@ -97,7 +98,7 @@ export default function Investeringsplannen() {
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(180deg, rgba(9, 14, 23, 0.64) 0%, rgba(9, 14, 23, 0.54) 55%, rgba(9, 14, 23, 0.99) 100%)',
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.56) 0%, rgba(9, 14, 23, 0.52) 55%, rgba(9, 14, 23, 0.99) 100%)',
           }}
         />
         <div className="container luxury-hero-content">
@@ -180,45 +181,49 @@ export default function Investeringsplannen() {
         </div>
         </Reveal>
 
-        {/* 3 Standard Packages Grid (Donkere Luxe Stijl, Geen Wit) */}
+        {/* 3 Standard Packages Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-            gap: '2rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+            gap: '1.75rem',
             alignItems: 'stretch',
           }}
         >
           {/* CARD 1: BEDRIJFSWEBSITE */}
+          <Reveal variant="scale" delay={0} style={{ display: 'flex', minWidth: 0 }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               color: '#F5EFE4',
               borderRadius: '12px',
-              padding: '2.5rem 2rem',
+              padding: '2.25rem 1.85rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
+              minWidth: 0,
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
             <div>
-              <div style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
+              <div style={{ minHeight: '34px', display: 'flex', alignItems: 'center', marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C5A059' }}>
                   Zakelijk &amp; Compleet
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
+              <h2 style={{ fontSize: 'clamp(1.45rem, 1.8vw, 1.85rem)', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Bedrijfswebsite
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '48px' }}>
                   <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>vanaf</span>
-                  <span className="font-serif" style={{ fontSize: '2.75rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                  <span className="font-serif" style={{ fontSize: 'clamp(2.1rem, 2.5vw, 2.65rem)', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     € 950,-
                   </span>
                 </div>
@@ -247,58 +252,64 @@ export default function Investeringsplannen() {
 
             <Link
               to="/contact?pakket=bedrijfswebsite"
-              className="btn-secondary"
+              className="btn-secondary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Bedrijfswebsite Bespreken</span>
-              <ArrowRight size={16} color="#C5A059" />
+              <KineticText>Bedrijfswebsite Bespreken</KineticText>
+              <DiagonalArrow size={16} color="#C5A059" />
             </Link>
           </div>
+          </Reveal>
 
           {/* CARD 2: WEBSHOP */}
+          <Reveal variant="scale" delay={90} style={{ display: 'flex', minWidth: 0 }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(17, 26, 46, 0.96)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.98)',
               color: '#F5EFE4',
-              borderRadius: '10px',
-              padding: '2.5rem 2rem',
+              borderRadius: '12px',
+              padding: '2.25rem 1.85rem',
               border: '2px solid #C5A059',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
+              minWidth: 0,
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.55)',
             }}
           >
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(197, 160, 89, 0.3)' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C5A059' }}>
-                  E-Commerce &amp; Verkoop
+              <div style={{ minHeight: '34px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(197, 160, 89, 0.3)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C5A059', whiteSpace: 'nowrap' }}>
+                  E-Commerce
                 </span>
                 <span
                   style={{
                     backgroundColor: '#C5A059',
                     color: '#090E17',
-                    padding: '0.25rem 0.65rem',
+                    padding: '0.22rem 0.6rem',
                     borderRadius: '4px',
-                    fontSize: '0.72rem',
+                    fontSize: '0.7rem',
                     fontWeight: 700,
                     letterSpacing: '0.06em',
                     textTransform: 'uppercase',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Populair
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
+              <h2 style={{ fontSize: 'clamp(1.45rem, 1.8vw, 1.85rem)', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Maatwerk Webshop
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '48px' }}>
                   <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>vanaf</span>
-                  <span className="font-serif" style={{ fontSize: '2.75rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                  <span className="font-serif" style={{ fontSize: 'clamp(2.1rem, 2.5vw, 2.65rem)', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     € 1.950,-
                   </span>
                 </div>
@@ -327,43 +338,48 @@ export default function Investeringsplannen() {
 
             <Link
               to="/contact?pakket=webshop"
-              className="btn-primary"
+              className="btn-primary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Webshop Bespreken</span>
-              <ArrowRight size={16} />
+              <KineticText>Webshop Bespreken</KineticText>
+              <DiagonalArrow size={16} color="#090E17" />
             </Link>
           </div>
+          </Reveal>
 
           {/* CARD 3: MAATWERK & WEBAPPLICATIES */}
+          <Reveal variant="scale" delay={180} style={{ display: 'flex', minWidth: 0 }}>
           <div
+            className="spotlight-card interactive-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               color: '#F5EFE4',
               borderRadius: '12px',
-              padding: '2.5rem 2rem',
+              padding: '2.25rem 1.85rem',
               border: '1px solid rgba(197, 160, 89, 0.3)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              width: '100%',
+              minWidth: 0,
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
             <div>
-              <div style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
+              <div style={{ minHeight: '34px', display: 'flex', alignItems: 'center', marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C5A059' }}>
                   Specifieke Modules
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
+              <h2 style={{ fontSize: 'clamp(1.45rem, 1.8vw, 1.85rem)', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Maatwerk &amp; Platforms
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
-                  <span className="font-serif" style={{ fontSize: '2.15rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '48px' }}>
+                  <span className="font-serif" style={{ fontSize: 'clamp(1.55rem, 1.9vw, 2rem)', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     Op aanvraag
                   </span>
                 </div>
@@ -392,13 +408,14 @@ export default function Investeringsplannen() {
 
             <Link
               to="/contact?pakket=maatwerk"
-              className="btn-secondary"
+              className="btn-secondary kinetic-trigger"
               style={{ width: '100%' }}
             >
-              <span>Vrijblijvende Offerte</span>
-              <ArrowRight size={16} color="#C5A059" />
+              <KineticText>Vrijblijvende Offerte</KineticText>
+              <DiagonalArrow size={16} color="#C5A059" />
             </Link>
           </div>
+          </Reveal>
         </div>
 
         {/* OPTIONEEL LOSGEKOPPELD: HOSTING, BEVEILIGING & ONDERHOUD */}

@@ -3,53 +3,78 @@ import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 
 /**
- * Studio-grade weighted inertia smooth scroll (Lenis) + GPU scroll progress sync.
- * - Strictly client-only (100% SSR / Googlebot safe).
- * - Automatically disabled when prefers-reduced-motion: reduce is active.
+ * Butter-smooth 60fps inertia scroll (Lenis) + zero-recalc GPU parallax & progress sync.
+ *
+ * Performance rules:
+ * - NEVER writes CSS variables to document.documentElement on scroll (avoids full-DOM style recalc!).
+ * - Updates only the progress bar transform and visible [data-parallax] hero backgrounds directly via GPU transform3d.
+ * - Automatically disables inertia when prefers-reduced-motion: reduce is active.
  * - Preserves native scrolling inside open <dialog> modals and [data-lenis-prevent].
  */
 export default function SmoothScrollProvider({ children }) {
   const { pathname, hash } = useLocation();
   const lenisRef = useRef(null);
   const barRef = useRef(null);
+  const parallaxNodesRef = useRef([]);
+
+  // Refresh cached [data-parallax] elements on every route change (zero DOM queries per frame!)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    parallaxNodesRef.current = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+      el,
+      speed: Number.parseFloat(el.getAttribute('data-parallax') || '0.16') || 0.16,
+    }));
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
     const root = document.documentElement;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = () => window.innerWidth > 960;
+    let scrolledState = false;
 
-    const updateScrollVars = (scrollY, limit) => {
+    const syncVisuals = (scrollY, limit) => {
       const maxScroll = limit > 0 ? limit : Math.max(1, root.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-      root.style.setProperty('--scroll-progress', progress.toFixed(4));
-      root.style.setProperty('--scroll-y', `${Math.round(scrollY)}px`);
+
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${progress})`;
       }
-      if (scrollY > 24) {
-        root.classList.add('is-scrolled');
-      } else {
-        root.classList.remove('is-scrolled');
+
+      const nextScrolled = scrollY > 24;
+      if (nextScrolled !== scrolledState) {
+        scrolledState = nextScrolled;
+        root.classList.toggle('is-scrolled', nextScrolled);
+      }
+
+      if (!reducedMotion && isDesktop()) {
+        const vh = window.innerHeight;
+        for (const item of parallaxNodesRef.current) {
+          const parent = item.el.parentElement;
+          if (!parent) continue;
+          const rect = parent.getBoundingClientRect();
+          // Only transform when the band is near or inside the viewport
+          if (rect.bottom >= -120 && rect.top <= vh + 120) {
+            const offset = -rect.top * item.speed;
+            item.el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+          }
+        }
       }
     };
 
-    // Always keep native fallback progress synced when reduced motion is enabled
     if (reducedMotion) {
-      const onNativeScroll = () => updateScrollVars(window.scrollY, 0);
+      const onNativeScroll = () => syncVisuals(window.scrollY, 0);
       onNativeScroll();
       window.addEventListener('scroll', onNativeScroll, { passive: true });
-      return () => {
-        window.removeEventListener('scroll', onNativeScroll);
-      };
+      return () => window.removeEventListener('scroll', onNativeScroll);
     }
 
     const lenis = new Lenis({
-      duration: 1.12,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.095,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.25,
       prevent: (node) => {
         if (document.querySelector('dialog[open]')) return true;
         return Boolean(node?.closest?.('[data-lenis-prevent]'));
@@ -60,10 +85,10 @@ export default function SmoothScrollProvider({ children }) {
     root.classList.add('lenis', 'lenis-smooth');
 
     lenis.on('scroll', ({ scroll, limit }) => {
-      updateScrollVars(scroll, limit);
+      syncVisuals(scroll, limit);
     });
 
-    updateScrollVars(window.scrollY, 0);
+    syncVisuals(window.scrollY, 0);
 
     let rafId = 0;
     const raf = (time) => {
@@ -80,7 +105,7 @@ export default function SmoothScrollProvider({ children }) {
     };
   }, []);
 
-  // Reset scroll position immediately on route changes (or scroll smoothly to hash anchor)
+  // Reset scroll position cleanly on route changes (or glide smoothly to hash anchor)
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -104,7 +129,6 @@ export default function SmoothScrollProvider({ children }) {
     if (barRef.current) {
       barRef.current.style.transform = 'scaleX(0)';
     }
-    document.documentElement.style.setProperty('--scroll-progress', '0');
     document.documentElement.classList.remove('is-scrolled');
   }, [pathname, hash]);
 

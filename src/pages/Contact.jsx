@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Send, CheckCircle2, AlertCircle, ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { WHATSAPP_URL, WHATSAPP_DISPLAY } from '../components/WhatsAppButton';
+import { Reveal, handleSpotlightMove } from '../components/MotionPrimitives';
 
 const PACKAGE_MAP = {
   actie: 'Starter Website € 300,- (tot 3 pagina’s)',
@@ -141,13 +142,10 @@ export default function Contact() {
 
   return (
     <div
-      className="bg-luxury-cover"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.86) 0%, rgba(17, 26, 46, 0.80) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_contact.jpg?v=2')`,
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -157,16 +155,44 @@ export default function Contact() {
         schema={contactSchema}
       />
 
-      <div className="container">
-        {/* Centered Page Header */}
-        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.5rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Bespreek uw nieuwe website
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Vertel kort wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend mee en reageren vrijwel altijd dezelfde dag.
-          </p>
+      {/* Nocturnal Architectural Courtyard Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          data-parallax="0.18"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_modern_lounge.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.56) 0%, rgba(9, 14, 23, 0.54) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Bespreek uw nieuwe website
+            </h1>
+            <p style={{ fontSize: '1.1rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Vertel kort wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend mee en reageren vrijwel altijd dezelfde dag.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         <div
           style={{
@@ -177,10 +203,12 @@ export default function Contact() {
           }}
         >
           {/* Dark Luxury Form Container */}
+          <Reveal variant="up">
           <div
+            className="spotlight-card"
+            onMouseMove={handleSpotlightMove}
             style={{
-              backgroundColor: 'rgba(22, 34, 59, 0.92)',
-              backdropFilter: 'blur(12px)',
+              backgroundColor: 'rgba(17, 26, 46, 0.94)',
               borderRadius: '12px',
               padding: '2.5rem 2.25rem',
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45)',
@@ -471,13 +499,16 @@ export default function Contact() {
               </div>
             )}
           </div>
+          </Reveal>
 
           {/* Right Column: Direct Contact & Werkwijze */}
+          <Reveal variant="up" delay={100}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
             <div
+              className="spotlight-card interactive-card"
+              onMouseMove={handleSpotlightMove}
               style={{
-                backgroundColor: 'rgba(22, 34, 59, 0.92)',
-                backdropFilter: 'blur(12px)',
+                backgroundColor: 'rgba(17, 26, 46, 0.94)',
                 color: '#F5EFE4',
                 borderRadius: '12px',
                 padding: '2.25rem',
@@ -556,9 +587,10 @@ export default function Contact() {
             </div>
 
             <div
+              className="spotlight-card interactive-card"
+              onMouseMove={handleSpotlightMove}
               style={{
-                backgroundColor: 'rgba(22, 34, 59, 0.92)',
-                backdropFilter: 'blur(12px)',
+                backgroundColor: 'rgba(17, 26, 46, 0.94)',
                 color: '#F5EFE4',
                 borderRadius: '12px',
                 padding: '2.25rem',
@@ -571,11 +603,12 @@ export default function Contact() {
               </h3>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65 }}>
                 <li><strong style={{ color: '#F5EFE4' }}>Kennismaking:</strong> wij bespreken uw wensen en geven direct aan of dit binnen het € 300,- pakket (tot 3 pagina&apos;s) valt of wat een grotere opzet kost.</li>
-                <li><strong style={{ color: '#F5EFE4' }}>Ontwerp en bouw:</strong> wij bouwen uw website in React en Next.js en sturen een besloten proeflink om alles op telefoon en laptop te bekijken.</li>
+                <li><strong style={{ color: '#F5EFE4' }}>Ontwerp en bouw:</strong> wij bouwen uw website op maat en sturen een besloten proeflink om alles op telefoon en laptop te bekijken.</li>
                 <li><strong style={{ color: '#F5EFE4' }}>Oplevering:</strong> na uw akkoord koppelen wij de website veilig op uw eigen domeinnaam en melden we uw pagina&apos;s aan bij Google.</li>
               </ul>
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </div>

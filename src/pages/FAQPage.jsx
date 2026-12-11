@@ -2,6 +2,7 @@ import React from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { Reveal, handleSpotlightMove } from '../components/MotionPrimitives';
 import { WHATSAPP_URL } from '../components/WhatsAppButton';
 import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
 
@@ -72,13 +73,10 @@ export default function FAQPage() {
 
   return (
     <div
-      className="bg-luxury-cover"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(9, 14, 23, 0.86) 0%, rgba(17, 26, 46, 0.80) 50%, rgba(9, 14, 23, 0.92) 100%), url('/assets/hero_faq.jpg?v=2')`,
+        backgroundColor: '#090E17',
         color: '#F5EFE4',
         minHeight: '85vh',
-        paddingTop: 'clamp(3rem, 6vw, 5rem)',
-        paddingBottom: 'clamp(4rem, 7vw, 6.5rem)',
       }}
     >
       <SEO
@@ -88,17 +86,47 @@ export default function FAQPage() {
         schema={faqSchema}
       />
 
-      <div className="container">
-        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3.5rem auto' }}>
-          <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Veelgestelde vragen
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Vind direct antwoord op de meest gestelde vragen over onze werkwijze, de € 300,- starter actie, bedrijfswebsites, maatwerk webshops en onderhoud.
-          </p>
+      {/* Architectural Library Hero Header */}
+      <section
+        className="luxury-hero-band"
+        style={{
+          paddingTop: 'clamp(3.5rem, 6.5vw, 5.5rem)',
+          paddingBottom: 'clamp(2.75rem, 5vw, 4rem)',
+        }}
+      >
+        <div
+          className="luxury-hero-bg"
+          data-parallax="0.18"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url('/assets/hero_kennisbank.jpg')`,
+            backgroundPosition: 'center center',
+          }}
+        />
+        <div
+          className="luxury-hero-scrim"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9, 14, 23, 0.64) 0%, rgba(9, 14, 23, 0.58) 55%, rgba(9, 14, 23, 0.99) 100%)',
+          }}
+        />
+        <div className="container luxury-hero-content">
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
+              Veelgestelde vragen
+            </h1>
+            <p style={{ fontSize: '1.1rem', color: '#E2E8F0', lineHeight: 1.68 }}>
+              Vind direct antwoord op de meest gestelde vragen over onze werkwijze, de € 300,- starter actie, bedrijfswebsites, maatwerk webshops en onderhoud.
+            </p>
+          </div>
         </div>
+      </section>
+
+      <div className="container" style={{ paddingTop: '1.5rem', paddingBottom: 'clamp(4rem, 7vw, 6.5rem)' }}>
 
         {/* Centered Native <details> Exclusive Accordion */}
+        <Reveal variant="up">
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {faqData.map((faq, idx) => (
             <details
@@ -124,9 +152,11 @@ export default function FAQPage() {
             </details>
           ))}
         </div>
+        </Reveal>
 
         {/* Kennisbank Preview Links inside FAQ Page */}
         <div style={{ maxWidth: '900px', margin: '4rem auto 0 auto' }}>
+          <Reveal variant="up">
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <h2 style={{ fontSize: '1.75rem', color: '#F5EFE4', marginBottom: '0.5rem' }}>
               Verdiepende artikelen uit onze Kennisbank
@@ -135,6 +165,7 @@ export default function FAQPage() {
               Lees meer over onze aanpak per branche, tariefkeuzes en techniek.
             </p>
           </div>
+          </Reveal>
 
           <div
             style={{
@@ -143,24 +174,26 @@ export default function FAQPage() {
               gap: '1.25rem',
             }}
           >
-            {KENNISBANK_ARTICLES.slice(0, 3).map((art) => (
+            {KENNISBANK_ARTICLES.slice(0, 3).map((art, idx) => (
+              <Reveal key={art.slug} variant="scale" delay={idx * 80} style={{ display: 'flex' }}>
               <Link
-                key={art.slug}
                 to={`/kennisbank/${art.slug}`}
-                className="portfolio-card"
+                className="portfolio-card spotlight-card interactive-card"
+                onMouseMove={handleSpotlightMove}
                 style={{
-                  backgroundColor: 'rgba(22, 34, 59, 0.92)',
+                  backgroundColor: 'rgba(17, 26, 46, 0.94)',
                   border: '1px solid rgba(197, 160, 89, 0.3)',
-                  borderRadius: '8px',
+                  borderRadius: '10px',
                   padding: '1.5rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  width: '100%',
                   textDecoration: 'none',
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#C5A059', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.4rem' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.4rem' }}>
                     {art.category}
                   </div>
                   <h3 style={{ fontSize: '1.15rem', color: '#F5EFE4', marginBottom: '0.6rem', lineHeight: 1.35 }}>
@@ -169,9 +202,10 @@ export default function FAQPage() {
                 </div>
                 <span style={{ color: '#C5A059', fontSize: '0.86rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.5rem' }}>
                   <span>Lees artikel</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={14} className="card-arrow" />
                 </span>
               </Link>
+              </Reveal>
             ))}
           </div>
 

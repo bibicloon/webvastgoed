@@ -106,6 +106,7 @@ export default function Portfolio() {
       >
         <div
           className="luxury-hero-bg"
+          data-parallax="0.18"
           aria-hidden="true"
           style={{
             backgroundImage: `url('/assets/hero_portfolio_luxury.jpg')`,

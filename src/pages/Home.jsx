@@ -46,6 +46,7 @@ export default function Home() {
       <section className="luxury-hero-band home-cinematic-hero">
         <div
           className="luxury-hero-bg home-hero-pavilion"
+          data-parallax="0.16"
           aria-hidden="true"
           style={{
             backgroundImage: `url('/assets/hero_home_luxury.jpg')`,
@@ -128,6 +129,7 @@ export default function Home() {
       >
         <div
           className="luxury-hero-bg"
+          data-parallax="0.14"
           aria-hidden="true"
           style={{
             backgroundImage: `url('/assets/hero_portfolio_luxury.jpg')`,
@@ -352,35 +354,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. OPEN ARCHITECTURALE TIJDLIJN (Smoked-Oak & Brass Material Backdrop) */}
+      {/* 6. INTERACTIEVE TIJDLIJN (Clean Nocturnal Ambient Surface — zero noisy stripes) */}
       <section
-        className="luxury-hero-band"
+        className="ambient-glow-band"
         style={{
           color: '#F5EFE4',
-          padding: 'clamp(4rem, 7vw, 6rem) 0',
+          padding: 'clamp(4.25rem, 7.5vw, 6.25rem) 0',
           borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
         }}
       >
-        <div
-          className="luxury-hero-bg"
-          aria-hidden="true"
-          style={{
-            backgroundImage: `url('/assets/hero_tarieven_luxury.jpg')`,
-            backgroundPosition: 'right center',
-            opacity: 0.3,
-          }}
-        />
-        <div
-          className="luxury-hero-scrim"
-          aria-hidden="true"
-          style={{
-            background:
-              'linear-gradient(100deg, rgba(9, 14, 23, 0.94) 0%, rgba(9, 14, 23, 0.78) 60%, rgba(9, 14, 23, 0.62) 100%), linear-gradient(180deg, rgba(9, 14, 23, 0.85) 0%, rgba(9, 14, 23, 0.2) 50%, rgba(12, 19, 34, 0.95) 100%)',
-          }}
-        />
         <div className="container luxury-hero-content">
           <Reveal variant="up">
-            <div style={{ maxWidth: '720px', marginBottom: '3.25rem' }}>
+            <div style={{ maxWidth: '720px', marginBottom: '3rem' }}>
               <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
                 Hoe wij uw website bouwen en live zetten
               </h2>
@@ -390,7 +375,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="timeline-grid" style={{ marginBottom: '3.25rem' }}>
+          <div className="timeline-grid" style={{ marginBottom: '3rem' }}>
             {[
               {
                 timing: 'Dezelfde dag reactie',
@@ -408,32 +393,38 @@ export default function Home() {
                 text: 'Pas na uw goedkeuring koppelen wij uw domeinnaam, richten we 301 doorverwijzingen in voor oude pagina’s en melden we de site aan bij Google.',
               },
             ].map((step, idx) => (
-              <Reveal key={step.title} variant="up" delay={idx * 85} style={{ position: 'relative' }}>
+              <Reveal key={step.title} variant="scale" delay={idx * 90}>
                 <div
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    backgroundColor: '#090E17',
-                    paddingRight: '1rem',
-                    marginBottom: '0.9rem',
-                  }}
+                  className="timeline-step-card spotlight-card"
+                  onMouseMove={handleSpotlightMove}
+                  style={{ height: '100%' }}
                 >
-                  <span
+                  <div
                     style={{
-                      fontSize: '0.88rem',
-                      color: '#C5A059',
-                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                      marginBottom: '1rem',
                     }}
                   >
-                    {step.timing}
-                  </span>
+                    <span className="timeline-step-dot" aria-hidden="true" />
+                    <span
+                      style={{
+                        fontSize: '0.88rem',
+                        color: '#C5A059',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {step.timing}
+                    </span>
+                  </div>
+                  <h3 style={{ color: '#F5EFE4', fontSize: '1.32rem', marginBottom: '0.6rem' }}>
+                    {step.title}
+                  </h3>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                    {step.text}
+                  </p>
                 </div>
-                <h3 style={{ color: '#F5EFE4', fontSize: '1.38rem', marginBottom: '0.6rem' }}>
-                  {step.title}
-                </h3>
-                <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.7 }}>
-                  {step.text}
-                </p>
               </Reveal>
             ))}
           </div>
