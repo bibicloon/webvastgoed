@@ -43,10 +43,10 @@ export default function OverOns() {
         {/* Centered Page Header */}
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.75rem auto' }}>
           <h1 style={{ color: '#F5EFE4', marginBottom: '1rem' }}>
-            Over Webvastgoed.nl: een sterke website als online bedrijfspand
+            Over Webvastgoed.nl
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            De naam <strong style={{ color: '#C5A059', fontWeight: 600 }}>Webvastgoed</strong> zegt precies hoe wij werken: wij bouwen een zakelijke website waar uw onderneming jarenlang op kan groeien.
+            Rechtstreeks schakelen met de bouwer, vaste prijzen vooraf en een website waar uw bedrijf jarenlang op kan groeien.
           </p>
         </div>
 
@@ -102,22 +102,26 @@ export default function OverOns() {
 
             <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.2)', paddingTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem' }}>
-                <img
-                  src="/assets/architect_stefan.jpg"
-                  alt="Webvastgoed.nl digitale webarchitectuur en ontwerpstudio"
-                  loading="lazy"
-                  decoding="async"
-                  width="64"
-                  height="64"
+                <div
+                  aria-hidden="true"
+                  className="font-serif"
                   style={{
-                    width: '60px',
-                    height: '60px',
-                    borderRadius: '6px',
-                    objectFit: 'cover',
+                    width: '54px',
+                    height: '54px',
+                    borderRadius: '8px',
+                    backgroundColor: '#090E17',
                     border: '1px solid rgba(197, 160, 89, 0.65)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.45rem',
+                    fontWeight: 700,
+                    color: '#C5A059',
                     flexShrink: 0,
                   }}
-                />
+                >
+                  S
+                </div>
                 <div>
                   <div className="font-serif" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#C5A059', lineHeight: 1.2 }}>
                     Stefan
@@ -291,7 +295,7 @@ export default function OverOns() {
                 <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
                   <td style={{ padding: '0.85rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Investering</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#E2E8F0' }}>Eenmalig vanaf € 300,- of € 950,-</td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>€ 2.500,- tot € 7.500,-+</td>
+                  <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>€ 2.500,- tot € 7.500,-</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Veel eigen tijd + maandkosten</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.15)' }}>
@@ -304,7 +308,7 @@ export default function OverOns() {
                   <td style={{ padding: '0.85rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Contact &amp; Eigendom</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#E2E8F0' }}>Direct met de bouwer, 100% uw eigendom</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Accountmanagers &amp; ticketsystemen</td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Platform lock-in (niet verhuisbaar)</td>
+                  <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Vast aan het platform (niet verhuisbaar)</td>
                 </tr>
               </tbody>
             </table>

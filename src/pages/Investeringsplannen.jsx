@@ -211,14 +211,14 @@ export default function Investeringsplannen() {
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem' }}>
+              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Bedrijfswebsite
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
                   <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>vanaf</span>
-                  <span className="font-serif" style={{ fontSize: '3rem', fontWeight: 700, color: '#C5A059', lineHeight: 1 }}>
+                  <span className="font-serif" style={{ fontSize: '2.75rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     € 950,-
                   </span>
                 </div>
@@ -291,14 +291,14 @@ export default function Investeringsplannen() {
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2.1rem', color: '#F5EFE4', marginBottom: '0.75rem' }}>
+              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Maatwerk Webshop
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
                   <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>vanaf</span>
-                  <span className="font-serif" style={{ fontSize: '3rem', fontWeight: 700, color: '#C5A059', lineHeight: 1 }}>
+                  <span className="font-serif" style={{ fontSize: '2.75rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     € 1.950,-
                   </span>
                 </div>
@@ -357,14 +357,13 @@ export default function Investeringsplannen() {
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem' }}>
+              <h2 style={{ fontSize: '2rem', color: '#F5EFE4', marginBottom: '0.75rem', minHeight: '2.4em', display: 'flex', alignItems: 'flex-end' }}>
                 Maatwerk &amp; Platforms
               </h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
-                  <span style={{ fontSize: '0.9rem', color: '#94A3B8' }}>prijs</span>
-                  <span className="font-serif" style={{ fontSize: '2.6rem', fontWeight: 700, color: '#C5A059', lineHeight: 1.1 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', minHeight: '52px' }}>
+                  <span className="font-serif" style={{ fontSize: '2.15rem', fontWeight: 700, color: '#C5A059', lineHeight: 1, whiteSpace: 'nowrap' }}>
                     Op aanvraag
                   </span>
                 </div>
@@ -589,11 +588,18 @@ export default function Investeringsplannen() {
                 <p style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.25rem' }}>
                   Wilt u geen maandelijks onderhoudspakket? Dan verzorgen wij de volledige oplevering op de eigen hosting van de klant tegen een eenmalige overdrachtstoeslag, zonder doorlopende support.
                 </p>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem', color: '#CBD5E1', lineHeight: 1.55, marginBottom: '1.5rem' }}>
-                  <li>• Volledige overdracht van de gecompileerde broncode op uw eigen server</li>
-                  <li>• Eenmalige overdrachtstoeslag voor externe serverconfiguratie</li>
-                  <li>• Geen maandelijkse kosten bij Webvastgoed.nl</li>
-                  <li>• Zonder doorlopende technische updates of support</li>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.55, marginBottom: '1.5rem' }}>
+                  {[
+                    'Volledige oplevering van uw website op uw eigen hosting',
+                    'Eenmalige overdrachtstoeslag voor externe serverinrichting',
+                    'Geen maandelijkse kosten bij Webvastgoed.nl',
+                    'Zonder doorlopende technische updates of support',
+                  ].map((item, idx) => (
+                    <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
+                      <Check size={16} color="#94A3B8" style={{ flexShrink: 0, marginTop: '3px' }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <Link to="/contact" className="btn-secondary" style={{ width: '100%' }}>
@@ -623,7 +629,7 @@ export default function Investeringsplannen() {
               Waarom kunnen wij maatwerk aanbieden voor dit tarief?
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '0.98rem', lineHeight: 1.7 }}>
-              Veel ondernemers vragen zich af hoe het verschil tussen een traditioneel webbureau van duizenden euro&apos;s en onze tarieven ontstaat. Door onze moderne React en Next.js ontwikkelstraat zonder logge kantooroverhead betaalt u bij ons puur voor het digitale vakwerk.
+              Veel ondernemers vragen zich af hoe het verschil tussen een traditioneel webbureau van duizenden euro&apos;s en onze tarieven ontstaat. Omdat u rechtstreeks met de bouwer schakelt zonder duur kantoorpand of accountmanagers, betaalt u alleen voor uw website zelf.
             </p>
           </div>
 
@@ -647,7 +653,7 @@ export default function Investeringsplannen() {
                 Traditioneel Webbureau
               </div>
               <div className="font-serif" style={{ fontSize: '1.42rem', color: '#F5EFE4', fontWeight: 700, marginBottom: '1rem', whiteSpace: 'nowrap' }}>
-                €&nbsp;3.500,- tot €&nbsp;7.500,-
+                €&nbsp;2.500,- tot €&nbsp;7.500,-
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.55 }}>
                 <li>• Hoge aanloopkosten door kantoorpanden, accountmanagers en vergaderingen</li>

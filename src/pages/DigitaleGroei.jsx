@@ -67,7 +67,7 @@ export default function DigitaleGroei() {
             SEO &amp; hoger in Google komen
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-            Een snelle website is de basis. Met gerichte zoekmachine optimalisatie zorgen wij dat ondernemers en particulieren die in Google naar uw diensten zoeken direct op uw site uitkomen.
+            Een snelle website is de basis. Met gerichte zoekmachineoptimalisatie zorgen wij dat ondernemers en particulieren die in Google naar uw diensten zoeken direct op uw site uitkomen.
           </p>
         </div>
 
@@ -294,9 +294,9 @@ export default function DigitaleGroei() {
                 {[
                   'Uitgebreide content & autoriteitsstrategie',
                   'Meerdere nieuwe SEO landingspagina’s per maand',
-                  'Diepgaande concurrentie & zoekintentie analyse',
+                  'Diepgaande concurrentie- en zoekintentie-analyse',
                   'Actieve kwalitatieve linkbuilding',
-                  'Conversie optimalisatie van bestaande pagina’s',
+                  'Conversie-optimalisatie van bestaande pagina’s',
                   'Maandelijkse persoonlijke SEO strategiesessie',
                   'Uitgebreide resultaat & ROI rapportage',
                 ].map((feat, idx) => (
@@ -323,7 +323,7 @@ export default function DigitaleGroei() {
         <section style={{ marginTop: '4.25rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
             <h2 style={{ color: '#F5EFE4', marginBottom: '0.65rem' }}>
-              Hoe wij uw bedrijf blijvend hoger in Google en AI zoekmachines brengen
+              Hoe wij uw bedrijf blijvend hoger in Google en AI-zoekmachines brengen
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: 1.7 }}>
               Hoger ranken in Google draait om vier concrete onderdelen die samen zorgen voor blijvende aanvragen, zonder doorlopende advertentiekosten per klik.
@@ -450,7 +450,7 @@ export default function DigitaleGroei() {
               Heeft uw bedrijf eerst een snellere website nodig als basis?
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-              Zoekmachine optimalisatie werkt het krachtigst op een schone, snelle broncode. Bekijk waarom een{' '}
+              Zoekmachineoptimalisatie werkt het krachtigst op een schone, snelle website. Bekijk waarom een{' '}
               <Link to="/kennisbank/maatwerk-website-vs-wordpress" style={{ color: '#C5A059', textDecoration: 'underline', fontWeight: 600 }}>
                 maatwerk React &amp; Next.js website beter presteert in Google dan WordPress
               </Link>{' '}
