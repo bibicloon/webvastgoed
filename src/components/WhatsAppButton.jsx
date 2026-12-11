@@ -27,6 +27,7 @@ export function WhatsAppIcon({ size = 18, color = 'currentColor' }) {
 export default function WhatsAppButton() {
   const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,10 +38,27 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
+  // Verberg de zwevende knop zodra de footer in beeld is zodat hij nooit het e-mailadres of telefoonnummer overlapt
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return undefined;
+    const footerEl = document.querySelector('footer');
+    if (!footerEl) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setFooterInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   // Op de contactpagina staat al een prominente WhatsApp-kaart; voorkom dubbele knoppen en overlap
   if (pathname === '/contact') {
     return null;
   }
+
+  const isShown = visible && !footerInView;
 
   return (
     <a
@@ -48,8 +66,8 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Stuur ons direct een bericht via WhatsApp"
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
+      aria-hidden={!isShown}
+      tabIndex={isShown ? 0 : -1}
       className="whatsapp-floating-btn"
       style={{
         position: 'fixed',
@@ -71,9 +89,9 @@ export default function WhatsAppButton() {
         fontSize: '0.86rem',
         letterSpacing: '0.02em',
         textDecoration: 'none',
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(14px)',
-        pointerEvents: visible ? 'auto' : 'none',
+        opacity: isShown ? 1 : 0,
+        transform: isShown ? 'translateY(0)' : 'translateY(14px)',
+        pointerEvents: isShown ? 'auto' : 'none',
         transition: 'opacity 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease',
       }}
     >

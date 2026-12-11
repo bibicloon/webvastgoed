@@ -52,10 +52,10 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ fontSize: '0.92rem', color: '#94A3B8', lineHeight: 1.65, marginBottom: '1rem' }}>
-              Snelle maatwerk websites en webshops gebouwd met React en Next.js. Zonder standaard templates of kwetsbare PHP plugins.
+              Snelle maatwerk websites en webshops voor ondernemers. Zonder standaard templates of verplichte onderhoudscontracten.
             </p>
-            <div style={{ fontSize: '0.78rem', color: '#C5A059', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-              100% Maatwerk · Veilige Webarchitectuur
+            <div style={{ fontSize: '0.84rem', color: '#C5A059', fontWeight: 600 }}>
+              100% maatwerk websites en webshops
             </div>
           </div>
 
@@ -98,7 +98,7 @@ export default function Footer() {
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem', color: '#CBD5E1' }}>
               <div>
-                <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.15rem' }}>
+                <div style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.15rem' }}>
                   WhatsApp
                 </div>
                 <a
@@ -111,7 +111,7 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.15rem' }}>
+                <div style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.15rem' }}>
                   E-mailadres
                 </div>
                 <a href="mailto:info@webvastgoed.nl" style={{ color: '#F5EFE4', fontWeight: 600, textDecoration: 'none' }}>
@@ -119,16 +119,16 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.15rem' }}>
+                <div style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.15rem' }}>
                   Werkgebied
                 </div>
                 <span>Nederland &amp; België</span>
               </div>
               <div>
-                <div style={{ fontSize: '0.74rem', color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, marginBottom: '0.2rem' }}>
+                <div style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.2rem' }}>
                   Socials
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
                   <a
                     href="https://www.linkedin.com/in/webvastgoed/"
                     target="_blank"
@@ -137,7 +137,6 @@ export default function Footer() {
                   >
                     LinkedIn
                   </a>
-                  <span style={{ color: 'rgba(197, 160, 89, 0.45)' }} aria-hidden="true">·</span>
                   <a
                     href="https://www.instagram.com/webvastgoed/"
                     target="_blank"
@@ -146,7 +145,6 @@ export default function Footer() {
                   >
                     Instagram
                   </a>
-                  <span style={{ color: 'rgba(197, 160, 89, 0.45)' }} aria-hidden="true">·</span>
                   <a
                     href="https://www.facebook.com/profile.php?id=61597444736138"
                     target="_blank"
@@ -179,7 +177,7 @@ export default function Footer() {
             color: '#94A3B8',
           }}
         >
-          <span>&copy; {new Date().getFullYear()} Webvastgoed.nl · KvK 42077914 · Alle prijzen zijn excl. btw.</span>
+          <span>&copy; {new Date().getFullYear()} Webvastgoed.nl, KvK 42077914. Alle prijzen zijn excl. btw.</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.35rem', alignItems: 'center' }}>
             <Link to="/privacybeleid" style={{ color: '#CBD5E1', textDecoration: 'none' }}>
               Privacybeleid (AVG)

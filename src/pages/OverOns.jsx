@@ -122,8 +122,8 @@ export default function OverOns() {
                   <div className="font-serif" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#C5A059', lineHeight: 1.2 }}>
                     Stefan
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#CBD5E1', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 600, marginTop: '0.2rem' }}>
-                    Oprichter · Webvastgoed.nl
+                  <div style={{ fontSize: '0.82rem', color: '#CBD5E1', fontWeight: 600, marginTop: '0.2rem' }}>
+                    Oprichter, Webvastgoed.nl
                   </div>
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function OverOns() {
               Webvastgoed.nl vergeleken met traditionele webbureaus en zelfbouw
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '0.98rem', lineHeight: 1.7 }}>
-              Wij combineren de snelheid en rechtstreekse lijnen van een zelfstandig specialist met de moderne software-architectuur van een high-end ontwikkelbureau. Zonder onnodige overhead of verplichte onderhoudscontracten.
+              U schakelt direct met de bouwer, krijgt snelle maatwerk techniek en betaalt vaste, eerlijke prijzen. Zonder duur kantoorpand of verplichte onderhoudscontracten.
             </p>
           </div>
 
@@ -302,7 +302,7 @@ export default function OverOns() {
                 </tr>
                 <tr>
                   <td style={{ padding: '0.85rem 1rem', color: '#F5EFE4', fontWeight: 600 }}>Contact &amp; Eigendom</td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#E2E8F0' }}>Direct met de bouwer · 100% uw eigendom</td>
+                  <td style={{ padding: '0.85rem 1rem', color: '#E2E8F0' }}>Direct met de bouwer, 100% uw eigendom</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Accountmanagers &amp; ticketsystemen</td>
                   <td style={{ padding: '0.85rem 1rem', color: '#CBD5E1' }}>Platform lock-in (niet verhuisbaar)</td>
                 </tr>
@@ -322,7 +322,7 @@ export default function OverOns() {
             }}
           >
             <div style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.65 }}>
-              <strong style={{ color: '#F5EFE4' }}>Bedrijfsgegevens Webvastgoed.nl:</strong> KvK 42077914 · BTW NL005478178B19 · Werkgebied Nederland &amp; België · Direct bereikbaar via{' '}
+              <strong style={{ color: '#F5EFE4' }}>Bedrijfsgegevens Webvastgoed.nl:</strong> KvK 42077914, BTW NL005478178B19, werkgebied Nederland &amp; België. Direct bereikbaar via{' '}
               <a href="mailto:info@webvastgoed.nl" style={{ color: '#C5A059', textDecoration: 'underline' }}>info@webvastgoed.nl</a>.
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>

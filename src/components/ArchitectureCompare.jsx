@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, RotateCcw, Check, AlertTriangle } from 'lucide-react';
+import { Play, RotateCcw, Check, AlertTriangle } from 'lucide-react';
 import { Reveal, KineticText, DiagonalArrow, handleSpotlightMove } from './MotionPrimitives';
 
 const COMPARISON_ROWS = [
@@ -12,23 +12,23 @@ const COMPARISON_ROWS = [
     wvPct: 96,
   },
   {
-    metric: 'Externe PHP plugins',
+    metric: 'Losse plugins',
     wordpress: '18 – 30 plugins',
     webvastgoed: '0 plugins',
     wpPct: 18,
     wvPct: 100,
   },
   {
-    metric: 'Google Core Web Vitals',
-    wordpress: 'Vaak oranje / rood',
-    webvastgoed: 'Groen (LCP · INP · CLS)',
+    metric: 'Google snelheidsscore',
+    wordpress: 'Vaak oranje of rood',
+    webvastgoed: 'Groen op alle punten',
     wpPct: 44,
     wvPct: 98,
   },
   {
-    metric: 'Beveiligingsrisico',
-    wordpress: 'Open wp-admin & SQL',
-    webvastgoed: 'Statische SSR HTML',
+    metric: 'Beveiliging & updates',
+    wordpress: 'Kwetsbaar voor plugin-lekken',
+    webvastgoed: 'Geen lekke inlog of database',
     wpPct: 28,
     wvPct: 99,
   },
@@ -104,10 +104,10 @@ export default function ArchitectureCompare() {
                 marginBottom: '0.7rem',
               }}
             >
-              Het verschil dat uw bezoekers binnen een seconde voelen
+              Zie hoe snel uw website echt kan zijn
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.68 }}>
-              Vergelijk zelf een typische WordPress website met onze React &amp; Next.js webarchitectuur, of start de laadsnelheidssimulatie.
+              Trage WordPress-sites kosten u dagelijks bezoekers op mobiel. Start de test en zie direct het verschil met een maatwerk website.
             </p>
           </div>
 
@@ -179,13 +179,13 @@ export default function ArchitectureCompare() {
 
             {/* Track 1: Webvastgoed */}
             <div style={{ marginBottom: '1.75rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.5rem' }}>
                 <span style={{ fontSize: '0.94rem', fontWeight: 600, color: '#F5EFE4', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Check size={16} color="#C5A059" />
-                  Webvastgoed.nl (SSR React &amp; Next.js)
+                  <Check size={16} color="#C5A059" style={{ flexShrink: 0 }} />
+                  Webvastgoed.nl (Maatwerk)
                 </span>
-                <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#C5A059' }}>
-                  {simState === 'idle' ? '0,38 sec' : wvReady ? '0,38 sec · Geladen' : `${(elapsedMs / 1000).toFixed(2)}s`}
+                <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#C5A059', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  {simState === 'idle' ? '0,38 sec' : wvReady ? '0,38 sec, geladen' : `${(elapsedMs / 1000).toFixed(2)}s`}
                 </span>
               </div>
               <div
@@ -220,7 +220,7 @@ export default function ArchitectureCompare() {
                   gap: '0.75rem',
                 }}
               >
-                <span>{wvReady ? 'Direct volledig zichtbaar · Knoppen & formulier direct klikbaar' : 'HTML wordt direct geserveerd...'}</span>
+                <span>{wvReady ? 'Direct zichtbaar en direct klikbaar' : 'Pagina wordt direct geladen...'}</span>
                 <span style={{ color: '#22C55E', fontWeight: 700, whiteSpace: 'nowrap' }}>
                   {wvReady ? 'Klaar' : '...'}
                 </span>
@@ -229,13 +229,13 @@ export default function ArchitectureCompare() {
 
             {/* Track 2: WordPress */}
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.5rem' }}>
                 <span style={{ fontSize: '0.94rem', fontWeight: 600, color: '#CBD5E1', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <AlertTriangle size={15} color="#94A3B8" />
-                  Standaard WordPress + 24 PHP plugins
+                  <AlertTriangle size={15} color="#94A3B8" style={{ flexShrink: 0 }} />
+                  Standaard WordPress + 24 plugins
                 </span>
-                <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 600, color: '#94A3B8' }}>
-                  {simState === 'idle' ? '3,25 sec' : wpReady ? '3,25 sec · Traag' : `${(elapsedMs / 1000).toFixed(2)}s`}
+                <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 600, color: '#94A3B8', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  {simState === 'idle' ? '3,25 sec' : wpReady ? '3,25 sec, traag' : `${(elapsedMs / 1000).toFixed(2)}s`}
                 </span>
               </div>
               <div
@@ -284,7 +284,7 @@ export default function ArchitectureCompare() {
             </div>
 
             <p style={{ marginTop: '1.25rem', fontSize: '0.78rem', color: '#94A3B8', lineHeight: 1.5 }}>
-              * Illustratieve vergelijking op basis van gemiddelde mobiele metingen bij reguliere MKB WordPress-sites met pagebuilders ten opzichte van vooraf gerenderde React/Next.js pagina’s.
+              * Indicatieve vergelijking op basis van gemiddelde mobiele laadtijden van reguliere WordPress-sites met pagebuilders ten opzichte van onze maatwerk pagina’s.
             </p>
           </div>
           </Reveal>

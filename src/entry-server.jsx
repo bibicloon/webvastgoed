@@ -7,7 +7,6 @@ import WhatsAppButton from './components/WhatsAppButton';
 import SmoothScrollProvider from './components/SmoothScrollProvider';
 import PageTransition from './components/PageTransition';
 import NextPageBridge from './components/NextPageBridge';
-import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import Investeringsplannen from './pages/Investeringsplannen';
 import DigitaleGroei from './pages/DigitaleGroei';
@@ -45,7 +44,6 @@ export function renderRoute(url) {
           <NextPageBridge />
           <Footer />
           <WhatsAppButton />
-          <CustomCursor />
         </div>
       </SmoothScrollProvider>
     </StaticRouter>

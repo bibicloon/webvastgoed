@@ -8,7 +8,6 @@ import {
   Reveal,
   KineticText,
   DiagonalArrow,
-  BlueprintCrosshairs,
   handleSpotlightMove,
 } from '../components/MotionPrimitives';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
@@ -29,7 +28,7 @@ export default function Home() {
     'knowsAbout': [
       'Maatwerk website laten maken',
       'Webshop laten bouwen',
-      'React & Next.js webarchitectuur',
+      'Snelle maatwerk websites (React & Next.js)',
       'Zoekmachine optimalisatie (SEO)',
     ],
   };
@@ -65,21 +64,9 @@ export default function Home() {
           {/* Monumental Left Editorial Statement — Right half stays 100% open for the architectural pavilion */}
           <div className="home-hero-stage">
             <h1 className="home-hero-title">
-              <span className="hero-line-mask">
-                <span className="hero-line-text" style={{ '--line-delay': '0ms' }}>
-                  Maatwerk websites,
-                </span>
-              </span>
-              <span className="hero-line-mask">
-                <span className="hero-line-text" style={{ '--line-delay': '90ms' }}>
-                  gebouwd als
-                </span>
-              </span>
-              <span className="hero-line-mask">
-                <span className="hero-line-text" style={{ '--line-delay': '180ms' }}>
-                  digitaal vastgoed.
-                </span>
-              </span>
+              Een snelle website
+              <br />
+              die klanten oplevert.
             </h1>
 
             <div
@@ -93,7 +80,7 @@ export default function Home() {
             />
 
             <p className="home-hero-lead hero-reveal">
-              Zakelijke websites en webshops in moderne React en Next.js code, zonder WordPress of plugins. Binnen 5 tot 10 werkdagen live, vanaf €&nbsp;300,- eenmalig.
+              Wij bouwen maatwerk websites en webshops die direct laden, er op elke telefoon strak uitzien en u echt aanvragen opleveren. Zonder trage WordPress-templates of verplichte contracten. Binnen 5 tot 10 werkdagen live, vanaf €&nbsp;300,- eenmalig.
             </p>
 
             <div className="hero-btn-group hero-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -108,24 +95,20 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Integrated Architectural Bottom Rail (anchored cleanly inside hero, zero separate heavy bar) */}
+          {/* Integrated Architectural Bottom Rail (anchored cleanly inside hero, zero decorative symbols) */}
           <div className="home-hero-rail">
             <div className="home-hero-specs" aria-label="Kernfeiten Webvastgoed">
               {[
-                { value: 'React & Next.js', label: 'Moderne code zonder PHP' },
-                { value: '5–10 werkdagen', label: 'Gemiddeld live op uw domein' },
                 { value: 'Vanaf €\u00A0300,-', label: 'Tijdelijke Portfolio Actie' },
-                { value: '100% Eigendom', label: 'Zonder verplichte contracten' },
+                { value: '5–10 werkdagen', label: 'Compleet live op uw domein' },
+                { value: '100% Maatwerk', label: 'Zonder WordPress of plugins' },
+                { value: '100% Eigendom', label: 'Geen verplichte contracten' },
               ].map((item) => (
                 <div key={item.value} className="home-hero-spec-item">
                   <span className="font-serif tabular-nums home-hero-spec-val">{item.value}</span>
                   <span className="home-hero-spec-label">{item.label}</span>
                 </div>
               ))}
-            </div>
-
-            <div className="home-hero-scroll-cue">
-              <BlueprintCrosshairs count={4} label="Scroll" />
             </div>
           </div>
         </div>
@@ -202,7 +185,6 @@ export default function Home() {
                   <Link
                     to="/portfolio"
                     className="portfolio-card spotlight-card"
-                    data-cursor="Bekijk case"
                     onMouseMove={handleSpotlightMove}
                     style={{
                       backgroundColor: '#0D1526',
@@ -315,18 +297,18 @@ export default function Home() {
           >
             {/* Left: Editorial Manifesto */}
             <Reveal variant="up">
-              <h2 style={{ color: '#090E17', marginBottom: '1.25rem', maxWidth: '17ch' }}>
-                Meer dan een website: uw digitale bedrijfspand
+              <h2 style={{ color: '#090E17', marginBottom: '1.25rem', maxWidth: '18ch' }}>
+                Waarom ondernemers kiezen voor maatwerk
               </h2>
               <p style={{ color: '#2A3548', fontSize: '1.05rem', lineHeight: 1.75, marginBottom: '1.75rem', maxWidth: '52ch' }}>
-                Net als bij fysiek vastgoed bepaalt de fundering de waarde en levensduur. Veel aanbieders zetten in een middag een standaard WordPress thema online met twintig losse plugins. Dat oogt voordelig, totdat de site traag wordt, verspringt op mobiel of kwetsbaar blijkt.
+                Veel bureaus zetten in een middag een standaard WordPress-thema online met twintig losse plugins. Dat lijkt voordelig, totdat uw website traag wordt, op mobiel verspringt of na een update stukgaat. Wij bouwen elke website schoon en op maat, zodat uw bedrijf direct professioneel voor de dag komt.
               </p>
               <Link
                 to="/over-ons"
                 className="arch-link kinetic-trigger"
                 style={{ fontSize: '0.96rem', color: '#8A6520', borderBottomColor: 'rgba(138, 101, 32, 0.45)' }}
               >
-                <KineticText>Lees onze werkwijze &amp; filosofie</KineticText>
+                <KineticText>Lees onze werkwijze</KineticText>
                 <DiagonalArrow size={15} color="#8A6520" />
               </Link>
             </Reveal>
@@ -336,16 +318,16 @@ export default function Home() {
               <Reveal variant="line" style={{ height: '1px', backgroundColor: 'rgba(138, 101, 32, 0.5)' }} />
               {[
                 {
-                  title: 'Een sterke fundering vanaf een leeg canvas',
-                  text: 'Uw website is vaak het allereerste contactmoment met een nieuwe opdrachtgever. Wij ontwerpen elk project rond uw merk en branche zodat uw bedrijf direct autoriteit uitstraalt.',
+                  title: 'Direct een professionele eerste indruk',
+                  text: 'Uw website is vaak het eerste wat een nieuwe klant van u ziet. Wij ontwerpen elke pagina rond uw bedrijf en uw klanten, zodat bezoekers direct vertrouwen hebben en contact opnemen.',
                 },
                 {
-                  title: '100% veilig zonder PHP of kwetsbare plugins',
-                  text: 'Doordat wij bouwen met gecompileerde React en Next.js websoftware zonder open SQL databases of publieke wp-admin schermen, staat uw digitale pand als een huis.',
+                  title: 'Veilig en zorgeloos zonder losse plugins',
+                  text: 'Omdat wij geen WordPress of kwetsbare plugins gebruiken, hoeft u niet bang te zijn voor kapotte updates, trage laadtijden of gehackte websites.',
                 },
                 {
-                  title: 'Gebouwd voor Google en blijvend rendement',
-                  text: 'Schone SSR HTML, snelle Core Web Vitals en gestructureerde Schema.org data zorgen voor directe mobiele laadtijden en structureel meer eigen aanvragen.',
+                  title: 'Goed vindbaar in Google vanaf dag 1',
+                  text: 'Elke pagina wordt schoon en technisch sterk opgebouwd, zodat uw website direct laadt op mobiel en goed wordt opgepakt door Google.',
                 },
               ].map((item, idx) => (
                 <Reveal
@@ -438,11 +420,9 @@ export default function Home() {
                 >
                   <span
                     style={{
-                      fontSize: '0.82rem',
+                      fontSize: '0.88rem',
                       color: '#C5A059',
-                      fontWeight: 700,
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
+                      fontWeight: 600,
                     }}
                   >
                     {step.timing}

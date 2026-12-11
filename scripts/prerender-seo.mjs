@@ -38,7 +38,7 @@ const ROUTES = [
       knowsAbout: [
         'Maatwerk website laten maken',
         'Webshop laten bouwen',
-        'React & Next.js webarchitectuur',
+        'Snelle maatwerk websites (React & Next.js)',
         'Zoekmachine optimalisatie (SEO)',
       ],
     },

@@ -4,7 +4,7 @@ export const PORTFOLIO_PROJECTS = [
     title: 'OnPoint Koeriers',
     category: 'Zakelijk Spoedtransport & B2B Logistiek',
     image: '/assets/marktplaats_1_onpoint_koeriers.jpg',
-    summary: 'Moderne Next.js webarchitectuur voor direct en toegewijd spoedtransport met personenauto en compacte bestelwagen door heel Nederland en Europa.',
+    summary: 'Snelle maatwerk website voor direct en toegewijd spoedtransport met personenauto en compacte bestelwagen door heel Nederland en Europa.',
     challenge: 'OnPoint Koeriers zocht een krachtige, zakelijke website die direct vertrouwen wekt bij bedrijven met urgente zendingen (medisch spoedtransport, juridische documenten en kritieke automotive onderdelen) zonder de traagheid van een standaard template.',
     solution: 'Wij ontwierpen en bouwden een snelle Next.js website op maat met een strakke donkere huisstijl, directe bel- en aanvraagknoppen, duidelijke dienstpagina’s per sector en een goed leesbare mobiele weergave voor klanten die onderweg direct moeten schakelen.',
     results: [
@@ -66,7 +66,7 @@ export const PORTFOLIO_PROJECTS = [
       'Heldere presentatie van gerealiseerde projecten voor zowel zakelijke als particuliere klanten.',
       'Snelle, veilige maatwerkcode zonder onderhoudsgevoelige WordPress of PHP plugins.',
     ],
-    techSpecs: ['Interactieve Voor/Na Slider', 'Projectgalerij op Maat', 'Lokale SEO (Regio Eindhoven)', 'Veilige Webarchitectuur'],
+    techSpecs: ['Interactieve Voor/Na Slider', 'Projectgalerij op Maat', 'Lokale SEO (Regio Eindhoven)', 'Snelle, veilige maatwerkcode'],
     location: 'Regio Eindhoven & Zuidoost-Nederland',
     guideSlug: '/kennisbank/website-voor-bouw-en-afbouw',
     guideLabel: 'Bekijk hoe bouw- en afbouwbedrijven meer opdrachten halen uit een sterke projectwebsite',

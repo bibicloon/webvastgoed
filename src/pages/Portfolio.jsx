@@ -150,7 +150,6 @@ export default function Portfolio() {
             <article
               onClick={() => openModal(project)}
               onMouseMove={handleSpotlightMove}
-              data-cursor="Open preview"
               style={{
                 backgroundColor: '#0D1526',
                 border: '1px solid rgba(197, 160, 89, 0.28)',
@@ -259,7 +258,7 @@ export default function Portfolio() {
               Uitgewerkte live projecten: van vraagstuk naar resultaat
             </h2>
             <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.7 }}>
-              Hieronder lichten wij onze twee volledig live gelanceerde maatwerkprojecten in detail toe: <strong style={{ color: '#F5EFE4' }}>OnPoint Koeriers</strong> en <strong style={{ color: '#F5EFE4' }}>Smart Stops Europe</strong>. Zo ziet u precies hoe onze React en Next.js webarchitectuur in de praktijk werkt voor zowel zakelijke B2B dienstverlening als interactieve webapplicaties.
+              Hieronder lichten wij onze twee volledig live gelanceerde maatwerkprojecten in detail toe: <strong style={{ color: '#F5EFE4' }}>OnPoint Koeriers</strong> en <strong style={{ color: '#F5EFE4' }}>Smart Stops Europe</strong>. Zo ziet u precies hoe een snelle maatwerk website in de praktijk werkt voor zakelijke dienstverlening en interactieve webapplicaties.
             </p>
           </div>
 
@@ -325,11 +324,11 @@ export default function Portfolio() {
                           Live Case Study
                         </span>
                         <span style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 500 }}>
-                          {project.category} · {project.location}
+                          {project.category} ({project.location})
                         </span>
                       </div>
                       <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.38rem, 2vw, 1.8rem)', color: '#F5EFE4' }}>
-                        {project.title}: maatwerk architectuur en resultaat
+                        {project.title}: van vraag naar resultaat
                       </h3>
                     </div>
 

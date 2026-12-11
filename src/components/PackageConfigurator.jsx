@@ -19,13 +19,13 @@ const PROJECT_OPTIONS = [
   {
     id: 'bedrijfswebsite',
     label: 'Bedrijfswebsite',
-    sub: 'Tot 8 pagina’s · Uitgebreide SEO',
+    sub: 'Tot 8 pagina’s incl. uitgebreide SEO',
     priceLabel: 'Vanaf €\u00A0950,-',
     priceNote: 'eenmalig excl. btw',
     timeline: '5 tot 10 werkdagen',
     includes: [
       'Uitgebreide maatwerk website tot 8 pagina’s',
-      'React & Next.js architectuur + Schema.org SEO',
+      'Snelle maatwerk techniek (React & Next.js) + Google SEO',
       'Conversiegerichte diensten-, case- & offertepagina’s',
     ],
   },

@@ -157,7 +157,7 @@ export default function Kennisbank() {
                 {article.category}
               </span>
               <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>
-                {article.readTime} · Bijgewerkt op{' '}
+                {article.readTime}, bijgewerkt op{' '}
                 <time dateTime={article.dateModified}>{formatDutchDate(article.dateModified)}</time>
               </span>
             </div>
@@ -607,7 +607,6 @@ export default function Kennisbank() {
             <Link
               to={`/kennisbank/${article.slug}`}
               className="portfolio-card spotlight-card"
-              data-cursor="Lees gids"
               onMouseMove={handleSpotlightMove}
               style={{
                 backgroundColor: 'rgba(22, 34, 59, 0.92)',

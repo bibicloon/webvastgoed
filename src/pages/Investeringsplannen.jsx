@@ -170,7 +170,7 @@ export default function Investeringsplannen() {
               € 300,-
             </div>
             <div style={{ fontSize: '0.85rem', color: '#CBD5E1', marginBottom: '1.25rem' }}>
-              Eenmalig (excl. btw) · Geen verplichte maandkosten
+              Eenmalig (excl. btw), zonder verplichte maandkosten
             </div>
             <Link to="/contact?pakket=actie" className="btn-primary kinetic-trigger" style={{ width: '100%' }}>
               <KineticText>Actie Aanvragen</KineticText>
@@ -223,7 +223,7 @@ export default function Investeringsplannen() {
                   </span>
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#CBD5E1', marginTop: '0.4rem', fontWeight: 500 }}>
-                  Eenmalige investering (excl. btw) · 100% uw eigendom
+                  Eenmalige investering (excl. btw), 100% uw eigendom
                 </div>
               </div>
 
@@ -232,7 +232,7 @@ export default function Investeringsplannen() {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
                 {[
                   'Volledig maatwerk ontwerp (tot 8 pagina’s)',
-                  'Snelle React & Next.js webarchitectuur',
+                  'Snelle maatwerk techniek (React & Next.js)',
                   'Geoptimaliseerd voor mobiel, tablet & desktop',
                   'Uitgebreide technische Google SEO & Schema.org opzet',
                   'Conversiegerichte offerte- & WhatsApp modules',
@@ -303,7 +303,7 @@ export default function Investeringsplannen() {
                   </span>
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#CBD5E1', marginTop: '0.4rem', fontWeight: 500 }}>
-                  Eenmalige investering (excl. btw) · Direct klaar voor verkoop
+                  Eenmalige investering (excl. btw), direct klaar voor verkoop
                 </div>
               </div>
 
@@ -693,7 +693,7 @@ export default function Investeringsplannen() {
                 Webvastgoed.nl Maatwerk
               </div>
               <div className="font-serif" style={{ fontSize: '1.42rem', color: '#C5A059', fontWeight: 700, marginBottom: '1rem', whiteSpace: 'nowrap' }}>
-                €&nbsp;300,- actie · v.a. €&nbsp;950,-
+                €&nbsp;300,- actie / v.a. €&nbsp;950,-
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#F1F5F9', lineHeight: 1.55 }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>

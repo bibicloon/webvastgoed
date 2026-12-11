@@ -111,31 +111,6 @@ export function DiagonalArrow({ size = 16, color = 'currentColor' }) {
 }
 
 /**
- * Subtle Architectural Blueprint Crosshair Rail (+ marks that rotate smoothly with scroll).
- * Pure GPU CSS transform driven by --scroll-progress, zero per-element JS loops.
- */
-export function BlueprintCrosshairs({ count = 4, label = '' }) {
-  return (
-    <div className="blueprint-crosshair-rail" aria-hidden="true">
-      <div className="blueprint-crosshair-group">
-        {Array.from({ length: count }).map((_, idx) => (
-          <span
-            key={idx}
-            className="blueprint-crosshair"
-            style={{ '--cross-offset': `${idx * 22}deg` }}
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M6 1V11M1 6H11" stroke="currentColor" strokeWidth="1.25" />
-            </svg>
-          </span>
-        ))}
-      </div>
-      {label && <span className="blueprint-rail-label">{label}</span>}
-    </div>
-  );
-}
-
-/**
  * Interactive Pointer Spotlight helper for architectural cards.
  * Keeps card frame anchored (zero hover jitter) while casting a subtle brushed-brass sheen.
  */

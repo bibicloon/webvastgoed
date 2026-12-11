@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BlueprintCrosshairs, DiagonalArrow, KineticText, handleSpotlightMove } from './MotionPrimitives';
+import { DiagonalArrow, KineticText, handleSpotlightMove } from './MotionPrimitives';
 
 const NEXT_ROUTE_MAP = {
   '/': {
@@ -18,8 +18,8 @@ const NEXT_ROUTE_MAP = {
   '/investeringsplannen': {
     to: '/digitale-groei',
     eyebrow: 'Volgende pagina',
-    title: 'SEO & Organische Groei',
-    subtitle: 'Structureel hoger in Google en AI-zoekmachines met schone Next.js techniek.',
+    title: 'SEO & Hoger in Google',
+    subtitle: 'Meer aanvragen uit Google met een snelle website en sterke landingspagina’s.',
   },
   '/digitale-groei': {
     to: '/over-ons',
@@ -67,7 +67,6 @@ export default function NextPageBridge() {
         <Link
           to={next.to}
           className="next-page-card spotlight-card kinetic-trigger"
-          data-cursor="Open pagina"
           onMouseMove={handleSpotlightMove}
         >
           <div className="next-page-main">
@@ -85,7 +84,6 @@ export default function NextPageBridge() {
 
           <div className="next-page-footer">
             <span className="next-page-meta">{next.eyebrow}</span>
-            <BlueprintCrosshairs count={3} />
           </div>
 
           <div className="next-page-bar" aria-hidden="true">

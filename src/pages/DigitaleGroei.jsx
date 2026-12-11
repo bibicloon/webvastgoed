@@ -447,7 +447,7 @@ export default function DigitaleGroei() {
         >
           <div style={{ maxWidth: '640px' }}>
             <h2 style={{ fontSize: '1.55rem', color: '#F5EFE4', marginBottom: '0.4rem' }}>
-              Heeft uw bedrijf eerst een snellere website nodig als technisch fundament?
+              Heeft uw bedrijf eerst een snellere website nodig als basis?
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65 }}>
               Zoekmachine optimalisatie werkt het krachtigst op een schone, snelle broncode. Bekijk waarom een{' '}

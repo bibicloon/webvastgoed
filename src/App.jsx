@@ -6,7 +6,6 @@ import WhatsAppButton from './components/WhatsAppButton';
 import SmoothScrollProvider from './components/SmoothScrollProvider';
 import PageTransition from './components/PageTransition';
 import NextPageBridge from './components/NextPageBridge';
-import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import Investeringsplannen from './pages/Investeringsplannen';
 import DigitaleGroei from './pages/DigitaleGroei';
@@ -53,9 +52,6 @@ export default function App() {
 
           {/* Direct WhatsApp Floating Button */}
           <WhatsAppButton />
-
-          {/* Minimal Fine-Pointer Architectural Cursor Pill */}
-          <CustomCursor />
         </div>
       </SmoothScrollProvider>
     </Router>
