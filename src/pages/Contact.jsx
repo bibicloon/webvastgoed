@@ -28,13 +28,6 @@ export default function Contact() {
 
   const initialPackageKey = (searchParams.get('pakket') || '').toLowerCase();
   const initialPackage = PACKAGE_MAP[initialPackageKey] || 'Starter Website € 300,- (tot 3 pagina’s)';
-  const initialSite = (searchParams.get('site') || '').trim();
-  const initialScore = (searchParams.get('score') || '').trim();
-  const initialMessage = initialSite
-    ? `Hoi Stefan, ik heb net ${initialSite} getest via de live snelheidscheck op webvastgoed.nl${
-        initialScore ? ` (mobiele score: ${initialScore}/100)` : ''
-      }. Ik ontvang graag een gratis 60-seconden advies over de verbeterpunten.`
-    : '';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -42,25 +35,15 @@ export default function Contact() {
     phone: '',
     company: '',
     packageType: initialPackage,
-    message: initialMessage,
+    message: '',
     honeypot: '',
   });
 
   useEffect(() => {
     const paramKey = (searchParams.get('pakket') || '').toLowerCase();
-    const siteParam = (searchParams.get('site') || '').trim();
-    const scoreParam = (searchParams.get('score') || '').trim();
-    setFormData((prev) => ({
-      ...prev,
-      ...(PACKAGE_MAP[paramKey] ? { packageType: PACKAGE_MAP[paramKey] } : {}),
-      ...(siteParam && !prev.message
-        ? {
-            message: `Hoi Stefan, ik heb net ${siteParam} getest via de live snelheidscheck op webvastgoed.nl${
-              scoreParam ? ` (mobiele score: ${scoreParam}/100)` : ''
-            }. Ik ontvang graag een gratis 60-seconden advies over de verbeterpunten.`,
-          }
-        : {}),
-    }));
+    if (PACKAGE_MAP[paramKey]) {
+      setFormData((prev) => ({ ...prev, packageType: PACKAGE_MAP[paramKey] }));
+    }
   }, [searchParams]);
 
   const sanitizeInput = (val) =>

@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
 import ArchitectureCompare from '../components/ArchitectureCompare';
-import LiveSpeedCheck from '../components/LiveSpeedCheck';
 import {
   Reveal,
   KineticText,
@@ -254,9 +253,6 @@ export default function Home() {
 
       {/* 3. INTERACTIEVE ARCHITECTUUR- & SNELHEIDSVERGELIJKER ("Show, Don't Tell") */}
       <ArchitectureCompare />
-
-      {/* 3B. LIVE WEBSITE SNELHEIDSCHECK (Echte 4G- & Technische Scan via /api/speed-check) */}
-      <LiveSpeedCheck />
 
       {/* 4. FLAGSHIP PORTFOLIO SHOWCASE (Gallery Stone Backdrop) */}
       <section

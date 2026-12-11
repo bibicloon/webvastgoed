@@ -47,14 +47,9 @@
       "permanent": true
     }
   ],
-  "functions": {
-    "api/speed-check.js": {
-      "maxDuration": 30
-    }
-  },
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

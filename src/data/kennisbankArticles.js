@@ -922,7 +922,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Lees ook ons stappenplan: Bestaande website laten vernieuwen (ook voor Wix, Jimdo & HTML)' },
       { to: '/kennisbank/maatwerk-webshop-laten-maken', label: 'WooCommerce vervangen? Lees alles over een snelle maatwerk webshop met iDEAL' },
       { to: '/kennisbank/maatwerk-website-vs-wordpress', label: 'Bekijk de diepgaande technische vergelijking tussen React & Next.js en WordPress' },
-      { to: '/#snelheidscheck', label: 'Test direct live hoe snel uw huidige WordPress website laadt op mobiel (4G)' },
+      { to: '/investeringsplannen', label: 'Bekijk onze eenmalige tarieven (€ 300,- starter, € 950,- bedrijfswebsite, € 1.950,- webshop)' },
     ],
     ctaPackage: 'bedrijfswebsite',
     ctaTitle: 'Uw WordPress website of webshop zorgeloos laten vernieuwen?',
