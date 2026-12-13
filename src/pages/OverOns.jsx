@@ -38,6 +38,8 @@ export default function OverOns() {
       <SubpageHeader
         title="Over Webvastgoed.nl"
         lead="Rechtstreeks schakelen met de bouwer, vaste prijzen vooraf en een website waar uw bedrijf jarenlang op kan groeien."
+        image="/assets/hero_studio_atelier.jpg"
+        imagePosition="70% center"
       />
 
       {/* Band 1: Open Vision Spread & Real Project Showcase */}

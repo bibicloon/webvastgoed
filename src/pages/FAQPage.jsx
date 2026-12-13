@@ -84,6 +84,8 @@ export default function FAQPage() {
       <SubpageHeader
         title="Veelgestelde vragen"
         lead="Heldere antwoorden over onze werkwijze, de € 300,- starter actie, bedrijfswebsites, webshops en onderhoud."
+        image="/assets/hero_faq_luxury.jpg"
+        imagePosition="right 72%"
       />
 
       {/* Band 1: Smooth Accessible FAQ Accordion */}

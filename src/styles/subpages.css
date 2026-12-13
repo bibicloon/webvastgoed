@@ -22,6 +22,68 @@
   max-width: 780px;
 }
 
+.sp-header--visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: clamp(290px, 34vw, 400px);
+  display: flex;
+  align-items: flex-end;
+  padding-top: clamp(4.5rem, 8vw, 6.75rem);
+  padding-bottom: clamp(2.75rem, 4.5vw, 3.75rem);
+}
+
+.sp-header-bg {
+  position: absolute;
+  inset: -10% 0 -10% 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  animation: spHeaderLight 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes spHeaderLight {
+  from {
+    transform: scale(1.04);
+    filter: brightness(0.78);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.sp-header-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(96deg, rgba(9, 14, 23, 0.94) 0%, rgba(9, 14, 23, 0.82) 44%, rgba(9, 14, 23, 0.36) 76%, rgba(9, 14, 23, 0.2) 100%),
+    linear-gradient(180deg, rgba(9, 14, 23, 0.24) 0%, rgba(9, 14, 23, 0.08) 46%, rgba(9, 14, 23, 0.88) 94%, rgba(9, 14, 23, 0.98) 100%);
+}
+
+.sp-header-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .sp-header-bg {
+    inset: 0;
+    transform: none;
+    animation: none;
+    will-change: auto;
+  }
+
+  .sp-header-scrim {
+    background: linear-gradient(180deg, rgba(9, 14, 23, 0.62) 0%, rgba(9, 14, 23, 0.78) 55%, rgba(9, 14, 23, 0.98) 100%);
+  }
+}
+
 .sp-title {
   color: #f5efe4;
   font-size: clamp(2.15rem, 1.25rem + 2.7vw, 3.65rem);
@@ -371,6 +433,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sp-header-bg,
   .sp-config-fade,
   .sp-select-pulse {
     animation: none !important;

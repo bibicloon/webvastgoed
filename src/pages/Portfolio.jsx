@@ -111,6 +111,8 @@ export default function Portfolio() {
       <SubpageHeader
         title="Projecten uit ons portfolio"
         lead="Elke website hieronder is vanaf nul op maat ontworpen en gebouwd voor de branche van de ondernemer. Klik op een project voor de volledige preview."
+        image="/assets/hero_portfolio_luxury.jpg"
+        imagePosition="68% center"
       />
 
       {/* Band 1: Uitgewerkte Live Cases (OnPoint Koeriers & Smart Stops Europe, zero duplication) */}

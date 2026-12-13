@@ -73,6 +73,8 @@ export default function Investeringsplannen() {
       <SubpageHeader
         title="Tarieven en pakketten"
         lead="Heldere eenmalige bouwtarieven zonder verplichte onderhoudscontracten. Gebruik de keuzehulp of vergelijk de pakketten hieronder."
+        image="/assets/hero_tarieven_luxury.jpg"
+        imagePosition="right center"
       />
 
       {/* Band 1: Interactive Keuzehulp */}

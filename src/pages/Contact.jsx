@@ -164,6 +164,8 @@ export default function Contact() {
       <SubpageHeader
         title="Bespreek uw nieuwe website"
         lead="Vertel kort wat uw bedrijf doet en waar u naar op zoek bent. Wij denken vrijblijvend mee en reageren vrijwel altijd dezelfde dag."
+        image="/assets/hero_contact_luxury.jpg"
+        imagePosition="right 35%"
       />
 
       <section className="sp-band-dark">

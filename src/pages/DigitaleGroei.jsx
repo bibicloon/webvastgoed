@@ -60,6 +60,8 @@ export default function DigitaleGroei() {
       <SubpageHeader
         title="SEO en hoger in Google komen"
         lead="Een snelle website is de basis. Met gerichte zoekmachineoptimalisatie vinden nieuwe klanten uw bedrijf direct in Google."
+        image="/assets/hero_modern_lounge.jpg"
+        imagePosition="68% 45%"
       />
 
       {/* Band 1: 3 SEO Pakketten */}

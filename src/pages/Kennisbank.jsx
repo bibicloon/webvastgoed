@@ -680,6 +680,8 @@ export default function Kennisbank() {
       <SubpageHeader
         title="Kennisbank en advies"
         lead="Praktische gidsen en rekenvoorbeelden voor ondernemers die een snelle, veilige website of webshop willen laten bouwen."
+        image="/assets/hero_kennisbank.jpg"
+        imagePosition="65% center"
       />
 
       <section className="sp-band-dark">
