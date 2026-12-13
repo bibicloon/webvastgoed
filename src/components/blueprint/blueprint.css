@@ -627,6 +627,9 @@
 /* During Phase 1 blueprint draw, keep finished design surfaces hidden until fill arrives */
 .bp-section[data-animated='true'] .bp-demo-nav,
 .bp-section[data-animated='true'] .bp-demo-copy-wrap,
+.bp-section[data-animated='true'] .bp-desktop-layer .bp-demo-title,
+.bp-section[data-animated='true'] .bp-desktop-layer .bp-demo-sub,
+.bp-section[data-animated='true'] .bp-desktop-layer .bp-demo-btn,
 .bp-section[data-animated='true'] .bp-demo-media,
 .bp-section[data-animated='true'] .bp-demo-cards,
 .bp-section[data-animated='true'] .bp-demo-footer,

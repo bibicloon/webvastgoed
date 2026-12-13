@@ -1,10 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { KineticText, DiagonalArrow } from '../MotionPrimitives';
-import { getStageState } from './blueprintTimeline';
+import { clamp01, getStageState, windowProgress } from './blueprintTimeline';
 import { useSectionProgress } from './useSectionProgress';
 import BlueprintCanvas from './BlueprintCanvas';
 import './blueprint.css';
+
+const staggerFill = (fill, idx) => {
+  const offset = idx * 0.12;
+  return clamp01((fill - offset) / (1 - offset));
+};
+
+const applyLiftFade = (el, amount, maxOffset = 8) => {
+  if (!el) return;
+  el.style.opacity = amount.toFixed(3);
+  el.style.transform = `translate3d(0, ${((1 - amount) * maxOffset).toFixed(2)}px, 0)`;
+};
 
 const STEPS = [
   {
@@ -131,6 +142,10 @@ export default function BlueprintBuild() {
       gridBg.current.style.opacity = s.gridOpacity.toFixed(3);
     }
 
+    if (svgRoot.current) {
+      svgRoot.current.style.opacity = s.lineOpacity.toFixed(3);
+    }
+
     let tracerPath = null;
     let tracerDist = 0;
 
@@ -161,6 +176,43 @@ export default function BlueprintBuild() {
     if (s.activeStep !== activeStepRef.current) {
       activeStepRef.current = s.activeStep;
       setActiveStep(s.activeStep);
+    }
+
+    // Phase 2: Design fills, placeholder -> real copy crossfade, photo clip-path unveil
+    const f0 = staggerFill(s.fill, 0);
+    const f1 = staggerFill(s.fill, 1);
+    const f2 = staggerFill(s.fill, 2);
+    const f3 = staggerFill(s.fill, 3);
+
+    const skelAppear = windowProgress(p, 0.08, 0.18);
+    const heroWrapOpacity = Math.max(skelAppear * 0.85, f0);
+
+    applyLiftFade(blockNav.current, f0);
+    applyLiftFade(blockHeroCopy.current, heroWrapOpacity);
+    applyLiftFade(blockHeroBtn.current, f1);
+    applyLiftFade(blockCards.current, f3);
+    applyLiftFade(blockFooter.current, f3);
+
+    if (skeletonGroup.current) {
+      skeletonGroup.current.style.opacity = (skelAppear * (1 - f0)).toFixed(3);
+    }
+    if (realCopyTitle.current) {
+      realCopyTitle.current.style.opacity = f0.toFixed(3);
+    }
+    if (realCopySub.current) {
+      realCopySub.current.style.opacity = f0.toFixed(3);
+    }
+
+    if (blockMedia.current) {
+      blockMedia.current.style.opacity = Math.min(1, f2 * 1.4).toFixed(3);
+      blockMedia.current.style.transform = `translate3d(0, ${((1 - f2) * 8).toFixed(2)}px, 0)`;
+    }
+    if (photoMask.current) {
+      photoMask.current.style.clipPath = `inset(${((1 - f2) * 100).toFixed(1)}% 0 0 0 round 10px)`;
+    }
+
+    if (!isDesktop) {
+      applyLiftFade(mobileLayer.current, s.fill);
     }
   }, []);
 

@@ -153,7 +153,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[0] = el;
               }}
-              d="M 40 86 H 1160"
+              d="M 40 72 H 1160"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -164,7 +164,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[1] = el;
               }}
-              d="M 40 24 H 200 V 60 H 40 Z"
+              d="M 40 28 H 180 V 58 H 40 Z"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -175,7 +175,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[2] = el;
               }}
-              d="M 40 184 H 560 M 40 236 H 450"
+              d="M 40 202 H 560 M 40 250 H 460"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -186,7 +186,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[3] = el;
               }}
-              d="M 48 310 H 196 A 8 8 0 0 1 204 318 V 358 A 8 8 0 0 1 196 366 H 48 A 8 8 0 0 1 40 358 V 318 A 8 8 0 0 1 48 310 Z"
+              d="M 48 318 H 158 A 8 8 0 0 1 166 326 V 364 A 8 8 0 0 1 158 372 H 48 A 8 8 0 0 1 40 364 V 326 A 8 8 0 0 1 48 318 Z"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -197,7 +197,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[4] = el;
               }}
-              d="M 654 114 H 1146 A 14 14 0 0 1 1160 128 V 400 A 14 14 0 0 1 1146 414 H 654 A 14 14 0 0 1 640 400 V 128 A 14 14 0 0 1 654 114 Z"
+              d="M 654 134 H 1146 A 14 14 0 0 1 1160 148 V 420 A 14 14 0 0 1 1146 434 H 654 A 14 14 0 0 1 640 420 V 148 A 14 14 0 0 1 654 134 Z"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -208,7 +208,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[5] = el;
               }}
-              d="M 40 472 H 396 V 624 H 40 Z M 422 472 H 778 V 624 H 422 Z M 804 472 H 1160 V 624 H 804 Z"
+              d="M 40 536 H 396 V 656 H 40 Z M 422 536 H 778 V 656 H 422 Z M 804 536 H 1160 V 656 H 804 Z"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -219,7 +219,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[6] = el;
               }}
-              d="M 40 662 H 1160"
+              d="M 40 684 H 1160"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
@@ -230,7 +230,7 @@ export default function BlueprintCanvas({ canvasRefs }) {
               ref={(el) => {
                 canvasRefs.paths.current[7] = el;
               }}
-              d="M 40 694 H 260 M 960 694 H 1160"
+              d="M 40 710 H 190 M 1010 710 H 1160"
               stroke="#C5A059"
               strokeWidth="2"
               fill="none"
