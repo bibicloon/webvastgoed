@@ -580,6 +580,9 @@
 
   .bp-frame-outer {
     order: 2;
+    max-width: 390px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .bp-cta-group {
@@ -755,12 +758,14 @@
     inset: 0;
     opacity: 0;
     pointer-events: none;
+    transition: none;
   }
 
   .bp-section[data-animated='true'] .bp-step-item[data-active='true'] {
     position: relative;
     opacity: 1;
     pointer-events: auto;
+    transition: opacity 0.16s ease-out;
   }
 }
 
