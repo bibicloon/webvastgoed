@@ -1,6 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { KineticText, DiagonalArrow } from '../MotionPrimitives';
+import { getStageState } from './blueprintTimeline';
+import { useSectionProgress } from './useSectionProgress';
 import BlueprintCanvas from './BlueprintCanvas';
 import './blueprint.css';
 
@@ -34,33 +36,135 @@ export default function BlueprintBuild() {
   const ctaGroupRef = useRef(null);
   const captionRef = useRef(null);
 
-  const canvasRefs = {
-    frameClip: useRef(null),
-    gridBg: useRef(null),
-    liveDot: useRef(null),
-    domainText: useRef(null),
-    desktopLayer: useRef(null),
-    mobileLayer: useRef(null),
-    blockNav: useRef(null),
-    blockHeroCopy: useRef(null),
-    skeletonGroup: useRef(null),
-    realCopyTitle: useRef(null),
-    realCopySub: useRef(null),
-    blockHeroBtn: useRef(null),
-    blockMedia: useRef(null),
-    photoMask: useRef(null),
-    blockCards: useRef(null),
-    blockFooter: useRef(null),
-    tapRing: useRef(null),
-    svgRoot: useRef(null),
-    paths: useRef([]),
-    tracer: useRef(null),
-    sheen: useRef(null),
-  };
+  const frameClip = useRef(null);
+  const gridBg = useRef(null);
+  const liveDot = useRef(null);
+  const domainText = useRef(null);
+  const desktopLayer = useRef(null);
+  const mobileLayer = useRef(null);
+  const blockNav = useRef(null);
+  const blockHeroCopy = useRef(null);
+  const skeletonGroup = useRef(null);
+  const realCopyTitle = useRef(null);
+  const realCopySub = useRef(null);
+  const blockHeroBtn = useRef(null);
+  const blockMedia = useRef(null);
+  const photoMask = useRef(null);
+  const blockCards = useRef(null);
+  const blockFooter = useRef(null);
+  const tapRing = useRef(null);
+  const svgRoot = useRef(null);
+  const paths = useRef([]);
+  const tracer = useRef(null);
+  const sheen = useRef(null);
+
+  const canvasRefs = useMemo(
+    () => ({
+      frameClip,
+      gridBg,
+      liveDot,
+      domainText,
+      desktopLayer,
+      mobileLayer,
+      blockNav,
+      blockHeroCopy,
+      skeletonGroup,
+      realCopyTitle,
+      realCopySub,
+      blockHeroBtn,
+      blockMedia,
+      photoMask,
+      blockCards,
+      blockFooter,
+      tapRing,
+      svgRoot,
+      paths,
+      tracer,
+      sheen,
+    }),
+    []
+  );
+
+  const pathLengthsRef = useRef([]);
+  const activeStepRef = useRef(3);
 
   // SSR and initial mount render the complete static final state cleanly
-  const [isAnimated] = useState(false);
-  const [activeStep] = useState(3);
+  const [isAnimated, setIsAnimated] = useState(false);
+  const [activeStep, setActiveStep] = useState(3);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const syncPreference = () => {
+      const allowMotion = !mq.matches;
+      setIsAnimated(allowMotion);
+      if (!allowMotion) {
+        activeStepRef.current = 3;
+        setActiveStep(3);
+      }
+    };
+
+    syncPreference();
+    mq.addEventListener('change', syncPreference);
+    return () => mq.removeEventListener('change', syncPreference);
+  }, []);
+
+  // Measure SVG path lengths once after mounting in animated mode
+  useEffect(() => {
+    if (!isAnimated) return undefined;
+    const lengths = paths.current.map((pathEl) => {
+      if (!pathEl || typeof pathEl.getTotalLength !== 'function') return 0;
+      const len = pathEl.getTotalLength();
+      pathEl.style.strokeDasharray = String(len);
+      pathEl.style.strokeDashoffset = String(len);
+      return len;
+    });
+    pathLengthsRef.current = lengths;
+    return undefined;
+  }, [isAnimated]);
+
+  const onFrame = useCallback((p, isDesktop) => {
+    const s = getStageState(p, { isDesktop });
+
+    if (gridBg.current) {
+      gridBg.current.style.opacity = s.gridOpacity.toFixed(3);
+    }
+
+    let tracerPath = null;
+    let tracerDist = 0;
+
+    const pathEls = paths.current;
+    const lengths = pathLengthsRef.current;
+    for (let i = 0; i < pathEls.length; i += 1) {
+      const pathEl = pathEls[i];
+      const len = lengths[i] || 0;
+      if (!pathEl || len <= 0) continue;
+      const draw = s.lineDraw[i] ?? 0;
+      pathEl.style.strokeDashoffset = (len * (1 - draw)).toFixed(2);
+      if (draw > 0.001 && draw < 0.999) {
+        tracerPath = pathEl;
+        tracerDist = len * draw;
+      }
+    }
+
+    if (tracer.current) {
+      if (tracerPath && typeof tracerPath.getPointAtLength === 'function') {
+        const pt = tracerPath.getPointAtLength(tracerDist);
+        tracer.current.style.opacity = '1';
+        tracer.current.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`;
+      } else {
+        tracer.current.style.opacity = '0';
+      }
+    }
+
+    if (s.activeStep !== activeStepRef.current) {
+      activeStepRef.current = s.activeStep;
+      setActiveStep(s.activeStep);
+    }
+  }, []);
+
+  useSectionProgress(sectionRef, onFrame, { enabled: isAnimated });
 
   return (
     <section

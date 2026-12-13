@@ -624,6 +624,16 @@
   opacity: 1;
 }
 
+/* During Phase 1 blueprint draw, keep finished design surfaces hidden until fill arrives */
+.bp-section[data-animated='true'] .bp-demo-nav,
+.bp-section[data-animated='true'] .bp-demo-copy-wrap,
+.bp-section[data-animated='true'] .bp-demo-media,
+.bp-section[data-animated='true'] .bp-demo-cards,
+.bp-section[data-animated='true'] .bp-demo-footer,
+.bp-section[data-animated='true'] .bp-mobile-layer {
+  opacity: 0;
+}
+
 @media (max-width: 960px) {
   .bp-section[data-animated='true'] {
     height: 240vh;
