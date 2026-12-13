@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
-import ArchitectureCompare from '../components/ArchitectureCompare';
 import BlueprintBuild from '../components/blueprint/BlueprintBuild';
 import {
   Reveal,
@@ -119,10 +118,7 @@ export default function Home() {
       {/* 2. VAN BLAUWDRUK TOT LIVE WEBSITE (Scroll Story) */}
       <BlueprintBuild />
 
-      {/* 3. INTERACTIEVE ARCHITECTUUR- & SNELHEIDSVERGELIJKER ("Show, Don't Tell") */}
-      <ArchitectureCompare />
-
-      {/* 4. FLAGSHIP PORTFOLIO SHOWCASE (Gallery Stone Backdrop) */}
+      {/* 3. FLAGSHIP PORTFOLIO SHOWCASE (Gallery Stone Backdrop) */}
       <section
         className="luxury-hero-band"
         style={{
