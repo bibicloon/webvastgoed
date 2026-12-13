@@ -1,0 +1,710 @@
+/* ============================================================
+   VAN BLAUWDRUK TOT LIVE WEBSITE (Sticky Scroll Section)
+   ============================================================ */
+
+.bp-section {
+  position: relative;
+  background-color: #090e17;
+  color: var(--color-light);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+/* Static / SSR / Reduced-Motion baseline: compact natural document flow */
+.bp-sticky {
+  padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
+}
+
+.bp-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.bp-header {
+  max-width: 700px;
+  margin-bottom: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.bp-heading {
+  margin: 0 0 0.65rem 0;
+  color: var(--color-light);
+  font-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.bp-intro {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: clamp(0.96rem, 0.9rem + 0.3vw, 1.1rem);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+/* Two-column editorial stage (steps left, browser frame right) */
+.bp-stage {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.84fr) minmax(0, 1.36fr);
+  gap: clamp(1.75rem, 3.6vw, 3.5rem);
+  align-items: start;
+}
+
+.bp-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Vertical steps rail + ordered list (never hidden from DOM/SEO) */
+.bp-steps-wrap {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.bp-rail-track {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 2px;
+  background-color: rgba(197, 160, 89, 0.18);
+  border-radius: 2px;
+}
+
+.bp-rail-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: scaleY(1);
+}
+
+.bp-mobile-rail {
+  display: none;
+}
+
+.bp-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.bp-step-item {
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bp-step-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 0.94rem + 0.28vw, 1.16rem);
+  font-weight: 600;
+  color: var(--color-light);
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  margin: 0 0 0.3rem 0;
+}
+
+.bp-step-body {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  max-width: 48ch;
+}
+
+/* CTAs */
+.bp-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.bp-cta-group:focus-within,
+.bp-caption-block:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+/* Right stage: minimal browser frame */
+.bp-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.bp-frame-outer {
+  position: relative;
+  width: 100%;
+}
+
+.bp-frame-clip {
+  position: relative;
+  background-color: #0d1526;
+  border: 1px solid rgba(197, 160, 89, 0.32);
+  border-radius: 16px;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0 round 16px);
+}
+
+/* Drafting grid inside the frame only (authored blueprint canvas) */
+.bp-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(197, 160, 89, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.075) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.35;
+}
+
+/* Minimal address bar chrome (no fake window dots) */
+.bp-chrome {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 1rem;
+  background-color: #090e17;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.bp-address-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 184px;
+  height: 28px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background-color: #111a2e;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: var(--color-light);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.bp-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  flex-shrink: 0;
+}
+
+.bp-domain-text {
+  min-width: 84px;
+  text-align: center;
+  color: var(--color-light);
+}
+
+/* Inner stacked stage inside the browser viewport */
+.bp-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  background-color: #0d1526;
+}
+
+/* Desktop demo site layer */
+.bp-desktop-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem 1.75rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.bp-demo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.bp-demo-brand {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-light);
+}
+
+.bp-demo-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.bp-demo-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.35rem;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.bp-demo-copy-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bp-demo-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--color-light);
+  margin: 0;
+}
+
+.bp-demo-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+  max-width: 32ch;
+}
+
+.bp-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  border-radius: 6px;
+  background-color: var(--color-gold);
+  color: #090e17;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Placeholder skeleton bars (only revealed while transitioning from wireframe to design) */
+.bp-skeleton-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bp-skeleton-bar {
+  height: 14px;
+  border-radius: 4px;
+  background-color: rgba(197, 160, 89, 0.2);
+}
+
+.bp-skeleton-bar--wide {
+  width: 82%;
+  height: 20px;
+}
+
+.bp-skeleton-bar--med {
+  width: 64%;
+}
+
+.bp-skeleton-bar--btn {
+  width: 112px;
+  height: 30px;
+  margin-top: 0.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  background-color: rgba(197, 160, 89, 0.12);
+}
+
+.bp-demo-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 210px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.26);
+  background-color: #111a2e;
+}
+
+.bp-demo-photo-mask {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 0 0 0 round 10px);
+}
+
+.bp-demo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bp-demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.bp-demo-card {
+  background-color: #16223b;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+.bp-demo-card-title {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  margin: 0 0 0.2rem 0;
+}
+
+.bp-demo-card-text {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.bp-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+/* Mobile demo layer (centered inside 400px phone clip on desktop scroll, or native on <=960px) */
+.bp-mobile-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 356px;
+  margin: 0 auto;
+  padding: 1rem 1rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bp-mob-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.bp-mob-photo-wrap {
+  width: 100%;
+  height: 138px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+}
+
+.bp-mob-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bp-mob-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bp-mob-call-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.bp-tap-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9px;
+  border: 2px solid var(--color-gold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bp-mob-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  background-color: #16223b;
+  color: var(--color-light);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.bp-mob-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.bp-mob-pillar {
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  background-color: #16223b;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  color: var(--color-gold);
+}
+
+/* Blueprint wireframe SVG overlay (hidden in finished static state; animated via JS when data-animated="true") */
+.bp-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bp-section[data-animated='true'] .bp-svg-overlay {
+  opacity: 1;
+}
+
+.bp-tracer-glow {
+  fill: rgba(197, 160, 89, 0.28);
+}
+
+.bp-tracer-core {
+  fill: #e7c882;
+}
+
+/* Single gold sheen sweep */
+.bp-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(231, 200, 130, 0.26) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0) skewX(-22deg);
+}
+
+/* Two separate caption lines under the frame */
+.bp-caption-block {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.bp-demo-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.bp-case-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bp-case-link:hover {
+  color: #e7c882;
+}
+
+/* ============================================================
+   MOBILE / COMPACT VIEWPORT (<= 960px)
+   ============================================================ */
+@media (max-width: 960px) {
+  .bp-stage {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .bp-rail-track {
+    display: none;
+  }
+
+  .bp-steps-wrap {
+    padding-left: 0;
+  }
+
+  .bp-viewport {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+
+  .bp-desktop-layer {
+    display: none;
+  }
+
+  .bp-mobile-layer {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    min-height: 360px;
+    gap: 0.75rem;
+  }
+}
+
+/* ============================================================
+   ANIMATED SCROLL MODE (data-animated="true" when motion OK)
+   ============================================================ */
+@media (min-width: 961px) {
+  .bp-section[data-animated='true'] {
+    height: 320vh;
+  }
+
+  .bp-section[data-animated='true'] .bp-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: 92px 0 1.25rem;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.bp-section[data-animated='true'] .bp-rail-fill {
+  transform: scaleY(0);
+}
+
+.bp-section[data-animated='true'] .bp-step-item {
+  opacity: 0.35;
+}
+
+.bp-section[data-animated='true'] .bp-step-item[data-active='true'] {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .bp-section[data-animated='true'] {
+    height: 240vh;
+  }
+
+  .bp-section[data-animated='true'] .bp-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: 78px 0 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bp-section[data-animated='true'] .bp-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .bp-section[data-animated='true'] .bp-mobile-rail {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: rgba(197, 160, 89, 0.2);
+    border-radius: 3px;
+    margin-bottom: 0.65rem;
+    overflow: hidden;
+  }
+
+  .bp-section[data-animated='true'] .bp-mobile-rail-fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-gold);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  /* Keep all 4 steps in DOM for SEO/screen readers; stack and highlight active step on mobile */
+  .bp-section[data-animated='true'] .bp-steps-list {
+    position: relative;
+    min-height: 76px;
+  }
+
+  .bp-section[data-animated='true'] .bp-step-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bp-section[data-animated='true'] .bp-step-item[data-active='true'] {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Hard guarantee for prefers-reduced-motion: static document flow */
+@media (prefers-reduced-motion: reduce) {
+  .bp-section,
+  .bp-section[data-animated='true'] {
+    height: auto !important;
+  }
+
+  .bp-sticky,
+  .bp-section[data-animated='true'] .bp-sticky {
+    position: static !important;
+    height: auto !important;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0 !important;
+  }
+
+  .bp-step-item,
+  .bp-section[data-animated='true'] .bp-step-item {
+    position: static !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .bp-svg-overlay,
+  .bp-section[data-animated='true'] .bp-svg-overlay {
+    opacity: 0 !important;
+  }
+}

@@ -141,7 +141,7 @@ html.is-scrolled .wv-header {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
   text-align: start;
   overflow-wrap: break-word;

@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
 import ArchitectureCompare from '../components/ArchitectureCompare';
+import BlueprintBuild from '../components/blueprint/BlueprintBuild';
 import {
   Reveal,
   KineticText,
@@ -114,6 +115,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 2. VAN BLAUWDRUK TOT LIVE WEBSITE (Scroll Story) */}
+      <BlueprintBuild />
 
       {/* 3. INTERACTIEVE ARCHITECTUUR- & SNELHEIDSVERGELIJKER ("Show, Don't Tell") */}
       <ArchitectureCompare />
