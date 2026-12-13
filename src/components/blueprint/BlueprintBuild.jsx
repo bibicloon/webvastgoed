@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { KineticText, DiagonalArrow } from '../MotionPrimitives';
-import { clamp01, getStageState, windowProgress } from './blueprintTimeline';
+import { DEMO_DOMAIN, clamp01, getStageState, windowProgress } from './blueprintTimeline';
 import { useSectionProgress } from './useSectionProgress';
 import BlueprintCanvas from './BlueprintCanvas';
 import './blueprint.css';
@@ -98,10 +98,49 @@ export default function BlueprintBuild() {
 
   const pathLengthsRef = useRef([]);
   const activeStepRef = useRef(3);
+  const lastTypedRef = useRef(-1);
 
   // SSR and initial mount render the complete static final state cleanly
   const [isAnimated, setIsAnimated] = useState(false);
   const [activeStep, setActiveStep] = useState(3);
+
+  const resetInlineStyles = useCallback(() => {
+    const styleTargets = [
+      progressLineRef.current,
+      mobileProgressRef.current,
+      ctaGroupRef.current,
+      captionRef.current,
+      frameClip.current,
+      gridBg.current,
+      liveDot.current,
+      desktopLayer.current,
+      mobileLayer.current,
+      blockNav.current,
+      blockHeroCopy.current,
+      skeletonGroup.current,
+      realCopyTitle.current,
+      realCopySub.current,
+      blockHeroBtn.current,
+      blockMedia.current,
+      photoMask.current,
+      blockCards.current,
+      blockFooter.current,
+      tapRing.current,
+      svgRoot.current,
+      tracer.current,
+      sheen.current,
+    ];
+    for (const el of styleTargets) {
+      if (el) el.removeAttribute('style');
+    }
+    for (const pathEl of paths.current) {
+      if (pathEl) pathEl.removeAttribute('style');
+    }
+    if (domainText.current) {
+      domainText.current.textContent = DEMO_DOMAIN;
+    }
+    lastTypedRef.current = -1;
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -113,13 +152,14 @@ export default function BlueprintBuild() {
       if (!allowMotion) {
         activeStepRef.current = 3;
         setActiveStep(3);
+        resetInlineStyles();
       }
     };
 
     syncPreference();
     mq.addEventListener('change', syncPreference);
     return () => mq.removeEventListener('change', syncPreference);
-  }, []);
+  }, [resetInlineStyles]);
 
   // Measure SVG path lengths once after mounting in animated mode
   useEffect(() => {
@@ -143,7 +183,10 @@ export default function BlueprintBuild() {
     }
 
     if (svgRoot.current) {
-      svgRoot.current.style.opacity = s.lineOpacity.toFixed(3);
+      const svgAlpha = isDesktop
+        ? s.lineOpacity * (1 - 0.72 * s.mobile)
+        : s.lineOpacity * (1 - 0.85 * s.fill);
+      svgRoot.current.style.opacity = svgAlpha.toFixed(3);
     }
 
     let tracerPath = null;
@@ -211,8 +254,78 @@ export default function BlueprintBuild() {
       photoMask.current.style.clipPath = `inset(${((1 - f2) * 100).toFixed(1)}% 0 0 0 round 10px)`;
     }
 
-    if (!isDesktop) {
+    // Phase 3: Desktop -> Mobile responsive morph (desktop) / tap highlight (mobile)
+    if (isDesktop) {
+      if (frameClip.current) {
+        const radius = (16 + s.mobile * 12).toFixed(1);
+        frameClip.current.style.clipPath = `inset(0 calc(${s.mobile.toFixed(4)} * max(0px, 50% - 200px)) 0 calc(${s.mobile.toFixed(4)} * max(0px, 50% - 200px)) round ${radius}px)`;
+      }
+      const mobMix = windowProgress(s.mobile, 0.3, 0.7);
+      if (desktopLayer.current) {
+        desktopLayer.current.style.opacity = (1 - mobMix).toFixed(3);
+      }
+      if (mobileLayer.current) {
+        mobileLayer.current.style.opacity = mobMix.toFixed(3);
+        mobileLayer.current.style.transform = 'none';
+      }
+      if (tapRing.current) {
+        const desktopTap = Math.sin(windowProgress(s.mobile, 0.75, 1) * Math.PI);
+        const pulse = desktopTap < 1e-12 ? 0 : desktopTap;
+        tapRing.current.style.opacity = pulse.toFixed(3);
+        tapRing.current.style.transform = `scale(${(0.94 + pulse * 0.12).toFixed(3)})`;
+      }
+    } else {
+      if (frameClip.current) {
+        frameClip.current.style.clipPath = 'inset(0 0 0 0 round 16px)';
+      }
+      if (desktopLayer.current) {
+        desktopLayer.current.style.opacity = '0';
+      }
       applyLiftFade(mobileLayer.current, s.fill);
+      if (tapRing.current) {
+        tapRing.current.style.opacity = s.tapHighlight.toFixed(3);
+        tapRing.current.style.transform = `scale(${(0.92 + s.tapHighlight * 0.14).toFixed(3)})`;
+      }
+    }
+
+    // Phase 4: Live domain typing (mutate DOM only when character count changes)
+    if (domainText.current && s.typedChars !== lastTypedRef.current) {
+      lastTypedRef.current = s.typedChars;
+      domainText.current.textContent = DEMO_DOMAIN.slice(0, s.typedChars);
+    }
+
+    if (liveDot.current) {
+      liveDot.current.style.opacity = s.liveDot.toFixed(3);
+      liveDot.current.style.transform = `scale(${(0.6 + 0.4 * s.liveDot).toFixed(3)})`;
+    }
+
+    if (sheen.current) {
+      if (s.sweep > 0 && s.sweep < 1) {
+        const sheenAlpha = Math.sin(s.sweep * Math.PI) * 0.55;
+        sheen.current.style.opacity = sheenAlpha.toFixed(3);
+        sheen.current.style.transform = `translate3d(${(-120 + s.sweep * 340).toFixed(1)}%, 0, 0) skewX(-22deg)`;
+      } else {
+        sheen.current.style.opacity = '0';
+      }
+    }
+
+    // CTAs & Caption link appear on Phase 4 (focus-within in CSS preserves keyboard reachability)
+    const ctaInteractive = s.cta > 0.25 ? 'auto' : 'none';
+    if (ctaGroupRef.current) {
+      applyLiftFade(ctaGroupRef.current, s.cta, 10);
+      ctaGroupRef.current.style.pointerEvents = ctaInteractive;
+    }
+    if (captionRef.current) {
+      applyLiftFade(captionRef.current, s.cta, 8);
+      captionRef.current.style.pointerEvents = ctaInteractive;
+    }
+
+    // Progress rails
+    if (progressLineRef.current) {
+      progressLineRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
+    }
+    if (mobileProgressRef.current) {
+      mobileProgressRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
     }
   }, []);
 
