@@ -596,7 +596,7 @@ export default function Kennisbank() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))',
                 gap: '2.25rem 3rem',
               }}
             >
