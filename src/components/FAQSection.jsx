@@ -1,11 +1,12 @@
 import React from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SmoothFaqList from './SmoothFaqList';
 
 export default function FAQSection() {
   const faqs = [
     {
-      question: 'Waarom werken jullie niet met WordPress of PHP templates?',
+      question: 'Waarom werkt Webvastgoed.nl niet met WordPress of PHP-templates?',
       answer: 'Traditionele WordPress en PHP websites zijn afhankelijk van tientallen losse plugins die regelmatig verouderen, de site vertragen of kwetsbaar maken voor aanvallen. Wij bouwen elke website met moderne React en Next.js websoftware. Daardoor laadt uw website direct, scoort deze hoger in Google en loopt u geen risico op lekke plugins.',
     },
     {
@@ -14,14 +15,14 @@ export default function FAQSection() {
     },
     {
       question: 'Hoe werken hosting, beveiliging en onderhoud na oplevering?',
-      answer: 'Wij koppelen het onderhoud bewust los van de bouwkosten zodat u nergens onnodig aan vastzit. Na de eenmalige bouw kunt u kiezen voor Onderhoud Basis (€ 49,- p/m voor snelle cloud hosting, SSL, back-ups en technische updates) of Onderhoud & Content (€ 89,- p/m inclusief doorlopende tekst- en fotowijzigingen). Wilt u geen onderhoud? Dan leveren wij de website op uw eigen hosting op tegen een eenmalige overdrachtstoeslag, zonder doorlopende support.',
+      answer: 'Wij koppelen het onderhoud bewust los van de bouwtarieven zodat u nergens onnodig aan vastzit. Na de eenmalige bouw kunt u kiezen voor Onderhoud Basis (€ 49,- p/m voor snelle cloud hosting, SSL, back-ups en technische updates) of Onderhoud & Content (€ 89,- p/m inclusief doorlopende tekst- en fotowijzigingen). Wilt u geen onderhoud? Dan leveren wij de website op uw eigen hosting op tegen een eenmalige overdrachtstoeslag, zonder doorlopende support.',
     },
     {
-      question: 'Bouwen jullie ook maatwerk webshops met iDEAL en Bancontact?',
+      question: 'Bouwt Webvastgoed.nl ook maatwerk webshops met iDEAL en Bancontact?',
       answer: 'Jazeker. Wij ontwikkelen snelle maatwerk webshops (zoals Pastry Company) met een eigen uitstraling, overzichtelijk productbeheer en directe betaling via iDEAL, Bancontact en creditcard. Beschikbaar vanaf € 1.950,- eenmalig.',
     },
     {
-      question: 'Voor welke branches bouwen jullie websites op maat?',
+      question: 'Voor welke branches bouwt Webvastgoed.nl websites op maat?',
       answer: 'Wij bouwen maatwerk websites voor uiteenlopende MKB en ZZP bedrijven in Nederland en België: van koeriersbedrijven en transport (zoals OnPoint Koeriers) en bouw en afbouwspecialisten (zoals Brökling Afbouw) tot webshops, zakelijke dienstverleners en internationale platforms.',
     },
     {
@@ -65,44 +66,22 @@ export default function FAQSection() {
           <h2 style={{ color: '#F5EFE4', marginBottom: '0.75rem' }}>
             Veelgestelde vragen vooraf
           </h2>
-          <p style={{ fontSize: '1.05rem', color: '#CBD5E1', lineHeight: 1.65 }}>
+          <p style={{ fontSize: '1.05rem', color: 'rgba(245, 239, 228, 0.76)', lineHeight: 1.65 }}>
             Heldere antwoorden over onze maatwerk aanpak, het verschil met standaard templates en onze tarieven.
           </p>
         </div>
 
-        {/* Centered Native <details> Exclusive Accordion */}
-        <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {faqs.map((faq, idx) => (
-            <details
-              key={idx}
-              className="faq-disclosure"
-              name="home-faq"
-              open={idx === 0}
-            >
-              <summary>
-                <span>{faq.question}</span>
-                <ChevronDown size={20} color="#C5A059" className="faq-chevron" />
-              </summary>
-              <div
-                style={{
-                  padding: '1.35rem 1.75rem 1.6rem 1.75rem',
-                  fontSize: '0.98rem',
-                  color: '#E2E8F0',
-                  lineHeight: 1.7,
-                }}
-              >
-                <p>{faq.answer}</p>
-              </div>
-            </details>
-          ))}
+        {/* Smooth Accessible FAQ Accordion */}
+        <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+          <SmoothFaqList items={faqs} defaultOpenIndex={0} />
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '2.5rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
+        <div style={{ textAlign: 'center', marginTop: '2.75rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
           <Link to="/faq" className="btn-secondary">
-            <span>Bekijk Alle Veelgestelde Vragen</span>
+            <span>Bekijk alle veelgestelde vragen</span>
           </Link>
           <Link to="/kennisbank" className="btn-primary">
-            <span>Naar Onze Kennisbank</span>
+            <span>Naar onze Kennisbank</span>
             <ArrowRight size={16} />
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import '../styles/subpages.css';
 
 /**
  * Accessible FAQ accordion using smooth grid-template-rows animation,
