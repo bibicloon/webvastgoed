@@ -1,0 +1,385 @@
+/* ============================================================
+   SHARED SUBPAGE EDITORIAL DESIGN SYSTEM
+   Fraunces headings, restrained gold, warm ivory contrast bands,
+   hairline dividers, zero card-in-card clutter.
+   ============================================================ */
+
+.sp-page {
+  background-color: #090e17;
+  color: #f5efe4;
+  min-height: 85vh;
+}
+
+/* Left-aligned Editorial Page Header (replaces centered photo template) */
+.sp-header {
+  background-color: #090e17;
+  padding-top: clamp(3.25rem, 6vw, 5.25rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  border-bottom: 1px solid rgba(245, 239, 228, 0.12);
+}
+
+.sp-header-inner {
+  max-width: 780px;
+}
+
+.sp-title {
+  color: #f5efe4;
+  font-size: clamp(2.15rem, 1.25rem + 2.7vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.sp-lead {
+  font-size: clamp(1.02rem, 0.96rem + 0.28vw, 1.125rem);
+  color: rgba(245, 239, 228, 0.78);
+  line-height: 1.62;
+  max-width: 58ch;
+  margin: 0;
+}
+
+/* Alternating Architectural Bands */
+.sp-band-dark {
+  background-color: #090e17;
+  color: #f5efe4;
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-bottom: 1px solid rgba(245, 239, 228, 0.12);
+}
+
+.sp-band-navy {
+  background-color: #0d1526;
+  color: #f5efe4;
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-bottom: 1px solid rgba(245, 239, 228, 0.12);
+}
+
+.sp-band-ivory {
+  background-color: #f5efe4;
+  color: #090e17;
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
+  border-bottom: 1px solid rgba(9, 14, 23, 0.12);
+}
+
+.sp-band-ivory h2,
+.sp-band-ivory h3,
+.sp-band-ivory h4 {
+  color: #090e17;
+}
+
+.sp-ivory-muted {
+  color: #2a3548;
+}
+
+.sp-ivory-link {
+  color: #8a6520;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sp-ivory-link:hover {
+  color: #6b4c14;
+}
+
+/* Editorial Section Heading */
+.sp-section-head {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.sp-section-head p {
+  color: rgba(245, 239, 228, 0.78);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-top: 0.65rem;
+}
+
+.sp-band-ivory .sp-section-head p {
+  color: #2a3548;
+}
+
+/* Single-Layer Surface Panel (Border OR subtle background, zero nested cards) */
+.sp-surface {
+  background-color: #10192d;
+  border: 1px solid rgba(245, 239, 228, 0.14);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.sp-surface--featured {
+  background-color: #121d33;
+  border: 1px solid rgba(197, 160, 89, 0.58);
+}
+
+/* Subtle Animation Helpers */
+@keyframes spSoftFade {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sp-config-fade {
+  animation: spSoftFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes spSelectPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.55);
+    border-color: #c5a059;
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(197, 160, 89, 0);
+  }
+}
+
+.sp-select-pulse {
+  animation: spSelectPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Smooth FAQ Accordion (grid-template-rows + plus/minus rotation + left gold hairline) */
+.sp-faq-list {
+  border-top: 1px solid rgba(245, 239, 228, 0.14);
+}
+
+.sp-faq-item {
+  border-bottom: 1px solid rgba(245, 239, 228, 0.14);
+}
+
+.sp-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0.25rem;
+  text-align: left;
+  color: #f5efe4;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.24rem);
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+  transition: color 0.22s ease;
+}
+
+.sp-faq-trigger:hover,
+.sp-faq-trigger[aria-expanded='true'] {
+  color: #f5efe4;
+}
+
+.sp-faq-plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.sp-faq-plus::before,
+.sp-faq-plus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background-color: rgba(245, 239, 228, 0.72);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.sp-faq-plus::before {
+  transform: translateY(-50%);
+}
+
+.sp-faq-plus::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.sp-faq-trigger[aria-expanded='true'] .sp-faq-plus::before {
+  background-color: var(--color-gold);
+}
+
+.sp-faq-trigger[aria-expanded='true'] .sp-faq-plus::after {
+  transform: translateY(-50%) rotate(0deg) scaleX(0);
+  opacity: 0;
+}
+
+.sp-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-faq-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.sp-faq-panel-inner {
+  overflow: hidden;
+}
+
+.sp-faq-answer {
+  margin: 0 0 1.35rem 0.25rem;
+  padding-left: 1.15rem;
+  border-left: 2px solid rgba(197, 160, 89, 0.65);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: rgba(245, 239, 228, 0.8);
+  max-width: 66ch;
+}
+
+/* Hairline Comparison / Specs Table (Unboxed) */
+.sp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.sp-table th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(245, 239, 228, 0.72);
+  border-bottom: 1px solid rgba(245, 239, 228, 0.2);
+}
+
+.sp-table td {
+  padding: 1rem;
+  font-size: 0.94rem;
+  color: rgba(245, 239, 228, 0.84);
+  border-bottom: 1px solid rgba(245, 239, 228, 0.1);
+  vertical-align: top;
+}
+
+.sp-table td:first-child {
+  font-weight: 600;
+  color: #f5efe4;
+}
+
+/* Gliding Filter Bar (Kennisbank) */
+.sp-filter-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  border-bottom: 1px solid rgba(245, 239, 228, 0.14);
+  padding-bottom: 0.55rem;
+  margin-bottom: 2.5rem;
+}
+
+.sp-filter-btn {
+  padding: 0.45rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(245, 239, 228, 0.64);
+  background: none;
+  transition: color 0.2s ease;
+}
+
+.sp-filter-btn:hover,
+.sp-filter-btn[aria-pressed='true'] {
+  color: #f5efe4;
+}
+
+.sp-filter-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background-color: var(--color-gold);
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+/* Kennisbank Article Warm Ivory Reading Layout + Sticky Desktop TOC */
+.kb-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.kb-toc {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .kb-article-layout {
+    grid-template-columns: minmax(0, 68ch) minmax(220px, 260px);
+    justify-content: space-between;
+  }
+
+  .kb-toc {
+    display: block;
+    position: sticky;
+    top: 6.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(9, 14, 23, 0.14);
+  }
+}
+
+.kb-toc-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2a3548;
+  margin-bottom: 0.85rem;
+}
+
+.kb-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.kb-toc-link {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(9, 14, 23, 0.62);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.kb-toc-link:hover,
+.kb-toc-link.is-current {
+  color: #090e17;
+  font-weight: 600;
+}
+
+.kb-toc-link.is-current {
+  color: #8a6520;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-config-fade,
+  .sp-select-pulse {
+    animation: none !important;
+  }
+
+  .sp-faq-panel,
+  .sp-faq-plus::before,
+  .sp-faq-plus::after,
+  .sp-filter-indicator {
+    transition: none !important;
+  }
+}

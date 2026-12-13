@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { KineticText, DiagonalArrow } from './MotionPrimitives';
 
 const PROJECT_OPTIONS = [
   {
     id: 'actie',
     label: 'Starter Website',
     sub: 'Tot 3 pagina’s (Portfolio Actie)',
-    priceLabel: '€\u00A0300,-',
+    pricePrefix: '',
+    priceValue: 300,
     priceNote: 'eenmalig excl. btw',
     timeline: '5 tot 7 werkdagen',
     includes: [
@@ -20,7 +22,8 @@ const PROJECT_OPTIONS = [
     id: 'bedrijfswebsite',
     label: 'Bedrijfswebsite',
     sub: 'Tot 8 pagina’s incl. uitgebreide SEO',
-    priceLabel: 'Vanaf €\u00A0950,-',
+    pricePrefix: 'Vanaf ',
+    priceValue: 950,
     priceNote: 'eenmalig excl. btw',
     timeline: '5 tot 10 werkdagen',
     includes: [
@@ -33,7 +36,8 @@ const PROJECT_OPTIONS = [
     id: 'webshop',
     label: 'Maatwerk Webshop',
     sub: 'Tot 50 producten incl. iDEAL',
-    priceLabel: 'Vanaf €\u00A01.950,-',
+    pricePrefix: 'Vanaf ',
+    priceValue: 1950,
     priceNote: 'eenmalig excl. btw',
     timeline: '10 tot 15 werkdagen',
     includes: [
@@ -46,7 +50,8 @@ const PROJECT_OPTIONS = [
     id: 'vernieuwen',
     label: 'Bestaande Site Vernieuwen',
     sub: 'Zonder downtime & SEO behoud',
-    priceLabel: 'Vanaf €\u00A0300,-',
+    pricePrefix: 'Vanaf ',
+    priceValue: 300,
     priceNote: 'eenmalig excl. btw (tot 3 pag.)',
     timeline: '5 tot 10 werkdagen',
     contactParam: 'bedrijfswebsite',
@@ -62,22 +67,28 @@ const MAINTENANCE_OPTIONS = [
   {
     id: 'onderhoud-basis',
     label: 'Onderhoud Basis',
-    price: '€\u00A049,- p/m',
+    priceValue: 49,
     desc: 'Europese cloud hosting, SSL, dagelijkse back-ups & updates',
   },
   {
     id: 'onderhoud-content',
     label: 'Onderhoud & Content',
-    price: '€\u00A089,- p/m',
+    priceValue: 89,
     desc: 'Alles uit Basis + doorlopende tekst-, foto- & projectwijzigingen',
   },
   {
     id: 'eigen-hosting',
     label: 'Eigen Hosting',
-    price: '€\u00A00,- p/m',
+    priceValue: 0,
     desc: 'Oplevering op eigen server (eenmalige overdrachtstoeslag)',
   },
 ];
+
+const formatDutchNumber = (num) =>
+  String(Math.round(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+const formatBuildPrice = (prefix, value) => `${prefix}€\u00A0${formatDutchNumber(value)},-`;
+const formatMaintPrice = (value) => `€\u00A0${Math.round(value)},- p/m`;
 
 export default function PackageConfigurator() {
   const [selectedProject, setSelectedProject] = useState('bedrijfswebsite');
@@ -87,22 +98,80 @@ export default function PackageConfigurator() {
   const maint = MAINTENANCE_OPTIONS.find((m) => m.id === selectedMaintenance) || MAINTENANCE_OPTIONS[1];
   const targetParam = proj.contactParam || proj.id;
 
+  const priceRef = useRef(null);
+  const maintRef = useRef(null);
+  const prevValuesRef = useRef({
+    mounted: false,
+    build: proj.priceValue,
+    maint: maint.priceValue,
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const prev = prevValuesRef.current;
+
+    if (!prev.mounted) {
+      prev.mounted = true;
+      prev.build = proj.priceValue;
+      prev.maint = maint.priceValue;
+      return undefined;
+    }
+
+    const fromBuild = prev.build;
+    const toBuild = proj.priceValue;
+    const fromMaint = prev.maint;
+    const toMaint = maint.priceValue;
+
+    prev.build = toBuild;
+    prev.maint = toMaint;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (priceRef.current) {
+        priceRef.current.textContent = formatBuildPrice(proj.pricePrefix, toBuild);
+      }
+      if (maintRef.current) {
+        maintRef.current.textContent = formatMaintPrice(toMaint);
+      }
+      return undefined;
+    }
+
+    let rafId = 0;
+    const durationMs = 360;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      if (priceRef.current) {
+        const curBuild = fromBuild + (toBuild - fromBuild) * eased;
+        priceRef.current.textContent = formatBuildPrice(proj.pricePrefix, curBuild);
+      }
+      if (maintRef.current) {
+        const curMaint = fromMaint + (toMaint - fromMaint) * eased;
+        maintRef.current.textContent = formatMaintPrice(curMaint);
+      }
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [proj.priceValue, proj.pricePrefix, maint.priceValue]);
+
   return (
-    <section
-      aria-labelledby="configurator-heading"
-      style={{
-        marginBottom: '4rem',
-        backgroundColor: '#0D1526',
-        border: '1px solid rgba(197, 160, 89, 0.34)',
-        borderRadius: '12px',
-        padding: 'clamp(1.75rem, 4vw, 2.75rem)',
-      }}
-    >
-      <div style={{ marginBottom: '2rem', paddingBottom: '1.35rem', borderBottom: '1px solid rgba(148, 163, 184, 0.16)' }}>
-        <h2 id="configurator-heading" style={{ color: '#F5EFE4', fontSize: 'clamp(1.45rem, 2.1vw, 2rem)', marginBottom: '0.45rem' }}>
+    <section aria-labelledby="configurator-heading">
+      <div className="sp-section-head">
+        <h2 id="configurator-heading" style={{ color: '#F5EFE4' }}>
           Stel uw website &amp; onderhoud samen
         </h2>
-        <p style={{ color: '#CBD5E1', fontSize: '0.98rem', lineHeight: 1.65 }}>
+        <p>
           Kies uw type project en gewenste onderhoudsvorm voor een directe, transparante prijsindicatie en oplevertijd.
         </p>
       </div>
@@ -111,18 +180,16 @@ export default function PackageConfigurator() {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: '2.25rem',
+          gap: 'clamp(1.75rem, 3.5vw, 3rem)',
           alignItems: 'start',
         }}
       >
-        {/* Left: Interactive 2-Step Selection */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.85rem' }}>
-          {/* Step 1 */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <div>
-            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#C5A059', marginBottom: '0.85rem' }}>
+            <div style={{ fontSize: '0.94rem', fontWeight: 600, color: 'rgba(245, 239, 228, 0.88)', marginBottom: '0.85rem' }}>
               Wat wilt u laten bouwen of vernieuwen?
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '0.75rem' }}>
               {PROJECT_OPTIONS.map((opt) => {
                 const active = selectedProject === opt.id;
                 return (
@@ -134,16 +201,16 @@ export default function PackageConfigurator() {
                     style={{
                       textAlign: 'left',
                       padding: '0.95rem 1.05rem',
-                      borderRadius: '8px',
-                      border: active ? '1px solid #C5A059' : '1px solid rgba(148, 163, 184, 0.2)',
-                      backgroundColor: active ? 'rgba(197, 160, 89, 0.14)' : '#090E17',
+                      borderRadius: '10px',
+                      border: active ? '1px solid rgba(197, 160, 89, 0.72)' : '1px solid rgba(245, 239, 228, 0.14)',
+                      backgroundColor: active ? 'rgba(197, 160, 89, 0.1)' : '#10192D',
                       color: '#F5EFE4',
                     }}
                   >
-                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: active ? '#C5A059' : '#F5EFE4', marginBottom: '0.2rem' }}>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: active ? '#C5A059' : '#F5EFE4', marginBottom: '0.2rem' }}>
                       {opt.label}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#CBD5E1', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '0.82rem', color: 'rgba(245, 239, 228, 0.7)', lineHeight: 1.4 }}>
                       {opt.sub}
                     </div>
                   </button>
@@ -152,9 +219,8 @@ export default function PackageConfigurator() {
             </div>
           </div>
 
-          {/* Step 2 */}
           <div>
-            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#C5A059', marginBottom: '0.85rem' }}>
+            <div style={{ fontSize: '0.94rem', fontWeight: 600, color: 'rgba(245, 239, 228, 0.88)', marginBottom: '0.85rem' }}>
               Kies uw gewenste hosting &amp; onderhoud (losgekoppeld)
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
@@ -169,9 +235,9 @@ export default function PackageConfigurator() {
                     style={{
                       textAlign: 'left',
                       padding: '0.9rem 1.1rem',
-                      borderRadius: '8px',
-                      border: active ? '1px solid #C5A059' : '1px solid rgba(148, 163, 184, 0.2)',
-                      backgroundColor: active ? 'rgba(197, 160, 89, 0.14)' : '#090E17',
+                      borderRadius: '10px',
+                      border: active ? '1px solid rgba(197, 160, 89, 0.72)' : '1px solid rgba(245, 239, 228, 0.14)',
+                      backgroundColor: active ? 'rgba(197, 160, 89, 0.1)' : '#10192D',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -179,15 +245,15 @@ export default function PackageConfigurator() {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: active ? '#C5A059' : '#F5EFE4' }}>
+                      <div style={{ fontSize: '0.94rem', fontWeight: 600, color: active ? '#C5A059' : '#F5EFE4' }}>
                         {opt.label}
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#CBD5E1', marginTop: '0.15rem' }}>
+                      <div style={{ fontSize: '0.82rem', color: 'rgba(245, 239, 228, 0.7)', marginTop: '0.15rem' }}>
                         {opt.desc}
                       </div>
                     </div>
-                    <span className="tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#F5EFE4', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                      {opt.price}
+                    <span className="tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 600, color: '#F5EFE4', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      {formatMaintPrice(opt.priceValue)}
                     </span>
                   </button>
                 );
@@ -196,19 +262,11 @@ export default function PackageConfigurator() {
           </div>
         </div>
 
-        {/* Right: Live Price & Scope Readout */}
-        <div
-          style={{
-            backgroundColor: '#090E17',
-            border: '1px solid rgba(197, 160, 89, 0.35)',
-            borderRadius: '10px',
-            padding: 'clamp(1.5rem, 3vw, 2rem)',
-          }}
-        >
-          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>
+        <div className="sp-surface">
+          <div style={{ fontSize: '0.84rem', fontWeight: 500, color: 'rgba(245, 239, 228, 0.68)', marginBottom: '0.35rem' }}>
             Uw geselecteerde configuratie
           </div>
-          <h3 style={{ fontSize: '1.45rem', color: '#F5EFE4', marginBottom: '1.25rem' }}>
+          <h3 style={{ fontSize: '1.48rem', color: '#F5EFE4', marginBottom: '1.25rem' }}>
             {proj.label} + {maint.label}
           </h3>
 
@@ -217,40 +275,48 @@ export default function PackageConfigurator() {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '1rem',
-              padding: '1.1rem 0',
-              borderTop: '1px solid rgba(148, 163, 184, 0.16)',
-              borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
-              marginBottom: '1.25rem',
+              padding: '1.15rem 0',
+              borderTop: '1px solid rgba(245, 239, 228, 0.12)',
+              borderBottom: '1px solid rgba(245, 239, 228, 0.12)',
+              marginBottom: '1.35rem',
             }}
           >
             <div>
-              <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginBottom: '0.25rem' }}>Bouwinvestering</div>
-              <div className="font-serif tabular-nums" style={{ fontSize: '1.55rem', fontWeight: 700, color: '#C5A059', lineHeight: 1.15 }}>
-                {proj.priceLabel}
+              <div style={{ fontSize: '0.8rem', color: 'rgba(245, 239, 228, 0.68)', marginBottom: '0.25rem' }}>
+                Bouwinvestering
               </div>
-              <div style={{ fontSize: '0.76rem', color: '#94A3B8', marginTop: '0.2rem' }}>{proj.priceNote}</div>
+              <div ref={priceRef} className="font-serif tabular-nums" style={{ fontSize: 'clamp(1.45rem, 2.1vw, 1.78rem)', fontWeight: 500, color: '#F5EFE4', lineHeight: 1.15 }}>
+                {formatBuildPrice(proj.pricePrefix, proj.priceValue)}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: 'rgba(245, 239, 228, 0.66)', marginTop: '0.25rem' }}>
+                {proj.priceNote}
+              </div>
             </div>
             <div>
-              <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginBottom: '0.25rem' }}>Onderhoud &amp; levertijd</div>
-              <div className="font-serif tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#F5EFE4', lineHeight: 1.2 }}>
-                {maint.price}
+              <div style={{ fontSize: '0.8rem', color: 'rgba(245, 239, 228, 0.68)', marginBottom: '0.25rem' }}>
+                Onderhoud en levertijd
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#CBD5E1', marginTop: '0.25rem' }}>Live in {proj.timeline}</div>
+              <div ref={maintRef} className="font-serif tabular-nums" style={{ fontSize: 'clamp(1.3rem, 1.8vw, 1.52rem)', fontWeight: 500, color: '#F5EFE4', lineHeight: 1.2 }}>
+                {formatMaintPrice(maint.priceValue)}
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'rgba(245, 239, 228, 0.72)', marginTop: '0.25rem' }}>
+                Live in {proj.timeline}
+              </div>
             </div>
           </div>
 
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.65rem' }}>
+          <ul key={proj.id} className="sp-config-fade" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', marginBottom: '1.75rem' }}>
             {proj.includes.map((inc, idx) => (
-              <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.9rem', color: '#E2E8F0', lineHeight: 1.5 }}>
-                <Check size={16} color="#C5A059" style={{ flexShrink: 0, marginTop: '3px' }} />
+              <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', fontSize: '0.92rem', color: 'rgba(245, 239, 228, 0.84)', lineHeight: 1.5 }}>
+                <Check size={16} color="rgba(245, 239, 228, 0.72)" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <span>{inc}</span>
               </li>
             ))}
           </ul>
 
-          <Link to={`/contact?pakket=${targetParam}`} className="btn-primary" style={{ width: '100%' }}>
-            <span>Vrijblijvend voorstel aanvragen</span>
-            <ArrowRight size={16} />
+          <Link to={`/contact?pakket=${targetParam}`} className="btn-primary kinetic-trigger" style={{ width: '100%' }}>
+            <KineticText>Vrijblijvend voorstel aanvragen</KineticText>
+            <DiagonalArrow size={16} color="#090E17" />
           </Link>
         </div>
       </div>
