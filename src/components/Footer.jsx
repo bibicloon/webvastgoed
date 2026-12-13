@@ -42,7 +42,7 @@ export default function Footer() {
               </div>
               <span
                 style={{
-                  fontFamily: 'var(--font-serif)',
+                  fontFamily: 'var(--font-logo)',
                   fontSize: '1.3rem',
                   fontWeight: 700,
                   color: '#F5EFE4',

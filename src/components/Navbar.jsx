@@ -1,10 +1,40 @@
-import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
 import { KineticText, DiagonalArrow } from './MotionPrimitives';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navRef = useRef(null);
+  const indicatorRef = useRef(null);
+
+  const moveIndicatorToEl = useCallback((el) => {
+    const indicator = indicatorRef.current;
+    if (!indicator) return;
+    if (!el) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const left = el.offsetLeft;
+    const width = el.offsetWidth;
+    indicator.style.opacity = '1';
+    indicator.style.transform = `translate3d(${left}px, 0, 0) scaleX(${width})`;
+  }, []);
+
+  const syncActiveIndicator = useCallback(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+    const activeEl = navEl.querySelector('a[aria-current="page"]');
+    moveIndicatorToEl(activeEl);
+  }, [moveIndicatorToEl]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    syncActiveIndicator();
+    window.addEventListener('resize', syncActiveIndicator, { passive: true });
+    return () => window.removeEventListener('resize', syncActiveIndicator);
+  }, [pathname, syncActiveIndicator]);
 
   const navLinks = [
     { name: 'Portfolio', path: '/portfolio' },
@@ -52,19 +82,19 @@ export default function Navbar() {
               flexShrink: 0,
               borderRadius: '6px',
               backgroundColor: '#16223B',
-              border: '1px solid rgba(197, 160, 89, 0.65)',
+              border: '1px solid rgba(245, 239, 228, 0.2)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Building2 size={20} color="#C5A059" />
+            <Building2 size={20} color="#F5EFE4" />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <span
               className="wv-logo-wordmark"
               style={{
-                fontFamily: 'var(--font-serif)',
+                fontFamily: 'var(--font-logo)',
                 fontSize: 'clamp(1.06rem, 3.4vw, 1.35rem)',
                 fontWeight: 700,
                 letterSpacing: '0.025em',
@@ -91,27 +121,36 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Multi-Page Navigation (Dual-Layer Vertical Slot-Roll Links) */}
-        <nav className="desktop-nav" aria-label="Hoofdnavigatie" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+        {/* Desktop Multi-Page Navigation (Dual-Layer Vertical Slot-Roll Links + Gliding Gold Underline) */}
+        <nav
+          ref={navRef}
+          className="desktop-nav"
+          aria-label="Hoofdnavigatie"
+          onMouseLeave={syncActiveIndicator}
+          style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}
+        >
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               className="kinetic-trigger"
+              onMouseEnter={(e) => moveIndicatorToEl(e.currentTarget)}
+              onFocus={(e) => moveIndicatorToEl(e.currentTarget)}
+              onBlur={syncActiveIndicator}
               style={({ isActive }) => ({
                 fontSize: '0.88rem',
                 fontWeight: 600,
-                color: isActive ? '#C5A059' : '#E2E8F0',
-                borderBottom: isActive ? '2px solid #C5A059' : '2px solid transparent',
-                paddingBottom: '0.25rem',
+                color: isActive ? '#F5EFE4' : '#CBD5E1',
+                paddingBottom: '0.32rem',
                 textDecoration: 'none',
-                transition: 'color 0.22s ease, border-color 0.22s ease',
+                transition: 'color 0.22s ease',
                 whiteSpace: 'nowrap',
               })}
             >
               <KineticText>{link.name}</KineticText>
             </NavLink>
           ))}
+          <span ref={indicatorRef} className="desktop-nav-indicator" aria-hidden="true" />
         </nav>
 
         {/* CTA Button + Studio Mobile Toggle */}
@@ -138,7 +177,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen((open) => !open)}
             style={{
               background: 'rgba(22, 34, 59, 0.85)',
-              border: '1px solid rgba(197, 160, 89, 0.45)',
+              border: '1px solid rgba(245, 239, 228, 0.22)',
               borderRadius: '999px',
               color: '#F5EFE4',
               cursor: 'pointer',

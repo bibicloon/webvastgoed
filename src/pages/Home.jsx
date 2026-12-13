@@ -1,18 +1,31 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSection from '../components/FAQSection';
+import HeroSpecsRail from '../components/HeroSpecsRail';
 import BlueprintBuild from '../components/blueprint/BlueprintBuild';
+import PortfolioShowcase from '../components/PortfolioShowcase';
 import {
   Reveal,
   KineticText,
   DiagonalArrow,
   handleSpotlightMove,
 } from '../components/MotionPrimitives';
-import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
 
-const LIVE_PROJECT_IDS = new Set(['onpoint', 'smartstops']);
+const handleMagneticMove = (e) => {
+  if (e.pointerType !== 'mouse' || typeof window === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+  const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+  el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+};
+
+const handleMagneticLeave = (e) => {
+  e.currentTarget.style.transform = 'translate3d(0, 0, 0)';
+};
 
 export default function Home() {
   const homeSchema = {
@@ -57,35 +70,37 @@ export default function Home() {
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(96deg, rgba(9, 14, 23, 0.92) 0%, rgba(9, 14, 23, 0.74) 38%, rgba(9, 14, 23, 0.24) 68%, rgba(9, 14, 23, 0.14) 100%), linear-gradient(180deg, rgba(9, 14, 23, 0.42) 0%, rgba(9, 14, 23, 0.04) 44%, rgba(9, 14, 23, 0.88) 92%, rgba(9, 14, 23, 0.98) 100%)',
+              'linear-gradient(96deg, rgba(9, 14, 23, 0.94) 0%, rgba(9, 14, 23, 0.78) 42%, rgba(9, 14, 23, 0.44) 72%, rgba(9, 14, 23, 0.34) 100%), linear-gradient(180deg, rgba(9, 14, 23, 0.48) 0%, rgba(9, 14, 23, 0.12) 44%, rgba(9, 14, 23, 0.9) 92%, rgba(9, 14, 23, 0.98) 100%)',
           }}
         />
 
         <div className="container luxury-hero-content home-hero-inner">
-          {/* Monumental Left Editorial Statement — Right half stays 100% open for the architectural pavilion */}
+          {/* Monumental Left Editorial Statement — Right half stays quiet for architectural depth */}
           <div className="home-hero-stage">
             <h1 className="home-hero-title">
-              Een snelle website
-              <br />
-              die klanten oplevert.
+              <span className="hero-line-mask">
+                <span className="hero-line-inner" style={{ '--line-delay': '0ms' }}>
+                  Een snelle website
+                </span>
+              </span>
+              <span className="hero-line-mask">
+                <span className="hero-line-inner" style={{ '--line-delay': '80ms' }}>
+                  die klanten oplevert.
+                </span>
+              </span>
             </h1>
 
-            <div
-              className="hero-rule-draw"
-              style={{
-                width: '84px',
-                height: '2px',
-                backgroundColor: '#C5A059',
-                margin: '1.5rem 0 1.6rem',
-              }}
-            />
-
             <p className="home-hero-lead hero-reveal">
-              Wij bouwen maatwerk websites en webshops die direct laden, er op elke telefoon strak uitzien en u echt aanvragen opleveren. Zonder trage WordPress-templates of verplichte contracten. Binnen 5 tot 10 werkdagen live, vanaf €&nbsp;300,- eenmalig.
+              Maatwerk websites en webshops zonder trage templates of verplichte contracten. Binnen 5 tot 10 werkdagen live op uw eigen domein, vanaf €&nbsp;300,- eenmalig.
             </p>
 
             <div className="hero-btn-group hero-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-              <Link to="/investeringsplannen" className="btn-primary kinetic-trigger">
+              <Link
+                to="/investeringsplannen"
+                className="btn-primary btn-magnetic kinetic-trigger"
+                onPointerMove={handleMagneticMove}
+                onPointerLeave={handleMagneticLeave}
+              >
                 <KineticText>Bekijk Tarieven &amp; Keuzehulp</KineticText>
                 <DiagonalArrow size={17} color="#090E17" />
               </Link>
@@ -96,187 +111,15 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Integrated Architectural Bottom Rail (anchored cleanly inside hero, zero decorative symbols) */}
-          <div className="home-hero-rail">
-            <div className="home-hero-specs" aria-label="Kernfeiten Webvastgoed">
-              {[
-                { value: 'Vanaf €\u00A0300,-', label: 'Tijdelijke Portfolio Actie' },
-                { value: '5–10 werkdagen', label: 'Compleet live op uw domein' },
-                { value: '100% Maatwerk', label: 'Zonder WordPress of plugins' },
-                { value: '100% Eigendom', label: 'Geen verplichte contracten' },
-              ].map((item) => (
-                <div key={item.value} className="home-hero-spec-item">
-                  <span className="font-serif tabular-nums home-hero-spec-val">{item.value}</span>
-                  <span className="home-hero-spec-label">{item.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <HeroSpecsRail />
         </div>
       </section>
 
       {/* 2. VAN BLAUWDRUK TOT LIVE WEBSITE (Scroll Story) */}
       <BlueprintBuild />
 
-      {/* 3. FLAGSHIP PORTFOLIO SHOWCASE (Gallery Stone Backdrop) */}
-      <section
-        className="luxury-hero-band"
-        style={{
-          color: '#F5EFE4',
-          padding: 'clamp(4rem, 7vw, 6.25rem) 0',
-          borderBottom: '1px solid rgba(197, 160, 89, 0.22)',
-        }}
-      >
-        <div
-          className="luxury-hero-bg"
-          data-parallax="0.14"
-          aria-hidden="true"
-          style={{
-            backgroundImage: `url('/assets/hero_portfolio_luxury.jpg')`,
-            backgroundPosition: 'center center',
-            opacity: 0.42,
-          }}
-        />
-        <div
-          className="luxury-hero-scrim"
-          aria-hidden="true"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(9, 14, 23, 0.92) 0%, rgba(12, 19, 34, 0.74) 48%, rgba(9, 14, 23, 0.95) 100%)',
-          }}
-        />
-        <div className="container luxury-hero-content">
-          <Reveal variant="up">
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                gap: '1.5rem',
-                marginBottom: '3rem',
-              }}
-            >
-              <div style={{ maxWidth: '640px' }}>
-                <h2 style={{ color: '#F5EFE4', marginBottom: '0.7rem' }}>
-                  Recente projecten uit ons portfolio
-                </h2>
-                <p style={{ color: '#CBD5E1', fontSize: '1.02rem', lineHeight: 1.65 }}>
-                  Van zakelijk spoedtransport en internationale routeplanners tot luxe webshops en vakbedrijven. Elk ontwerp is vanaf een leeg canvas gebouwd.
-                </p>
-              </div>
-              <Link to="/portfolio" className="arch-link kinetic-trigger" style={{ fontSize: '0.96rem' }}>
-                <KineticText>Alle cases &amp; technische details</KineticText>
-                <DiagonalArrow size={16} color="#C5A059" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <div
-            className="portfolio-grid-2col"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))',
-              gap: '2.25rem',
-            }}
-          >
-            {PORTFOLIO_PROJECTS.map((project, idx) => {
-              const isLive = LIVE_PROJECT_IDS.has(project.id);
-              return (
-                <Reveal key={project.id} variant="curtain" delay={(idx % 2) * 90}>
-                  <Link
-                    to="/portfolio"
-                    className="portfolio-card spotlight-card"
-                    onMouseMove={handleSpotlightMove}
-                    style={{
-                      backgroundColor: '#0D1526',
-                      border: '1px solid rgba(197, 160, 89, 0.24)',
-                      borderRadius: '12px',
-                      overflow: 'hidden',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      height: '100%',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', backgroundColor: '#090E17' }}>
-                      <img
-                        src={project.image}
-                        alt={`${project.title} website op laptop, telefoon en tablet`}
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="853"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
-                    </div>
-                    <div style={{ padding: 'clamp(1.35rem, 3vw, 1.9rem)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                          <span style={{ fontSize: '0.8rem', color: '#C5A059', fontWeight: 600 }}>
-                            {project.category}
-                          </span>
-                          <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.4rem',
-                              fontSize: '0.76rem',
-                              fontWeight: 600,
-                              color: isLive ? '#86EFAC' : '#94A3B8',
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {isLive && (
-                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22C55E' }} />
-                            )}
-                            {isLive ? 'Live' : 'Showcase'}
-                          </span>
-                        </div>
-                        <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.65rem)', color: '#F5EFE4', marginBottom: '0.55rem' }}>
-                          {project.title}
-                        </h3>
-                        <p style={{ fontSize: '0.95rem', color: '#CBD5E1', lineHeight: 1.65, marginBottom: '1.35rem' }}>
-                          {project.summary}
-                        </p>
-                      </div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '1rem',
-                          paddingTop: '1rem',
-                          borderTop: '1px solid rgba(148, 163, 184, 0.14)',
-                          fontSize: '0.86rem',
-                        }}
-                      >
-                        <span style={{ color: '#94A3B8', fontWeight: 500 }}>
-                          {project.techSpecs[0]}
-                        </span>
-                        <span
-                          style={{
-                            color: '#C5A059',
-                            fontWeight: 600,
-                            whiteSpace: 'nowrap',
-                            flexShrink: 0,
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.35rem',
-                          }}
-                        >
-                          <span>Case bekijken</span>
-                          <ArrowRight size={15} className="card-arrow" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 3. INTERACTIEVE PORTFOLIO SHOWCASE */}
+      <PortfolioShowcase />
 
       {/* 5. WARME IVORY EDITORIAL FILOSOFIE SECTIE (Architecturaal contrast-ritme) */}
       <section
