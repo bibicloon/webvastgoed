@@ -1190,4 +1190,398 @@ export const KENNISBANK_ARTICLES = [
     ctaTitle: 'Als ZZP’er binnen 7 dagen professioneel online voor € 300,-?',
     ctaText: 'Vertel ons kort wat u doet en ontvang vandaag nog een vrijblijvend voorstel voor uw nieuwe zakelijke website.',
   },
+  {
+    slug: 'seo-uitbesteden-kosten-mkb',
+    category: 'SEO & Vindbaarheid',
+    readTime: '7 min leestijd',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    image: 'https://www.webvastgoed.nl/assets/hero_modern_lounge.jpg',
+    imageAlt: 'Overzichtelijke architectuur als metafoor voor een duurzaam SEO-fundament door Webvastgoed.nl',
+    title: 'Wat kost SEO uitbesteden voor het MKB in 2026? (Transparant overzicht)',
+    metaTitle: 'Wat Kost SEO Uitbesteden MKB? (€ 149+)',
+    metaDesc: 'Wat kost SEO uitbesteden voor het MKB? Vergelijk vaste SEO-pakketten vanaf € 149,- p/m met uurtarieven van traditionele bureaus (€ 850 tot € 2.500 p/m).',
+    keywords: 'seo uitbesteden kosten, wat kost seo per maand, seo pakketten mkb, zoekmachine optimalisatie kosten, seo bureau tarieven',
+    excerpt: 'De tarieven voor zoekmachineoptimalisatie lopen uiteen van enkele honderden euro’s tot duizenden euro’s per maand. Bekijk waar u precies voor betaalt en welk SEO-pakket past bij een MKB-bedrijf.',
+    intro: 'SEO uitbesteden kost voor een MKB-bedrijf in Nederland gemiddeld tussen de € 149,- en € 2.500,- per maand, afhankelijk van uw concurrentie, regio en of u kiest voor een compacte specialist of een groot marketingbureau met accountmanagers. Bij Webvastgoed.nl starten vaste SEO-pakketten vanaf € 149,- per maand (SEO Start), € 299,- per maand (SEO Grow) en € 549,- per maand (SEO Dominate), zonder langlopende contracten.',
+    sections: [
+      {
+        heading: 'Waarom verschillen SEO-tarieven zo sterk tussen bureaus?',
+        paragraphs: [
+          'Wie offertes opvraagt bij drie SEO-partijen krijgt vaak drie heel verschillende bedragen terug. Dat prijsverschil zit zelden in geheime zoekmachine-trucs, maar vooral in vaste bureaukosten en hoe schoon de website eronder gebouwd is.',
+          'Grote bureaus rekenen met meerdere lagen: een accountmanager, een projectmanager, een tekstschrijver en een developer die op een trage WordPress-site uren kwijt is aan losse plugins en laadsnelheid. Bij Webvastgoed.nl schakelt u rechtstreeks met de bouwer op een snelle React & Next.js basis, waardoor het budget direct gaat naar inhoud, landingspagina’s en autoriteit.',
+        ],
+      },
+      {
+        heading: 'Vergelijking: Freelancer vs. Webvastgoed.nl vs. Traditioneel SEO-bureau',
+        paragraphs: [
+          'Onderstaande tabel zet de gangbare opties en maandtarieven op de Nederlandse markt overzichtelijk naast elkaar:',
+        ],
+        table: {
+          caption: 'Indicatieve vergelijking van SEO-tarieven en dienstverlening voor Nederlandse MKB-bedrijven in 2026',
+          headers: ['Onderdeel', 'Losse Freelancer', 'Webvastgoed.nl (€ 149,- tot € 549,-)', 'Traditioneel Bureau'],
+          rows: [
+            ['Maandelijkse investering', '€ 350,- tot € 750,- p/m', '€ 149,- (Start), € 299,- (Grow) of € 549,- (Dominate)', '€ 850,- tot € 2.500,- p/m'],
+            ['Eenmalige setup', 'Vaak € 500,- tot € 1.200,-', '€ 299,- (Start), € 499,- (Grow) of inbegrepen (Dominate)', '€ 1.250,- tot € 3.500,-'],
+            ['Technische aanpassingen', 'Alleen advies; eigen bouwer nodig', 'Direct doorgevoerd in uw code en Schema.org', 'Aparte urenfacturen voor developer'],
+            ['Rapportage & sturing', 'Wisselend, vaak los document', 'Google Search Console + heldere maandupdate', 'Uitgebreide vergaderingen en PDF-rapporten'],
+            ['Contractduur', 'Meestal per opdracht', 'Flexibel maandelijks opzegbaar na opstart', 'Vaak 6 tot 12 maanden vast'],
+          ],
+        },
+      },
+      {
+        heading: 'Wat krijgt u concreet bij SEO Start, Grow en Dominate?',
+        paragraphs: [
+          'Elke ondernemer heeft een ander doel. Een lokale elektricien zoekt vooral aanvragen uit omliggende plaatsen, terwijl een groothandel of advieskantoor landelijk wil scoren op meerdere diensten.',
+        ],
+        bullets: [
+          'SEO Start (€ 149,- p/m, eenmalige setup € 299,-): technische SEO-check, zoekwoordenonderzoek voor uw branche, geoptimaliseerde paginatitels, H1/H2-structuur, interne links en inrichting van Google Search Console.',
+          'SEO Grow (€ 299,- p/m, eenmalige setup € 499,-): alles uit Start, aangevuld met nieuwe gerichte SEO-landingspagina’s, doorlopende contentoptimalisatie en regionale concurrentieanalyse.',
+          'SEO Dominate (€ 549,- p/m, SEO-setup inbegrepen): meerdere nieuwe landingspagina’s per maand, actieve linkbuilding, conversie-optimalisatie en een maandelijkse persoonlijke strategiesessie.',
+        ],
+      },
+      {
+        heading: 'Wanneer loont SEO uitbesteden en wanneer nog niet?',
+        paragraphs: [
+          'SEO heeft weinig zin als potentiële klanten u wel vinden in Google, maar daarna afhaken op een onduidelijke of trage website. Zorg eerst dat uw basis klopt: een snelle mobiele weergave, heldere diensten en een makkelijk te vinden telefoonnummer of aanvraagformulier.',
+          'Staat die basis eenmaal goed? Dan verdient een maandelijkse SEO-investering van € 149,- tot € 299,- zich voor de meeste vakbedrijven, installateurs, transporteurs en zakelijke dienstverleners al terug zodra er per maand één of twee extra vaste opdrachten via Google binnenkomen.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Moet ik eerst een nieuwe website via Webvastgoed.nl hebben voor SEO?',
+        a: 'Dat helpt wel voor de maximale snelheid, maar wij begeleiden ook bestaande websites. Tijdens de eenmalige setup kijken wij direct of uw huidige site technisch snel genoeg is of dat vernieuwen verstandiger is voordat u maandelijks investeert.',
+      },
+      {
+        q: 'Zit ik bij Webvastgoed.nl vast aan een jaarcontract voor SEO?',
+        a: 'Nee. Wij werken helder per maand. Wel geven wij eerlijk aan dat organische posities in Google gemiddeld 2 tot 6 maanden nodig hebben om stevig te groeien en door te pakken.',
+      },
+      {
+        q: 'Hoe controleer ik zelf of de investering nieuwe bezoekers oplevert?',
+        a: 'U krijgt altijd toegang tot uw eigen Google Search Console en Analytics. Zo ziet u zelf op welke zoektermen uw bedrijf stijgt, hoeveel vertoningen u behaalt en hoeveel bezoekers naar uw site doorklikken.',
+      },
+    ],
+    relatedLinks: [
+      { to: '/digitale-groei', label: 'Bekijk alle drie de SEO-pakketten (Start, Grow en Dominate) op een rij' },
+      { to: '/kennisbank/hoe-lang-duurt-seo-resultaat', label: 'Lees ook: Hoe lang duurt het voordat SEO resultaat oplevert? (Maand 1 tot 6)' },
+      { to: '/kennisbank/seo-of-google-ads-rendement', label: 'Vergelijk: SEO of Google Ads, wat levert op termijn meer op?' },
+    ],
+    ctaPackage: 'seo-grow',
+    ctaTitle: 'Weten welk SEO-pakket past bij uw regio en branche?',
+    ctaText: 'Stuur uw website of bedrijfsnaam door. Wij kijken vrijblijvend waar de snelste kansen liggen in Google.',
+  },
+  {
+    slug: 'lokale-seo-hoger-in-google-maps',
+    category: 'SEO & Vindbaarheid',
+    readTime: '7 min leestijd',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    image: 'https://www.webvastgoed.nl/assets/marktplaats_4_brokling_afbouw.jpg',
+    imageAlt: 'Lokale vakmanschap website op laptop en mobiel voor hogere regionale posities in Google en Google Maps',
+    title: 'Lokale SEO voor bedrijven: zo komt u in de top 3 van Google en Google Maps',
+    metaTitle: 'Lokale SEO: Hoger in Google Maps (2026)',
+    metaDesc: 'Meer lokale klanten via Google en Google Maps? Praktisch stappenplan voor MKB en vakbedrijven: Google Bedrijfsprofiel, regiopagina’s, reviews en lokale schema.',
+    keywords: 'lokale seo, hoger in google maps, google bedrijfsprofiel optimaliseren, regiopagina maken seo, lokale vindbaarheid verbeteren',
+    excerpt: 'Zoekt een klant een aannemer, installateur, salon of koerier in de buurt, dan klikt bijna iedereen op de eerste drie resultaten in Google Maps of direct daaronder. Zo bouwt u die toppositie stap voor stap op.',
+    intro: 'Voor bedrijven die in een vaste regio werken, is lokale SEO de snelste route naar structurele offerteaanvragen zonder voor elke klik te betalen. Een top-3 positie in Google en Google Maps rust op vier pijlers: een volledig ingericht Google Bedrijfsprofiel, per dienst en regio ingerichte landingspagina’s, consistente reviews en technische LocalBusiness-opmaak op uw eigen website.',
+    sections: [
+      {
+        heading: 'Pijler 1: Uw Google Bedrijfsprofiel strak inrichten en koppelen',
+        paragraphs: [
+          'Veel ondernemers hebben ooit snel een Google Bedrijfsprofiel aangemaakt en er daarna jarenlang niet meer naar gekeken. Toch gebruikt Google dat profiel als startpunt om te bepalen of u relevant genoeg bent voor een zoekopdracht in bijvoorbeeld Arnhem, Utrecht, Breda of Eindhoven.',
+          'Zorg dat uw primaire categorie exact aansluit op uw belangrijkste dienst, voeg losse diensten met korte omschrijvingen toe, plaats echte werkfoto’s zonder overbodige tekstoverlays en link uw profiel naar de best passende pagina op uw site in plaats van altijd alleen naar de algemene homepage.',
+        ],
+      },
+      {
+        heading: 'Pijler 2: Sterke regiopagina’s vs. gekopieerde plaatsnamenlijstjes',
+        paragraphs: [
+          'Een veelgemaakte fout is het automatisch aanmaken van dertig bijna identieke pagina’s waarbij alleen de plaatsnaam is aangepast. Google herkent dat direct als dunne duplicaattekst en negeert de pagina’s. Echte lokale landingspagina’s bewijzen waarom uw bedrijf in die regio werkt:',
+        ],
+        table: {
+          caption: 'Verschil tussen gekopieerde plaatspagina’s en volwaardige lokale SEO-landingspagina’s',
+          headers: ['Onderdeel', 'Gekopieerde plaatspagina (zwak)', 'Sterke lokale pagina bij Webvastgoed.nl'],
+          rows: [
+            ['Inhoud en opbouw', 'Dezelfde tekst met alleen een andere stadsnaam', 'Unieke praktijkvoorbeelden, lokale reistijd en specifieke vraagstukken'],
+            ['Dienstkoppeling', 'Algemeen verhaaltje zonder prijs of proces', 'Heldere diensten, doorlooptijd en passende prijsindicatie'],
+            ['Technische opmaak', 'Alleen losse tekstblokken', 'LocalBusiness en Service Schema.org met exact werkgebied'],
+            ['Conversie', 'Alleen algemeen contact onderaan', 'Directe belknop, WhatsApp en vooringevulde offertekeuze'],
+          ],
+        },
+      },
+      {
+        heading: 'Pijler 3: Reviews en NAW-consistentie als vertrouwenssignaal',
+        paragraphs: [
+          'Google vergelijkt uw bedrijfsnaam, adres en telefoonnummer (NAW) tussen uw website, Google Maps, KvK en branchevermeldingen. Kloppen uw gegevens overal tot op het telefoonnummer gelijk en krijgt u doorlopend eerlijke klantreviews binnen? Dan stijgt het vertrouwen in zowel het kaartje als de organische zoekresultaten.',
+        ],
+        bullets: [
+          'Vraag tevreden klanten direct na oplevering van een klus of project met een korte directe reviewlink.',
+          'Reageer inhoudelijk op elke review en noem daarbij rustig het type werk of de plaats, zonder dat het geforceerd leest.',
+          'Zorg dat uw vaste adres, telefoonnummer en e-mailadres in de voettekst van elke pagina identiek overeenkomen met Google Maps.',
+        ],
+      },
+      {
+        heading: 'Pijler 4: Mobiele snelheid als doorslaggevende factor',
+        paragraphs: [
+          'Ruim 70% van alle lokale zoekopdrachten gebeurt onderweg of vanaf de bank op een smartphone. Laadt een website binnen een halve seconde met directe knoppen om te bellen of een offerte aan te vragen, dan blijven bezoekers plakken en leest Google aan dat klikgedrag af dat uw resultaat het juiste antwoord bood.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Kan ik hoog in Google scoren in buurgemeenten zonder daar een vestiging te hebben?',
+        a: 'In de gewone organische zoekresultaten onder de kaart werkt dat uitstekend met sterke regiopagina’s en echte projectvoorbeelden. In Google Maps zelf blijft het fysieke vestigingsadres zwaar meewegen, dus daar scoort u het makkelijkst in uw directe vestigingsplaats en directe omgeving.',
+      },
+      {
+        q: 'Hoeveel regio- of dienstenpagina’s heb ik nodig om lokaal zichtbaar te zijn?',
+        a: 'Begin met uw drie tot vijf belangrijkste kerndiensten en grootste werkplaatsen. Kwaliteit wint altijd van aantallen: vijf goed geschreven pagina’s met echte projectfoto’s scoren veel beter dan veertig standaard gekopieerde pagina’s.',
+      },
+      {
+        q: 'Past lokale SEO ook binnen het Starter SEO-pakket?',
+        a: 'Ja. Bij SEO Start (€ 149,- p/m) leggen wij uw lokale basis en koppeling met Google Search Console goed neer. Wilt u actief nieuwe regiopagina’s en lokale landingspagina’s laten bouwen, dan sluit SEO Grow (€ 299,- p/m) daar het best op aan.',
+      },
+    ],
+    relatedLinks: [
+      { to: '/digitale-groei', label: 'Bekijk onze SEO Start en SEO Grow pakketten voor lokale vindbaarheid' },
+      { to: '/kennisbank/website-voor-bouw-en-afbouw', label: 'Voorbeeld per branche: Website laten maken voor bouw en afbouw' },
+      { to: '/kennisbank/website-voor-installatiebedrijf-en-techniek', label: 'Voorbeeld per branche: Website voor elektricien en installatiebedrijf' },
+    ],
+    ctaPackage: 'seo-start',
+    ctaTitle: 'Uw bedrijf sterker in Google en Google Maps zetten?',
+    ctaText: 'Laat weten in welke regio u werkt, dan kijken wij vrijblijvend waar uw grootste lokale kansen liggen.',
+  },
+  {
+    slug: 'zichtbaar-in-chatgpt-en-google-ai-geo',
+    category: 'SEO & Vindbaarheid',
+    readTime: '6 min leestijd',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    image: 'https://www.webvastgoed.nl/assets/hero_kennisbank.jpg',
+    imageAlt: 'Bibliotheek en gestructureerde kennisbasis voor zichtbaarheid in AI-zoekmachines zoals ChatGPT en Google AI Overviews',
+    title: 'Zichtbaar worden in ChatGPT, Perplexity en Google AI Overviews (GEO)',
+    metaTitle: 'Zichtbaar in ChatGPT & Google AI (GEO)',
+    metaDesc: 'Steeds meer klanten zoeken via ChatGPT, Perplexity en Google AI Overviews. Ontdek hoe Generative Engine Optimization (GEO) werkt en hoe u vaker wordt aanbevolen.',
+    keywords: 'zichtbaar worden in chatgpt, geo zoekmachine optimalisatie, google ai overviews bedrijf vermelden, perplexity seo, llms.txt voor bedrijven',
+    excerpt: 'Ondernemers en particulieren vragen steeds vaker direct aan ChatGPT of Google AI welk bedrijf zij het best kunnen inschakelen. Wat bepaalt of uw bedrijfsnaam in dat antwoord wordt genoemd?',
+    intro: 'Zichtbaar worden in ChatGPT, Perplexity en Google AI Overviews, ook wel Generative Engine Optimization (GEO) genoemd, draait om twee dingen: machines moeten uw pagina’s zonder moeite kunnen lezen via vooraf gerenderde HTML en Schema.org data, en uw teksten moeten heldere, feitelijke antwoorden bevatten op concrete klantvragen met echte tarieven en specificaties.',
+    sections: [
+      {
+        heading: 'Hoe kiezen ChatGPT en Google AI welk bedrijf zij aanbevelen?',
+        paragraphs: [
+          'Traditionele zoekmachines gaven tien blauwe linkjes. AI-antwoorden vatten meerdere bronnen samen in één direct advies en noemen daarbij vaak twee tot vier bedrijven of websites als betrouwbaar voorbeeld.',
+          'AI-zoekmachines hebben een hekel aan vage marketingtaal en opgesierde claims. Zij zoeken naar duidelijk afgebakende antwoorden, concrete vergelijkingstabellen, aantoonbare cases en een consistent bedrijfsprofiel dat op uw website én in externe bronnen klopt.',
+        ],
+      },
+      {
+        heading: 'Traditionele SEO vs. GEO (AI-vindbaarheid) naast elkaar',
+        paragraphs: [
+          'Goede GEO vervangt SEO dus niet, maar bouwt voort op een schone technische en inhoudelijke basis:',
+        ],
+        table: {
+          caption: 'Hoe reguliere Google SEO en AI-zoekmachines (GEO) op elkaar aansluiten',
+          headers: ['Kenmerk', 'Reguliere SEO (Google)', 'GEO (ChatGPT, Perplexity & AI Overviews)'],
+          rows: [
+            ['Techniek', 'Snelle laadtijd en schone URL-structuur', 'Vooraf gerenderde SSR HTML + heldere llms.txt wegwijzer'],
+            ['Tekststijl', 'Duidelijke H1/H2-structuur en zoektermen', 'Directe antwoordparagrafen, lijsten en prijstabellen'],
+            ['Gestructureerde data', 'Organization, Service en Breadcrumb Schema', 'Aanvullende FAQPage en Speakable markup per gids'],
+            ['Resultaat', 'Hogere posities en klikken op zoekwoorden', 'Vermelding en doorverwijzing in gegenereerde adviezen'],
+          ],
+        },
+      },
+      {
+        heading: 'Vijf concrete stappen om uw website klaar te maken voor AI-zoekers',
+        paragraphs: [
+          'Veel websites blijven onzichtbaar voor AI-crawlers omdat alle tekst verstopt zit achter zware JavaScript-bouwers of algemene slogans zonder cijfers. Met vijf aanpassingen maakt u het verschil:',
+        ],
+        bullets: [
+          'Lever schone SSR-HTML aan zodat crawlers zonder zware scripts direct elke kop, prijs en tabel kunnen lezen.',
+          'Geef aan het begin van iedere dienst- of adviespagina direct een kernantwoord in twee tot drie concrete zinnen.',
+          'Zet vergelijkingen tussen opties, doorlooptijden en pakketten in echte HTML-tabellen in plaats van afbeeldingen.',
+          'Voeg gevalideerde Schema.org JSON-LD (Service, FAQPage, Organization met KvK en werkgebied) toe.',
+          'Publiceer een overzichtelijk llms.txt bestand waarmee AI-systemen in één oogopslag uw diensten, prijzen en cases begrijpen.',
+        ],
+      },
+      {
+        heading: 'Waarom een maatwerk website van Webvastgoed.nl dit standaard meekrijgt',
+        paragraphs: [
+          'Elke pagina op Webvastgoed.nl en elke website die wij opleveren met volledige SEO-inrichting draait op vooraf gerenderde HTML zonder vertragende plugins. Daardoor pakken zowel Googlebot als AI-zoekmachines uw diensten, vaste tarieven en regio’s direct probleemloos op.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Heeft een lokaal MKB-bedrijf nu al baat bij zichtbaarheid in ChatGPT en AI Overviews?',
+        a: 'Ja, juist omdat de meeste concurrenten er nog niets mee doen. Wie nu heldere vraag-en-antwoordpagina’s en transparante prijzen publiceert, bouwt een voorsprong op die later veel lastiger in te halen is.',
+      },
+      {
+        q: 'Is een llms.txt bestand verplicht om door AI geciteerd te worden?',
+        a: 'Het is geen verplichting, maar een groeiende standaard die AI-systemen snel naar uw belangrijkste dienstenpagina’s, portfolio en veelgestelde vragen wijst. Het belangrijkste blijft schone HTML-inhoud die antwoord geeft op echte vragen.',
+      },
+      {
+        q: 'Wordt GEO meegenomen binnen SEO Grow en SEO Dominate?',
+        a: 'Ja. Bij het schrijven en inrichten van nieuwe landingspagina’s en kennisbankartikelen verwerken wij standaard directe antwoordblokken, HTML-tabellen en Schema.org opmaak die zowel in reguliere Google-resultaten als in AI-antwoorden werken.',
+      },
+    ],
+    relatedLinks: [
+      { to: '/digitale-groei', label: 'Bekijk hoe wij SEO en AI-vindbaarheid (GEO) aanpakken' },
+      { to: '/kennisbank/seo-uitbesteden-kosten-mkb', label: 'Wat kost het om SEO en GEO uit te besteden? (Overzicht 2026)' },
+      { to: '/llms.txt', label: 'Bekijk als voorbeeld het gestructureerde llms.txt overzicht van Webvastgoed.nl' },
+    ],
+    ctaPackage: 'seo-grow',
+    ctaTitle: 'Uw bedrijf vindbaar maken in Google én AI-antwoorden?',
+    ctaText: 'Vraag vrijblijvend een quick-scan aan, dan bekijken wij hoe zoekmachines en AI uw huidige site lezen.',
+  },
+  {
+    slug: 'seo-of-google-ads-rendement',
+    category: 'SEO & Vindbaarheid',
+    readTime: '7 min leestijd',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    image: 'https://www.webvastgoed.nl/assets/marktplaats_2_smartstops_europe.jpg',
+    imageAlt: 'Smart Stops Europe maatwerk platform gebouwd als duurzaam organisch vastgoed in React en Next.js',
+    title: 'SEO of Google Ads (SEA): bezoekers huren of bouwen aan eigen digitaal vastgoed?',
+    metaTitle: 'SEO of Google Ads? Vergelijking MKB',
+    metaDesc: 'Twijfelt u tussen SEO en Google Ads (SEA)? Bekijk een eerlijke vergelijking op kosten per aanvraag, snelheid en resultaat over 12 maanden voor het MKB.',
+    keywords: 'seo of google ads, verschil seo en sea, google ads of zoekmachine optimalisatie, wat levert meer op seo of ads, online marketing mkb kosten',
+    excerpt: 'Met Google Ads koopt u vandaag klikken, maar zodra het budget pauzeert verdwijnt uw verkeer. Met SEO bouwt u trager aan iets blijvends. Wanneer kiest u voor welk kanaal?',
+    intro: 'Het verschil tussen Google Ads en SEO laat zich het makkelijkst vergelijken met huren en kopen: met Google Ads betaalt u per klik direct voor zichtbaarheid bovenaan, terwijl de aanvoer stopt op het moment dat u de kraan dichtdraait. Met SEO investeert u in duurzame pagina’s en autoriteit die na enkele maanden organische bezoekers opleveren zonder doorlopende klikkosten.',
+    sections: [
+      {
+        heading: 'Huren via Google Ads vs. bouwen met SEO',
+        paragraphs: [
+          'In competitieve branches zoals bouw, installatietechniek, zakelijke dienstverlening of transport lopen de kosten per klik in Google Ads vaak op naar € 2,50 tot € 8,50 of meer. Niet elke klik wordt bovendien een klant; bij een conversie van 5% betaalt u al snel tientallen euro’s per aanvraag.',
+          'Toch is adverteren niet per definitie fout. Start u een compleet nieuw product of wilt u binnen twee dagen een directe actie testen, dan levert Google Ads direct data en eerste telefoontjes op. Voor structurele winstgevendheid over een heel jaar wint opgebouwde organische vindbaarheid het bijna altijd op kostprijs per lead.',
+        ],
+      },
+      {
+        heading: 'Indicatief rekenvoorbeeld over 12 maanden',
+        paragraphs: [
+          'Ter illustratie vergelijken wij twee MKB-bedrijven met een maandelijks marketingbudget van ongeveer € 300,- naast elkaar (indicatieve gemiddelden, werkelijke aantallen verschillen per regio en branche):',
+        ],
+        table: {
+          caption: 'Indicatieve vergelijking over 12 maanden bij een budget rond € 300,- per maand',
+          headers: ['Aspect', 'Alleen Google Ads (€ 300,- p/m)', 'SEO Grow (€ 299,- p/m, op een snelle site)'],
+          rows: [
+            ['Snelheid eerste bezoekers', 'Direct op dag 1 na activatie', 'Geleidelijke groei vanaf maand 2 tot 4'],
+            ['Kosten per bezoeker', 'Blijft gelijk of stijgt door biedingen', 'Daalt maand na maand naarmate posities groeien'],
+            ['Wat blijft staan bij pauzeren?', 'Direct 0 bezoekers uit advertenties', 'Geoptimaliseerde pagina’s en posities blijven doorwerken'],
+            ['Vertrouwen bij zoekers', 'Duidelijk gemarkeerd als Gesponsord', 'Organisch resultaat wekt vaak meer vertrouwen'],
+            ['Totale waarde na 1 jaar', '12 maanden huur betaald, nul eigen opbouw', 'Sterke diensten- en regiopagina’s in eigen bezit'],
+          ],
+        },
+      },
+      {
+        heading: 'Wanneer combineert u beide kanalen slim?',
+        paragraphs: [
+          'Veel groeiende bedrijven gebruiken de kanalen slim na elkaar in plaats van eeuwig alleen op advertenties te leunen:',
+        ],
+        bullets: [
+          'Start met een razendsnelle maatwerk website zodat zowel Ads-bezoekers als organische bezoekers direct converteren.',
+          'Zet Google Ads eventueel kort in op uw allerbeste spoeddienst in maand 1 en 2 terwijl uw nieuwe SEO-pagina’s rustig klimmen.',
+          'Draai het advertentiebudget stap voor stap terug op termen waar uw website inmiddels in de organische top 3 staat.',
+        ],
+      },
+      {
+        heading: 'Waarom een snelle website beide kanalen goedkoper maakt',
+        paragraphs: [
+          'Zelfs als u wel Google Ads blijft draaien, kijkt Google naar de kwaliteit en laadsnelheid van uw bestemmingspagina. Een snelle Next.js landingspagina met heldere aansluiting op de zoekterm haalt een hogere kwaliteitsscore in Google Ads, waardoor uw klikprijs vaak daalt en meer bezoekers daadwerkelijk het formulier invullen.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Moet ik eerst stoppen met Google Ads voordat ik met SEO begin?',
+        a: 'Nee, dat hoeft niet. U kunt beide naast elkaar laten lopen en zelfs gegevens uit uw beste advertenties gebruiken om te zien op welke zoektermen mensen het vaakst offerte aanvragen, zodat wij precies die SEO-pagina’s voorrang geven.',
+      },
+      {
+        q: 'Is € 149,- per maand aan SEO genoeg om te concurreren met adverteerders?',
+        a: 'In een minder drukke regio of niche kan SEO Start (€ 149,- p/m) zeker volstaan. Ziet u dat meerdere concurrenten in uw regio actief pagina’s en content bouwen, dan geeft SEO Grow (€ 299,- p/m) met doorlopende nieuwe landingspagina’s veel meer slagkracht.',
+      },
+      {
+        q: 'Hoeveel bezoekers levert SEO mij precies op?',
+        a: 'Serieuze SEO werkt niet met verzonnen garanties vooraf. Samen kijken wij tijdens de nulmeting naar het werkelijke maandelijkse zoekvolume op uw diensten in uw regio en bouwen gericht naar die posities toe.',
+      },
+    ],
+    relatedLinks: [
+      { to: '/digitale-groei', label: 'Bekijk onze maandelijkse SEO-pakketten en bouw aan eigen vindbaarheid' },
+      { to: '/kennisbank/hoe-lang-duurt-seo-resultaat', label: 'Lees: Wat kunt u in maand 1 tot 6 concreet verwachten van SEO?' },
+      { to: '/investeringsplannen', label: 'Eerst een snelle basis nodig? Bekijk website tarieven vanaf € 300,-' },
+    ],
+    ctaPackage: 'seo-grow',
+    ctaTitle: 'Minder afhankelijk worden van dure advertentieklikken?',
+    ctaText: 'Vraag vrijblijvend advies aan. Wij laten zien hoe wij samen bouwen aan duurzaam digitaal vastgoed.',
+  },
+  {
+    slug: 'hoe-lang-duurt-seo-resultaat',
+    category: 'SEO & Vindbaarheid',
+    readTime: '6 min leestijd',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    image: 'https://www.webvastgoed.nl/assets/marktplaats_1_onpoint_koeriers.jpg',
+    imageAlt: 'OnPoint Koeriers live Next.js website als voorbeeld van sterke organische zichtbaarheid in Nederland',
+    title: 'Hoe lang duurt het voordat uw website hoger in Google staat? (Maand 1 tot 6)',
+    metaTitle: 'Hoe Lang Duurt SEO? (Maand 1 tot 6)',
+    metaDesc: 'Wanneer ziet u resultaat van SEO? Eerlijke tijdlijn per fase van maand 1 tot maand 6, inclusief uitleg welke vier factoren de snelheid bepalen.',
+    keywords: 'hoe lang duurt seo, wanneer resultaat van seo, seo tijdlijn mkb, website hoger in google hoe lang, google search console volgen',
+    excerpt: 'Niemand belooft serieus binnen 48 uur een eerste plek in Google. Welke concrete stappen doorloopt uw website in maand 1, maand 2 tot 3 en maand 4 tot 6?',
+    intro: 'De eerste meetbare stijgingen van structurele SEO ziet u meestal na 4 tot 8 weken in Google Search Console (meer vertoningen en klikken op specifieke zoektermen), terwijl stabiele topposities en doorlopende offerteaanvragen doorgaans tussen maand 3 en maand 6 tot stand komen. De exacte snelheid hangt af van uw technische websitebasis, uw domeinhistorie, het aantal nieuwe gerichte pagina’s en de concurrentie in uw regio.',
+    sections: [
+      {
+        heading: 'Realistische tijdlijn: van opstart tot structurele aanvragen',
+        paragraphs: [
+          'Goede zoekmachineoptimalisatie verloopt in drie herkenbare fasen. Door dat ritme vooraf te kennen, weet u elke maand waar u op moet letten in de cijfers:',
+        ],
+        table: {
+          caption: 'Realistische routekaart voor structurele SEO bij Webvastgoed.nl (maand 1 tot en met 6)',
+          headers: ['Fase', 'Wat wij technisch en inhoudelijk uitvoeren', 'Wat u ziet in Google en Search Console'],
+          rows: [
+            ['Maand 1', 'Technische SEO-audit, zoekwoordenonderzoek, opschonen indexatie en redirects, herschrijven titels en meta descriptions.', 'Schone indexatie, snellere mobiele scores en hogere klikratio (CTR) op bestaande vertoningen.'],
+            ['Maand 2 tot 3', 'Nieuwe gerichte diensten- en regiopagina’s live zetten, interne linkstructuur uitbreiden, Schema.org en Bedrijfsprofiel aanscherpen.', 'Eerste top-10 noteringen op gerichte regionale en branchegerichte zoekopdrachten; merkbaar meer gerichte bezoekers.'],
+            ['Maand 4 tot 6', 'Uitbouwen thema-artikelen en interne links, externe vermeldingen en conversieverbetering op goed lopende pagina’s.', 'Stabiele topposities op winstgevende kerntermen en een constante stroom eigen aanvragen via de website.'],
+          ],
+        },
+      },
+      {
+        heading: 'Vier factoren die bepalen hoe snel u stijgt',
+        paragraphs: [
+          'Niet iedere branche beweegt even hard. Een hovenier in een middelgrote gemeente stijgt vaak sneller dan een landelijk advieskantoor dat op dezelfde zoekwoorden jaagt als tien grote spelers.',
+        ],
+        bullets: [
+          'Bestaand domein of gloednieuw adres: een domeinnaam die al jaren bestaat krijgt vaak sneller vertrouwen dan een spiksplinternieuw adres.',
+          'Technische staat van uw site: een snelle React & Next.js website zonder plugin-ballast laat Google direct alle inhoud goed opnemen.',
+          'Aansluiting bij lokale vraag: per regio en kerndienst aparte, eerlijke pagina’s maken wint bijna altijd van één vage verzamelpagina.',
+          'Concurrentie in uw sector: hoe vager en algemener de zoekterm, hoe langer de opbouwtijd vergeleken met concrete aanvragen.',
+        ],
+      },
+      {
+        heading: 'Hoe blijft u de voortgang zelf objectief volgen?',
+        paragraphs: [
+          'Bij Webvastgoed.nl hoeft u niet blind te vertrouwen op vage beloftes. Wij koppelen Google Search Console direct aan uw website en laten elke maand op een heldere manier zien hoe uw vertoningen, gemiddelde posities en directe klikken zich ontwikkelen.',
+          'Daardoor ziet u al ver voordat uw telefoon vaker gaat dat Google uw nieuwe pagina’s oppikt en dat uw zichtbaarheid week na week aantrekt.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Waarom beloven sommige partijen nummer 1 in Google binnen één week?',
+        a: 'Dat gaat vrijwel altijd over het inkopen van een advertentie via Google Ads of over zoekopdrachten met nul zoekvolume waar niemand op zoekt. Echte organische posities koopt u niet in een week bij Google; die verdient u met snelle techniek en sterke inhoud.',
+      },
+      {
+        q: 'Wat gebeurt er met mijn posities als mijn website tussentijds vernieuwd wordt?',
+        a: 'Wanneer wij een bestaande website vernieuwen, bouwen wij naast de oude site en leggen wij voor elke oude URL die verandert een nette 301-doorverwijzing aan. Zo blijft uw opgebouwde Google-waarde behouden en pakt u daarna juist winst door de veel snellere laadtijd.',
+      },
+      {
+        q: 'Kan ik starten met SEO Start en later doorgroeien naar SEO Grow?',
+        a: 'Ja, opschalen of afschalen gaat flexibel per maand. Veel ondernemers beginnen met SEO Start (€ 149,- p/m) om de fundering strak te zetten en schakelen daarna door naar SEO Grow (€ 299,- p/m) zodra zij extra landingspagina’s willen uitbouwen.',
+      },
+    ],
+    relatedLinks: [
+      { to: '/digitale-groei', label: 'Bekijk onze SEO-pakketten (Start, Grow en Dominate) en start direct' },
+      { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Eerst een oude site vervangen met behoud van SEO? Lees ons 4-stappenplan' },
+      { to: '/kennisbank/lokale-seo-hoger-in-google-maps', label: 'Lokale klanten trekken? Zo werkt hoog ranken in Google Maps' },
+    ],
+    ctaPackage: 'seo-start',
+    ctaTitle: 'Direct zicht op de kansen en verwachte tijdlijn voor uw site?',
+    ctaText: 'Stuur vrijblijvend uw huidige website-adres, dan kijken wij vandaag nog mee in de techniek en lokale vraag.',
+  },
 ];

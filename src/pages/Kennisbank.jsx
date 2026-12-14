@@ -29,6 +29,7 @@ function formatDutchDate(isoDate) {
 
 const FILTER_TABS = [
   { id: 'alles', label: `Alle gidsen (${KENNISBANK_ARTICLES.length})` },
+  { id: 'seo', label: 'SEO en vindbaarheid' },
   { id: 'vernieuwen', label: 'Website vernieuwen' },
   { id: 'branches', label: 'Per branche' },
   { id: 'tarieven', label: 'Tarieven en techniek' },
@@ -656,9 +657,10 @@ export default function Kennisbank() {
 
   const filteredArticles = KENNISBANK_ARTICLES.filter((art) => {
     if (activeFilter === 'alles') return true;
+    if (activeFilter === 'seo') return art.category === 'SEO & Vindbaarheid';
     if (activeFilter === 'vernieuwen') return art.category.includes('Overstappen');
     if (activeFilter === 'branches') return art.category.startsWith('Branche:');
-    if (activeFilter === 'tarieven') return !art.category.includes('Overstappen') && !art.category.startsWith('Branche:');
+    if (activeFilter === 'tarieven') return !art.category.includes('Overstappen') && !art.category.startsWith('Branche:') && art.category !== 'SEO & Vindbaarheid';
     return true;
   });
 
@@ -801,7 +803,7 @@ export default function Kennisbank() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))',
                   gap: '2.25rem 3rem',
                 }}
               >

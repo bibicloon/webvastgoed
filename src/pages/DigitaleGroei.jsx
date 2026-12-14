@@ -8,6 +8,7 @@ import {
   KineticText,
   DiagonalArrow,
 } from '../components/MotionPrimitives';
+import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
 
 export default function DigitaleGroei() {
   const seoPlansSchema = {
@@ -341,6 +342,78 @@ export default function DigitaleGroei() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          {/* SEO & GEO Kennisbank Cluster Links */}
+          <div
+            style={{
+              marginTop: '3.25rem',
+              paddingTop: '2.5rem',
+              borderTop: '1px solid rgba(245, 239, 228, 0.14)',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '1.75rem' }}>
+              <h2 style={{ fontSize: '1.55rem', color: '#F5EFE4', margin: 0 }}>
+                Verdiepende gidsen over SEO en vindbaarheid
+              </h2>
+              <Link
+                to="/kennisbank"
+                className="kinetic-trigger"
+                style={{ color: '#C5A059', fontSize: '0.92rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+              >
+                <KineticText>Alle kennisbankgidsen</KineticText>
+                <DiagonalArrow size={14} color="#C5A059" />
+              </Link>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                gap: '1.75rem 3rem',
+              }}
+            >
+              {KENNISBANK_ARTICLES.filter((art) => art.category === 'SEO & Vindbaarheid')
+                .slice(0, 4)
+                .map((art) => (
+                  <article
+                    key={art.slug}
+                    style={{
+                      borderTop: '1px solid rgba(245, 239, 228, 0.12)',
+                      paddingTop: '1.15rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '0.7rem',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '0.84rem', color: '#C5A059', fontWeight: 600, marginBottom: '0.35rem' }}>
+                        {art.readTime}
+                      </div>
+                      <h3 style={{ fontSize: '1.2rem', color: '#F5EFE4', lineHeight: 1.32, marginBottom: '0.45rem' }}>
+                        <Link
+                          to={`/kennisbank/${art.slug}`}
+                          style={{ color: '#F5EFE4', textDecoration: 'none' }}
+                        >
+                          {art.title}
+                        </Link>
+                      </h3>
+                      <p style={{ fontSize: '0.93rem', color: 'rgba(245, 239, 228, 0.74)', lineHeight: 1.6, margin: 0 }}>
+                        {art.excerpt}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/kennisbank/${art.slug}`}
+                      className="kinetic-trigger"
+                      style={{ color: '#F5EFE4', fontSize: '0.9rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem', width: 'fit-content' }}
+                    >
+                      <KineticText>Lees artikel</KineticText>
+                      <DiagonalArrow size={14} color="#C5A059" />
+                    </Link>
+                  </article>
+                ))}
+            </div>
           </div>
 
           {/* Clean Hairline Contextual Link Strip */}
