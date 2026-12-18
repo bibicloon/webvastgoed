@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { KENNISBANK_ARTICLES } from '../src/data/kennisbankArticles.js';
 import { PORTFOLIO_PROJECTS } from '../src/data/portfolioProjects.js';
+import { REGIO_PAGES } from '../src/data/regioPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
@@ -312,6 +313,45 @@ const ROUTES = [
       inLanguage: 'nl-NL',
     },
   })),
+  ...REGIO_PAGES.map((r) => ({
+    path: `/regio/${r.slug}`,
+    breadcrumb: r.regionLabel,
+    isRegio: true,
+    title: `${r.metaTitle} | Webvastgoed.nl`,
+    description: r.metaDesc,
+    keywords: r.keywords,
+    ogImage: `${baseUrl}${r.heroImage}`,
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ProfessionalService',
+        name: `Webvastgoed.nl (${r.regionLabel})`,
+        serviceType: `Website laten maken in ${r.city}`,
+        description: r.metaDesc,
+        url: `${baseUrl}/regio/${r.slug}`,
+        image: `${baseUrl}${r.heroImage}`,
+        telephone: '+31630037257',
+        email: 'info@webvastgoed.nl',
+        priceRange: '€300 - €2500',
+        areaServed: [r.city, ...r.surrounding].map((place) => ({
+          '@type': 'City',
+          name: place,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: r.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  })),
 ];
 
 function escapeAttr(str) {
@@ -341,6 +381,19 @@ for (const route of ROUTES) {
       name: route.breadcrumb,
       item: canonicalUrl,
     });
+  } else if (route.isRegio) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'SEO & Regio',
+      item: `${baseUrl}/digitale-groei`,
+    });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: route.breadcrumb,
+      item: canonicalUrl,
+    });
   } else if (!route.isHome) {
     breadcrumbItems.push({
       '@type': 'ListItem',
@@ -356,7 +409,11 @@ for (const route of ROUTES) {
     itemListElement: breadcrumbItems,
   };
 
-  const combinedSchema = route.schema ? [route.schema, breadcrumbSchema] : [breadcrumbSchema];
+  const combinedSchema = Array.isArray(route.schema)
+    ? [...route.schema, breadcrumbSchema]
+    : route.schema
+      ? [route.schema, breadcrumbSchema]
+      : [breadcrumbSchema];
 
   // Render full static HTML body for Googlebot first-pass indexing
   const renderedAppHtml = renderRoute(route.path);

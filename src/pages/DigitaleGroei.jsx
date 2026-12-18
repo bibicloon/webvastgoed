@@ -9,6 +9,7 @@ import {
   DiagonalArrow,
 } from '../components/MotionPrimitives';
 import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
+import { REGIO_PAGES } from '../data/regioPages';
 
 export default function DigitaleGroei() {
   const seoPlansSchema = {
@@ -413,6 +414,49 @@ export default function DigitaleGroei() {
                     </Link>
                   </article>
                 ))}
+            </div>
+          </div>
+
+          {/* Regionale SEO Focussteden */}
+          <div
+            style={{
+              marginTop: '3.25rem',
+              paddingTop: '2.25rem',
+              borderTop: '1px solid rgba(245, 239, 228, 0.14)',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', marginBottom: '1.25rem' }}>
+              <h2 style={{ fontSize: '1.45rem', color: '#F5EFE4', margin: 0 }}>
+                Actief in sterke MKB-regio&apos;s
+              </h2>
+              <span style={{ fontSize: '0.9rem', color: '#C5A059', fontWeight: 600 }}>
+                Sneller op pagina 1 met gerichte regionale pagina&apos;s
+              </span>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              {REGIO_PAGES.map((r) => (
+                <Link
+                  key={r.slug}
+                  to={`/regio/${r.slug}`}
+                  className="kinetic-trigger"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.6rem 1.05rem',
+                    borderRadius: '6px',
+                    backgroundColor: '#16223B',
+                    border: '1px solid rgba(197, 160, 89, 0.28)',
+                    color: '#F5EFE4',
+                    textDecoration: 'none',
+                    fontSize: '0.92rem',
+                    fontWeight: 600,
+                  }}
+                >
+                  <KineticText>Website laten maken {r.city}</KineticText>
+                  <DiagonalArrow size={14} color="#C5A059" />
+                </Link>
+              ))}
             </div>
           </div>
 

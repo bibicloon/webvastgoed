@@ -82,11 +82,12 @@ export default function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1' }}>
               <li><Link to="/kennisbank/bestaande-website-laten-vernieuwen" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Bestaande Website Vernieuwen</Link></li>
-              <li><Link to="/kennisbank/wordpress-website-vervangen-door-maatwerk" style={{ color: '#CBD5E1', textDecoration: 'none' }}>WordPress Website Vernieuwen</Link></li>
+              <li><Link to="/kennisbank/wordpress-website-vervangen-door-maatwerk" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Nieuwe WordPress Website Naast Oude</Link></li>
               <li><Link to="/kennisbank/website-voor-transport-en-koeriers" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Koerier &amp; Transport</Link></li>
               <li><Link to="/kennisbank/website-voor-bouw-en-afbouw" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Bouwbedrijf &amp; Aannemer</Link></li>
               <li><Link to="/kennisbank/website-voor-hovenier-en-groenvoorziening" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Laten Maken Hovenier</Link></li>
               <li><Link to="/kennisbank/website-voor-installatiebedrijf-en-techniek" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Elektricien &amp; Installateur</Link></li>
+              <li><Link to="/kennisbank/website-laten-maken-zzp" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Website Laten Maken ZZP</Link></li>
               <li><Link to="/kennisbank/website-laten-maken-300-euro" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Starter Website Actie (€ 300,-)</Link></li>
             </ul>
           </div>
@@ -161,6 +162,27 @@ export default function Footer() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Regionale SEO Bar */}
+        <div
+          style={{
+            borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+            paddingTop: '1.35rem',
+            paddingBottom: '1.35rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '0.65rem 1.25rem',
+            fontSize: '0.86rem',
+          }}
+        >
+          <span style={{ color: '#C5A059', fontWeight: 600 }}>Regio&apos;s:</span>
+          <Link to="/regio/website-laten-maken-nijmegen" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Nijmegen</Link>
+          <Link to="/regio/website-laten-maken-arnhem" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Arnhem</Link>
+          <Link to="/regio/website-laten-maken-eindhoven" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Eindhoven</Link>
+          <Link to="/regio/website-laten-maken-oss" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Oss</Link>
+          <Link to="/regio/website-laten-maken-tiel" style={{ color: '#CBD5E1', textDecoration: 'none' }}>Tiel</Link>
         </div>
 
         {/* Bottom Bar */}

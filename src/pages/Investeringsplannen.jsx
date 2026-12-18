@@ -484,12 +484,21 @@ export default function Investeringsplannen() {
               color: '#2A3548',
             }}
           >
-            <span>
-              Meer weten over de opbouw van onze tarieven?{' '}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem 1.25rem', alignItems: 'center' }}>
+              <span>Meer lezen:</span>
               <Link to="/kennisbank/wat-kost-een-bedrijfswebsite" className="sp-ivory-link">
-                Lees wat een professionele bedrijfswebsite kost
+                Kosten bedrijfswebsite
               </Link>
-            </span>
+              <Link to="/kennisbank/website-laten-maken-zzp" className="sp-ivory-link">
+                Website laten maken als ZZP’er
+              </Link>
+              <Link to="/kennisbank/wordpress-website-vervangen-door-maatwerk" className="sp-ivory-link">
+                Nieuwe WordPress website bouwen naast de oude
+              </Link>
+              <Link to="/digitale-groei" className="sp-ivory-link">
+                SEO &amp; hoger in Google
+              </Link>
+            </div>
             <Link to="/portfolio" className="sp-ivory-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
               <span>Bekijk opgeleverde voorbeelden</span>
               <DiagonalArrow size={15} color="#8A6520" />

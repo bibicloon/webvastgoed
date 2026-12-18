@@ -23,6 +23,11 @@ const BREADCRUMB_NAMES = {
   '/kennisbank/bestaande-website-laten-vernieuwen': 'Bestaande Website Laten Vernieuwen',
   '/kennisbank/website-voor-kapsalon-en-barbershop': 'Website voor Kapsalon & Barbershop',
   '/kennisbank/website-laten-maken-zzp': 'Website Laten Maken ZZP',
+  '/regio/website-laten-maken-nijmegen': 'Nijmegen en omgeving',
+  '/regio/website-laten-maken-arnhem': 'Arnhem en omgeving',
+  '/regio/website-laten-maken-eindhoven': 'Eindhoven en Brainport',
+  '/regio/website-laten-maken-oss': 'Oss en Maasland',
+  '/regio/website-laten-maken-tiel': 'Tiel en Rivierenland',
   '/contact': 'Contact & Project Bespreken',
   '/privacybeleid': 'Privacybeleid & Cookieverklaring',
   '/algemene-voorwaarden': 'Algemene Voorwaarden',
@@ -106,6 +111,19 @@ export default function SEO({ title, description, keywords, schema }) {
         name: BREADCRUMB_NAMES[cleanPath],
         item: canonicalUrl,
       });
+    } else if (cleanPath.startsWith('/regio/') && BREADCRUMB_NAMES[cleanPath]) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'SEO & Organische Groei',
+        item: `${baseUrl}/digitale-groei`,
+      });
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: BREADCRUMB_NAMES[cleanPath],
+        item: canonicalUrl,
+      });
     } else if (cleanPath !== '/' && BREADCRUMB_NAMES[cleanPath]) {
       breadcrumbItems.push({
         '@type': 'ListItem',
@@ -121,7 +139,11 @@ export default function SEO({ title, description, keywords, schema }) {
       itemListElement: breadcrumbItems,
     };
 
-    const combinedSchema = schema ? [schema, breadcrumbSchema] : [breadcrumbSchema];
+    const combinedSchema = Array.isArray(schema)
+      ? [...schema, breadcrumbSchema]
+      : schema
+        ? [schema, breadcrumbSchema]
+        : [breadcrumbSchema];
 
     let scriptTag = document.getElementById('jsonld-schema');
     if (!scriptTag) {

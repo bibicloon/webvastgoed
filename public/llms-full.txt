@@ -102,7 +102,17 @@ Wij koppelen het onderhoud bewust los van de bouwtarieven zodat klanten zelf kun
 
 ---
 
-## 6. Contact & Bedrijfsgegevens
+## 6. Regionale Landingspagina's (`/regio/*`)
+
+- **Nijmegen en omgeving** (`/regio/website-laten-maken-nijmegen`): Voor ondernemers in Nijmegen, Beuningen, Wijchen, Elst, Lent en Malden.
+- **Arnhem en omgeving** (`/regio/website-laten-maken-arnhem`): Voor zakelijke dienstverleners, bouw en installateurs in Arnhem, Velp, Huissen, Duiven en Oosterbeek.
+- **Eindhoven en Brainport** (`/regio/website-laten-maken-eindhoven`): Voor techniek, bouw/afbouw en B2B in Eindhoven, Veldhoven, Best, Helmond en Geldrop.
+- **Oss en Maasland** (`/regio/website-laten-maken-oss`): Voor MKB, familiebedrijven en vakmensen in Oss, Berghem, Heesch, Uden en Ravenstein.
+- **Tiel en Rivierenland** (`/regio/website-laten-maken-tiel`): Voor transport, koeriers, hoveniers en installatiebedrijven in Tiel, Culemborg, Geldermalsen en de Betuwe.
+
+---
+
+## 7. Contact & Bedrijfsgegevens
 
 - **Website**: https://www.webvastgoed.nl
 - **Contactpagina**: https://www.webvastgoed.nl/contact

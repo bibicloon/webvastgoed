@@ -335,7 +335,8 @@ export default function Home() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
                   {[
                     { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Bestaande Website Vernieuwen' },
-                    { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'WordPress Website Vernieuwen' },
+                    { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'Nieuwe WordPress Website Bouwen Naast de Oude' },
+                    { to: '/digitale-groei', label: 'SEO & Hoger in Google' },
                     { to: '/kennisbank/maatwerk-webshop-laten-maken', label: 'Maatwerk Webshop met iDEAL' },
                     { to: '/kennisbank/website-voor-transport-en-koeriers', label: 'Website Koerier & Transport' },
                     { to: '/kennisbank/website-voor-zakelijke-dienstverlening-en-advies', label: 'Website Zakelijke Dienstverlening' },

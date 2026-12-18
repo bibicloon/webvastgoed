@@ -244,6 +244,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/investeringsplannen', label: 'Bereken direct uw pakket met onze interactieve keuzehulp' },
       { to: '/kennisbank/website-laten-maken-300-euro', label: 'Lees precies wat u krijgt binnen de € 300,- Portfolio Actie' },
       { to: '/kennisbank/website-laten-maken-zzp', label: 'Speciaal voor zelfstandigen: Website laten maken als ZZP’er' },
+      { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'Nieuwe WordPress website bouwen naast de oude zonder downtime' },
     ],
     ctaPackage: 'bedrijfswebsite',
     ctaTitle: 'Direct een heldere vaste prijs voor uw nieuwe website?',
@@ -848,12 +849,12 @@ export const KENNISBANK_ARTICLES = [
     category: 'Overstappen & Moderniseren',
     readTime: '8 min leestijd',
     datePublished: '2026-11-12',
-    dateModified: '2026-12-08',
+    dateModified: '2026-12-18',
     image: 'https://www.webvastgoed.nl/assets/marktplaats_2_smartstops_europe.jpg',
     imageAlt: 'Smart Stops Europe live Next.js maatwerk webapplicatie als snel alternatief voor WordPress',
-    title: 'WordPress website vernieuwen of naast de oude bouwen? Stap over op maatwerk',
-    metaTitle: 'WordPress Website Vernieuwen (Naast de Oude) € 300+',
-    metaDesc: 'WordPress website vernieuwen of nieuwe website bouwen naast de oude zonder downtime? Wij bouwen uw nieuwe site vanaf € 300,- met behoud van Google SEO.',
+    title: 'Nieuwe WordPress website bouwen naast de oude? Stap over zonder downtime',
+    metaTitle: 'Nieuwe WordPress Website Bouwen Naast de Oude (€ 300+)',
+    metaDesc: 'Nieuwe WordPress website bouwen naast de oude zonder downtime? Wij bouwen uw nieuwe maatwerk site op een besloten testlink vanaf € 300,- met behoud van SEO.',
     keywords: 'wordpress website vernieuwen, wordpress website laten aanpassen, nieuwe wordpress website bouwen naast de oude, wordpress webshop vernieuwen, wordpress website vervangen',
     excerpt: 'Wilt u uw bestaande WordPress website of webshop vernieuwen zonder dat uw huidige site offline gaat? Ontdek waarom overstappen op modern maatwerk sneller en voordeliger is dan een oude WordPress site oplappen.',
     intro: 'Veel ondernemers zoeken naar een webbureau om hun WordPress website te vernieuwen, hun bestaande WordPress website te laten aanpassen of een trage WooCommerce webshop te vernieuwen. In de praktijk draait zo’n site vaak al vier tot acht jaar op een verouderde pagebuilder (zoals Elementor, Divi of WPBakery) met twintig losse PHP plugins. Niemand durft nog op de update-knop te klikken uit angst dat de opmaak verspringt of het contactformulier stopt met werken.',
@@ -881,6 +882,7 @@ export const KENNISBANK_ARTICLES = [
         paragraphs: [
           'Een van de meest gestelde vragen van ondernemers is: hoe werkt een nieuwe WordPress website bouwen naast de oude zonder dat bezoekers of Google daar last van hebben? Bij WordPress moet een ontwikkelaar vaak een kopie (staging-omgeving) draaien of tijdelijk een onderhoudspagina aanzetten terwijl thema’s en databases worden overgezet.',
           'Bij Webvastgoed.nl bouwen wij uw nieuwe website op een compleet gescheiden, besloten proeflink naast uw huidige WordPress website. Tijdens het hele ontwerp- en bouwproces blijft uw oude website 100% bereikbaar en blijft uw zakelijke e-mail gewoon doorlopen. Pas wanneer u de nieuwe versie op uw eigen smartphone en laptop heeft getest en volledig tevreden bent, zetten wij de domeinnaam binnen een fractie van een seconde over.',
+          'Ook uw zakelijke e-mail (MX-records via bijvoorbeeld Microsoft 365, Google Workspace of uw huidige hostingpartij) blijft onaangeroerd. We wijzigen alleen het A- of CNAME-record voor de website zelf en koppelen vooraf alle bestaande URLs met exacte 301 doorverwijzingen, zodat opgebouwde Google-waarde direct meeverhuist.',
         ],
         bullets: [
           'Stap 1: Inventarisatie van al uw huidige goed scorende URL’s, teksten en afbeeldingen op uw oude WordPress site',
@@ -906,6 +908,10 @@ export const KENNISBANK_ARTICLES = [
     ],
     faqs: [
       {
+        q: 'Hoe werkt een nieuwe WordPress website bouwen naast de oude zonder dat mijn site offline gaat?',
+        a: 'Wij bouwen uw nieuwe maatwerkwebsite op een afgeschermde live testlink terwijl uw bestaande WordPress-site gewoon zichtbaar blijft voor klanten. Na uw akkoord zetten wij alleen de domeinverwijzing om en plaatsen 301 redirects voor oude URLs, waardoor de site geen seconde offline gaat.',
+      },
+      {
         q: 'Verlies ik mijn huidige Google-posities als ik mijn WordPress website vernieuw?',
         a: 'Nee, mits de overstap technisch goed wordt uitgevoerd. Wij brengen vooraf elke geïndexeerde URL in kaart, behouden sterke paginapaden of zetten exacte 301 doorverwijzingen in en sturen de nieuwe XML sitemap direct in bij Google Search Console. Door de snellere Core Web Vitals stijgen de posities na de migratie meestal juist verder.',
       },
@@ -922,6 +928,7 @@ export const KENNISBANK_ARTICLES = [
       { to: '/kennisbank/bestaande-website-laten-vernieuwen', label: 'Lees ook ons stappenplan: Bestaande website laten vernieuwen (ook voor Wix, Jimdo & HTML)' },
       { to: '/kennisbank/maatwerk-webshop-laten-maken', label: 'WooCommerce vervangen? Lees alles over een snelle maatwerk webshop met iDEAL' },
       { to: '/kennisbank/maatwerk-website-vs-wordpress', label: 'Bekijk de diepgaande technische vergelijking tussen React & Next.js en WordPress' },
+      { to: '/digitale-groei', label: 'Ontdek onze SEO-pakketten voor verdere groei in Google na de overstap' },
       { to: '/investeringsplannen', label: 'Bekijk onze eenmalige tarieven (€ 300,- starter, € 950,- bedrijfswebsite, € 1.950,- webshop)' },
     ],
     ctaPackage: 'bedrijfswebsite',
@@ -1007,7 +1014,8 @@ export const KENNISBANK_ARTICLES = [
       },
     ],
     relatedLinks: [
-      { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'Draait uw huidige site op WordPress? Lees alles over een WordPress website of webshop vernieuwen' },
+      { to: '/kennisbank/wordpress-website-vervangen-door-maatwerk', label: 'Nieuwe WordPress website bouwen naast de oude? Lees alles over WordPress vernieuwen' },
+      { to: '/kennisbank/website-laten-maken-zzp', label: 'Website laten maken als ZZP’er (kosten, aftrek & € 300,- actie)' },
       { to: '/investeringsplannen', label: 'Bekijk onze eenmalige pakketten (€ 300,- Starter Actie & vanaf € 950,- Bedrijfswebsite)' },
       { to: '/portfolio', label: 'Bekijk onze live gerealiseerde maatwerk cases in het portfolio' },
     ],
