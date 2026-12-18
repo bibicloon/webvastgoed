@@ -112,7 +112,15 @@ Wij koppelen het onderhoud bewust los van de bouwtarieven zodat klanten zelf kun
 
 ---
 
-## 7. Contact & Bedrijfsgegevens
+## 7. Overstap- & Vernieuwingscluster (`/kennisbank/*`)
+
+- **301-redirect checklist** (`/kennisbank/website-vernieuwen-behoud-google-posities`): Stappenplan voor behoud van alle Google-posities bij nieuwbouw of overstap.
+- **Wix, JouwWeb of Jimdo overzetten** (`/kennisbank/wix-jouwweb-jimdo-overzetten-naar-maatwerk`): Overstappen van gesloten bouwpakketten naar React & Next.js maatwerk.
+- **Trage WordPress op mobiel** (`/kennisbank/wordpress-website-traag-op-mobiel-oplossen`): De 5 technische oorzaken en 3-jaars kostenvergelijking.
+
+---
+
+## 8. Contact & Bedrijfsgegevens
 
 - **Website**: https://www.webvastgoed.nl
 - **Contactpagina**: https://www.webvastgoed.nl/contact

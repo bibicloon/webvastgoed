@@ -10,6 +10,7 @@ import {
   DiagonalArrow,
 } from '../components/MotionPrimitives';
 import { KENNISBANK_ARTICLES } from '../data/kennisbankArticles';
+import WordPressCostComparator from '../components/WordPressCostComparator';
 
 export { KENNISBANK_ARTICLES };
 
@@ -253,6 +254,26 @@ export default function Kennisbank() {
                     (Oprichter &amp; Lead Developer, Webvastgoed.nl)
                   </div>
 
+                  {article.directAnswer && (
+                    <div
+                      className="article-direct-answer"
+                      style={{
+                        padding: '1.2rem 1.4rem',
+                        marginBottom: '1.6rem',
+                        borderRadius: '0 8px 8px 0',
+                        borderLeft: '3px solid #8A6520',
+                        backgroundColor: 'rgba(138, 101, 32, 0.08)',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#8A6520', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        Kort antwoord
+                      </div>
+                      <p style={{ fontSize: '1.02rem', color: '#090E17', lineHeight: 1.65, margin: 0, fontWeight: 500 }}>
+                        {article.directAnswer}
+                      </p>
+                    </div>
+                  )}
+
                   <p
                     className="article-intro"
                     style={{
@@ -426,6 +447,11 @@ export default function Kennisbank() {
                         )}
                       </section>
                     ))}
+
+                    {/* Interactive 3-Year WordPress vs Maatwerk Cost Comparator */}
+                    {['wordpress-website-vervangen-door-maatwerk', 'maatwerk-website-vs-wordpress', 'wordpress-website-traag-op-mobiel-oplossen'].includes(article.slug) && (
+                      <WordPressCostComparator />
+                    )}
 
                     {/* Article-Specific Q&A Section (Scannable & AI-Citable) */}
                     {article.faqs && article.faqs.length > 0 && (

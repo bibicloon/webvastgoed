@@ -48,6 +48,9 @@ Webvastgoed.nl ontwerpt en bouwt digitaal vastgoed: razendsnelle, veilige maatwe
 - [Zichtbaar worden in ChatGPT, Perplexity en Google AI Overviews (GEO)](https://www.webvastgoed.nl/kennisbank/zichtbaar-in-chatgpt-en-google-ai-geo): Hoe vooraf gerenderde HTML, prijstabellen en Schema.org zorgen voor vermeldingen in AI-antwoorden.
 - [SEO of Google Ads (SEA): bezoekers huren of bouwen aan eigen digitaal vastgoed?](https://www.webvastgoed.nl/kennisbank/seo-of-google-ads-rendement): Eerlijke 12-maands vergelijking tussen betaalde klikken en structurele organische vindbaarheid.
 - [Hoe lang duurt het voordat uw website hoger in Google staat? (Maand 1 tot 6)](https://www.webvastgoed.nl/kennisbank/hoe-lang-duurt-seo-resultaat): Realistische routekaart per maand voor technische SEO, regiopagina's en zichtbaarheid in Google Search Console.
+- [Website vernieuwen met behoud van Google-posities (301-redirect checklist)](https://www.webvastgoed.nl/kennisbank/website-vernieuwen-behoud-google-posities): Complete overstap-checklist om 404-fouten en rankingverlies te voorkomen.
+- [Wix, JouwWeb of Jimdo website overzetten naar snel maatwerk](https://www.webvastgoed.nl/kennisbank/wix-jouwweb-jimdo-overzetten-naar-maatwerk): Zonder downtime overstappen met behoud van domeinnaam (verhuistoken) en zakelijke e-mail.
+- [WordPress website traag op mobiel? 5 oorzaken en kostenvergelijking](https://www.webvastgoed.nl/kennisbank/wordpress-website-traag-op-mobiel-oplossen): Waarom een pagebuilder vertraagt op 4G en wanneer vernieuwen voordeliger is dan oplappen.
 
 ## Over Ons, Veelgestelde Vragen & Juridisch
 

@@ -308,7 +308,7 @@ const ROUTES = [
       },
       speakable: {
         '@type': 'SpeakableSpecification',
-        cssSelector: ['.article-intro', '.article-key-takeaways'],
+        cssSelector: ['.article-direct-answer', '.article-intro', '.article-key-takeaways'],
       },
       inLanguage: 'nl-NL',
     },

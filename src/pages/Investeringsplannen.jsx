@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import SEO from '../components/SEO';
 import SubpageHeader from '../components/SubpageHeader';
 import PackageConfigurator from '../components/PackageConfigurator';
+import WordPressCostComparator from '../components/WordPressCostComparator';
 import {
   Reveal,
   KineticText,
@@ -469,6 +470,8 @@ export default function Investeringsplannen() {
               </ul>
             </div>
           </div>
+
+          <WordPressCostComparator />
 
           <div
             style={{
